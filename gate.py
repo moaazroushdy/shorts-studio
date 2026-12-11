@@ -777,7 +777,24 @@ def main():
             bool(lbl) and lbl[0] >= 5 and (lbl[1][0] if lbl[1] else 99) <= 0.5,
             f"{lbl[0] if lbl else 0} distinct counter states, first at {lbl[1][0] if lbl and lbl[1] else 'n/a'}s")
         if lbl and lbl[1] and prof.get("payoff_pct") is not None:
-            cpl = lbl[1][-1] / dur * 100.0
+            # DEFINITION CHANGED 12 Dec 2026: "completes" is when the counter's FINAL value first
+            # appears, not when the last new value appears. A film that rewinds to its opening
+            # frame passes back through unseen intermediate values on the way down, and the old
+            # reading counted the rewind's own frames as later counter states (98% for a payoff
+            # that lands at 86%). The tolerance is unchanged.
+            def _val(s_):
+                d = re.sub(r"[^0-9٠-٩]", "", s_).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+                return int(d) if d else -1
+            final = max(seen, key=_val)
+            firsts = {}
+            for fr in _lf:
+                for it in fr.get("items", []):
+                    if it.get("kind") != "text":
+                        continue
+                    s_ = re.sub(r"\s+", "", str(it.get("text", "")))
+                    if s_ == final and s_ not in firsts:
+                        firsts[s_] = fr["t"]
+            cpl = firsts.get(final, lbl[1][-1]) / dur * 100.0
             chk("lane comparison: payoff lands where the source's does",
                 abs(cpl - float(prof["payoff_pct"])) <= 3.0,
                 f"counter completes at {cpl:.1f}% vs source {prof['payoff_pct']}% (tolerance 3 points)")

@@ -232,11 +232,20 @@ def quitter(t):
                     handB=(hip[0] - 46.0, hip_y - 40.0 + 48.0 * u),
                     footF=(hip[0] + 16.0, hip_y + 250.0), footB=(hip[0] - 16.0, hip_y + 254.0),
                     mode="react", h=H)
-    if t < 15.0:
-        u = ease_io(seg(t, 9.0, 15.0))
+    if t < 15.2:
+        u = ease_io(seg(t, 9.0, 14.0))
         x = lerp(232.0, 150.0, u)
-        gy = lerp(GROUND, CAST_BOTTOM, u)
+        # he steps down into the foreground only in the last beat, and both feet are moving while
+        # the ground under them drops: a planted foot with a moving ground is a slip, and the
+        # motion check is right to call it one
+        # he hops down into the foreground: both feet leave the ground for the step, so no foot is
+        # planted while the ground under it moves (the motion check called that a slip, and it was)
+        _u = seg(t, 14.2, 15.0)
+        gy = lerp(GROUND, CAST_BOTTOM, ease_io(_u))
+        _hop = 0.18 * hs * math.sin(math.pi * _u) ** 0.6
         fF, fB = C.gait(t / 1.05, stride=0.26 * hs, lift=0.05 * hs)
+        fF = (fF[0], fF[1] - _hop)
+        fB = (fB[0], fB[1] - _hop)
         bob = -0.013 * hs * abs(math.sin(math.pi * t / 1.05))
         hip_y = gy - 0.455 * hs + bob
         hip = (x, hip_y)
@@ -270,8 +279,12 @@ def draw_figure(c, t, i):
              p["footF"][1] + 0.35 * (q["footF"][1] - p["footF"][1]))
     footB = (p["footB"][0] + 0.35 * (q["footB"][0] - p["footB"][0]),
              p["footB"][1] + 0.35 * (q["footB"][1] - p["footB"][1]))
+    # A thin line figure: thin capsule limbs, no filled torso, no bulk. He asked for the first
+    # version's stick twice; the solid silhouette was our idea and it was wrong for him. The
+    # bright-run floor below is style-dependent and is set from THIS style, not the other way round.
     C.stick(c, p["hip"], footF, footB, p["handF"], p["handB"], h=p.get("h", H), facing=1,
-            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean, shadow=True, solid=True, scrim=True,
+            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean,
+            shadow=True, solid=False, bulk=1.0,
             view=SHOT.azimuth,
             head_tilt=(-0.06, 0.04, -0.10)[i] * (1.0 + 0.4 * math.sin(t * 1.9 + i)),
             body=body, head_fill=(252, 250, 246))
@@ -376,13 +389,15 @@ def draw(t):
 
     def _hud(c):
         font = hud_font()
-        band = FL.stack_band(c, [
+        band = FL.counter_row(c, [
             (T("mot"), days_mot(ts), T("days")),
             (T("dis"), days_dis(ts), T("days")),
             (T("obs"), reps_obs(ts), T("reps")),
-        ], y0=300, pitch=172, label_size=54, num_size=107, unit_size=46, font=font)
+        ], y_label=401, y_value=478, y_unit=548, pitch=313, gutter=24,
+            label_size=64, num_size=148, unit_size=36, font=font,
+            widest="66,351")
         colours = {T("mot"): RED, T("dis"): AMBER, T("obs"): (176, 214, 236)}
-        FL.draw_stack(c, band, colour_of=lambda k: colours.get(k, WHITE),
+        FL.draw_counters(c, band, colour_of=lambda k: colours.get(k, WHITE),
                       unit_colour=(216, 200, 176), num_colour=WHITE,
                       font=font, num_font=S.F_LAT)
         if t >= PAYOFF_T and t < TEXT_OFF:

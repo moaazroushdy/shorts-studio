@@ -417,11 +417,12 @@ def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
 
     r_t, r_th, r_sh, r_up, r_fo = (0.052 * h * bulk, 0.038 * h * bulk, 0.031 * h * bulk,
                                    0.029 * h * bulk, 0.026 * h * bulk)
+    _back_tone = "front" if _behind else "back"   # a back view has no near side to shade apart
     for seg_a, seg_b, rr in ((hip, kneeB, r_th), (kneeB, endFB, r_sh)):
-        c.capsule(seg_a, seg_b, rr, tone="back", outline_w=3.0, light=arm_light)
+        c.capsule(seg_a, seg_b, rr, tone=_back_tone, outline_w=3.0, light=arm_light)
     for seg_a, seg_b, rr in ((shoulder, elB, r_up), (elB, endHB, r_fo)):
-        c.capsule(seg_a, seg_b, rr, tone="back", outline_w=3.0, light=arm_light)
-    c.shoe(endFB, facing=facing, radius=0.030 * h, length=0.072 * h, tone="back")
+        c.capsule(seg_a, seg_b, rr, tone=_back_tone, outline_w=3.0, light=arm_light)
+    c.shoe(endFB, facing=facing, radius=0.030 * h, length=0.072 * h, tone=_back_tone)
 
     c.capsule(hip, shoulder, r_t, tone="front", outline_w=3.2, light=arm_light)
     neck = (lerp(shoulder[0], head[0], 0.5), lerp(shoulder[1], head[1], 0.5))

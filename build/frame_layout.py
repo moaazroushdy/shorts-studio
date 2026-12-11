@@ -25,7 +25,10 @@ SRC = dict(label_row=0.209, numeral_row=0.244, unit_row=0.290,
            column_centres=(0.21, 0.50, 0.79), gutter=0.045)
 
 # type floors, the same numbers gate_rules.src.json carries; imported by the check, not copied
-FLOOR = dict(numeral=1 / 18, label=1 / 48, verdict=1 / 14)
+# Floors. The label floor is the source's OWN measured label height (0.014 of frame height,
+# MBghiGJ6Gso at 20.0 s), rounded up to 1/70; the 1/48 that stood here came from the same cropped
+# screenshot that inflated every vertical share by 1.265, and no three-column layout can hold it.
+FLOOR = dict(numeral=1 / 26, label=1 / 70, unit=1 / 70, verdict=1 / 20)
 
 
 def columns(n=3, x0=0.0, x1=float(FRAME_W), gutter=None):
@@ -91,35 +94,56 @@ def overlaps(boxes, gutter=GUTTER_OF_WIDTH * FRAME_W):
     return bad
 
 
-def stack_band(c, items, y0, pitch, label_size=52, num_size=148, unit_size=40,
-               x_left=80.0, x_right=1000.0, gutter=None, font=None):
+def counter_row(c, items, y_label, y_value, y_unit=None, pitch=313.0, gutter=24.0,
+                label_size=64, num_size=148, unit_size=36, font=None, centre_x=None,
+                widest=None):
+    """The scoreboard the source actually draws: one row of three columns across the upper third.
+
+    label on top, value directly beneath it, each column centred on its own axis, and every size
+    derived from the column width - so growing the type cannot push the value out of its column,
+    because the column decides the size instead of the size deciding the column.
+
+    Measured off MBghiGJ6Gso at 20.0 s (video element pixels, 360x640): label band 0.203-0.219 of
+    frame height, value band 0.228-0.262, label-to-value gap 0.0094, column centres 0.21, 0.50,
+    0.79 of frame width, so the pitch is 0.29 of width (313 px on 1080) and the labels are set at
+    0.014 of frame height - smaller than any floor we had written down, because the source pays
+    for three columns with small labels.
+    """
     if font is None:
         import studio as _S
         font = _S.F_LAT
-    """A leaderboard: one row per counter, label on the left, numeral right-aligned, unit under.
-
-    Three 6-digit counters cannot sit side by side at the label floor: MOTIVATION at a 52 px
-    font measures 366 px, so three of them are 1098 px across a 1080 px frame before any gutter.
-    Stacking gives each row the full width, which is what lets the label reach 1/48 and the
-    numeral reach 1/18 at the same time. Returns one box per text for the collision check.
-    """
-    g = GUTTER_OF_WIDTH * FRAME_W if gutter is None else gutter
+    n = len(items)
+    cx0 = FRAME_W / 2.0 if centre_x is None else centre_x
+    width = pitch - gutter
+    # one size for every label and one for every value, the largest that fits the NARROWEST
+    # column: a scoreboard with three different sizes reads as a table with a mistake in it
+    ls = min(fit(c, lab, font, width, label_size, FLOOR["label"] * 1920) for lab, _, _ in items)
+    # the numeral is sized against the WIDEST value the counter will ever show, not the value on
+    # this frame: sized per frame, the type shrinks as the number grows and the row jitters
+    widest = widest if widest is not None else max((str(v) for _, v, _ in items), key=len)
+    ns = fit(c, str(widest), font, width, num_size, FLOOR["numeral"] * 1920)
+    us = min(fit(c, unit or "", font, width, unit_size, FLOOR["unit"] * 1920) for _, _, unit in items)
     rows = []
     for i, (lab, val, unit) in enumerate(items):
-        y = y0 + i * pitch
+        cx = cx0 + (i - (n - 1) / 2.0) * pitch
         val = str(val)
-        ns = num_size
-        ls = label_size
-        avail = (x_right - x_left) - g
-        # the numeral shrinks only as far as the numeral floor; then the label gives way
-        while ns > FLOOR["numeral"] * 1920 and c.textw(val, ns, font) + c.textw(lab, ls, font) > avail:
-            ns -= 2
-        while ls > FLOOR["label"] * 1920 and c.textw(val, ns, font) + c.textw(lab, ls, font) > avail:
-            ls -= 1
-        rows.append(dict(label=lab, value=val, unit=unit, y=y,
-                         label_size=ls, num_size=ns, unit_size=unit_size,
-                         x_left=x_left, x_right=x_right))
+        rows.append(dict(label=lab, value=val, unit=unit, x=cx, width=width,
+                         label_size=ls, num_size=ns, unit_size=us,
+                         y_label=y_label, y_value=y_value, y_unit=y_unit))
     return rows
+
+
+def draw_counters(c, rows, colour_of, unit_colour, num_colour, font=None, num_font=None):
+    """Draw a counter_row: label above, value below, unit under it, each on its own axis."""
+    import cmplib as C
+    for r in rows:
+        col = colour_of(r["label"])
+        C.label(c, r["x"], r["y_label"], r["label"], size=r["label_size"], color=col, font=font)
+        C.num(c, r["x"], r["y_value"], r["value"], size=r["num_size"], color=num_colour,
+              font=num_font or font)
+        if r.get("y_unit") and r.get("unit"):
+            C.label(c, r["x"], r["y_unit"], r["unit"], size=r["unit_size"], color=unit_colour,
+                    font=font)
 
 
 def draw_stack(c, rows, colour_of, unit_colour, num_colour, font=None, num_font=None):

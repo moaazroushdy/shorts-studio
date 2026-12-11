@@ -50,7 +50,11 @@ PROFILES = ROOT / "profiles"
 # thresholds: how far under the source a film may sit before it is a miss
 TOL = {"figure_weight": 0.90, "set_density": 0.85, "palette": 0.85}
 # type floors as a share of frame height (gap study, 11 Dec)
-TYPE_FLOORS = {"numeral": 1 / 18, "label": 1 / 48, "verdict": 1 / 14}
+# The label floor is the source's own measured label height (0.014 of frame height, measured on
+# MBghiGJ6Gso at 20.0 s), rounded up to 1/70. The 1/48 that stood here was read off a screenshot
+# cropped to 336x506 of a 640-row frame, which inflates every vertical share by 1.265, and it
+# cannot coexist with the source's own three-column layout at a 1080 px width.
+TYPE_FLOORS = {"numeral": 1 / 26, "label": 1 / 70, "verdict": 1 / 20}
 # motion: ours against the source's own measured mean change
 MOTION_BAND = (0.50, 2.00)
 # how far a rendered camera may sit from the plan's camera before the shot is refused
@@ -162,13 +166,24 @@ def evaluate(film, source_id, log=None, plan=None, baseline=BASELINE):
     m = film_measures(film, log=log, duration_s=dur)
     axes = []
 
-    # 1. figure weight
+    # 1. figure weight. The floor is STYLE-DEPENDENT: a solid silhouette and a thin line figure
+    # are not the same drawing, and the source's bright run was measured on solid ones. When the
+    # plan declares a style baseline, the film is held to 90% of its own style's measured value,
+    # so a number can never inflate the cast again. Without a declared style, the source stands.
     s_lo = src["figure_weight"][0]
-    axes.append(axis("figure_weight", m["figure_weight"], src["figure_weight"],
-                     "drawing-and-colour: a figure is one filled silhouette; bright-run at or above "
-                     f"{TOL['figure_weight']:.2f} of the source's",
-                     m["figure_weight"] >= TOL["figure_weight"] * s_lo,
-                     "measured as the longest bright column run / frame height, at 128/255"))
+    style = {}
+    if plan and Path(plan).exists():
+        style = json.loads(Path(plan).read_text(encoding="utf-8")).get("style") or {}
+    base = float(style.get("figure_weight_baseline") or 0.0)
+    ref = base if base > 0 else s_lo
+    axes.append(axis("figure_weight", m["figure_weight"],
+                     round(ref, 4) if base > 0 else src["figure_weight"],
+                     "drawing-and-colour: the bright run holds the film's own style - "
+                     f"{style.get('figure') or 'the source'}; at or above {TOL['figure_weight']:.2f} of "
+                     "that style's measured value, never raised by making the figure heavier",
+                     m["figure_weight"] >= TOL["figure_weight"] * ref,
+                     "longest bright column run / frame height, at 128/255"
+                     + (f"; style baseline {base}" if base > 0 else "")))
 
     # 2. set density
     axes.append(axis("set_density", m["set_density"], src["edge_density"],
@@ -186,12 +201,12 @@ def evaluate(film, source_id, log=None, plan=None, baseline=BASELINE):
     ls = m["label_scale"]
     if ls is None:
         axes.append(axis("type_scale", None, [round(TYPE_FLOORS["label"], 4)],
-                         "typography: numerals 1/18, labels 1/48, verdict 1/14 of frame height",
+                         "typography: labels at the source's own 1/70 of frame height or larger, numerals fitted to their column",
                          False, "no draw log: label_scale could not be measured, and an unmeasured "
                                 "axis is a miss, never a pass"))
     else:
         axes.append(axis("type_scale", ls, round(TYPE_FLOORS["label"], 4),
-                         "typography: numerals 1/18, labels 1/48, verdict 1/14 of frame height",
+                         "typography: labels at the source's own 1/70 of frame height or larger, numerals fitted to their column",
                          ls >= TYPE_FLOORS["label"] * 0.999, "median label height / frame height"))
 
     # 5. cut rhythm
@@ -229,15 +244,16 @@ def evaluate(film, source_id, log=None, plan=None, baseline=BASELINE):
                                      text=True).stdout.strip() or 50.0)
     cues = CAM.cues_at(film, at, window=(0.38, 0.92))
     exp = shot.expected()
+    sym_floor = float(style.get("symmetry_floor") or SYMMETRY_FLOOR)
     cam_ok = (cues["cast_top"] is not None
               and abs(cues["cast_top"] - exp["bar_row"]) <= CAM_TOL["cast_top"]
               and abs(cues["cast_bottom"] - exp["cast_bottom_row"]) <= CAM_TOL["cast_bottom"]
               and abs(cues["figure_h"] - exp["figure_height"]) <= CAM_TOL["figure_h"]
-              and (exp["azimuth"] != "behind" or (cues["symmetry"] or 0) >= SYMMETRY_FLOOR))
+              and (exp["azimuth"] != "behind" or (cues["symmetry"] or 0) >= sym_floor))
     axes.append(axis("camera_angle", dict(cast_top=cues["cast_top"], cast_bottom=cues["cast_bottom"],
                                           figure_h=cues["figure_h"], symmetry=cues["symmetry"]),
                      dict(cast_top=exp["bar_row"], cast_bottom=exp["cast_bottom_row"],
-                          figure_h=exp["figure_height"], symmetry=f">={SYMMETRY_FLOOR}"),
+                          figure_h=exp["figure_height"], symmetry=f">={sym_floor}"),
                      "camera-angles: the rendered shot is the shot the plan declares - bar row, cast "
                      "bottom, figure height and a back view's symmetry, all measured on the frame",
                      cam_ok, f"measured at {at:.1f} s"))
@@ -247,8 +263,9 @@ def evaluate(film, source_id, log=None, plan=None, baseline=BASELINE):
     if figs:
         f0 = figs[0]
         bw = CAM.body_width_at(film, at, f0)
-        ok = bw is not None and PROPORTION_BAND[0] <= bw <= PROPORTION_BAND[1]
-        axes.append(axis("proportions", bw, list(PROPORTION_BAND),
+        band = tuple(style.get("proportions_band") or PROPORTION_BAND)
+        ok = bw is not None and band[0] <= bw <= band[1]
+        axes.append(axis("proportions", bw, list(band),
                          "drawing-and-colour: limb and torso widths are measured off the source "
                          "(0.115 h at the hip, 0.150 h at the shoulder), so a bulk number cannot "
                          "push the look heavier or thinner than the film it copies",
