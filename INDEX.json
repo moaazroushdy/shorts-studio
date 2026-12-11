@@ -175,23 +175,23 @@
    "status": "mandatory",
    "file": "skills/studio-standard/SKILL.md",
    "en": {
-    "what": "The house bar. The clarity bar in his own words, the five gates G1-G5, the ten non-negotiables, the crew table (which role skill to load when), the conflict rules, and the file layout a film is built in. Every other skill defers to it.",
+    "what": "The house bar. The clarity bar in his own words, the five craft standards C1-C5, the ten non-negotiables, the crew table (which role skill to load when), the conflict rules, and the file layout a film is built in. Every other skill defers to it.",
     "inputs": "none",
     "outputs": "the bar a film is judged against",
     "when": "first, before any other studio skill",
     "not": "for craft detail: it names the role skill to load instead"
    },
    "ar": {
-    "what": "سقف البيت: الوضوح، الخمس بوابات، العشر قواعد غير القابلة للتفاوض، وجدول الطاقم.",
+    "what": "سقف البيت: الوضوح بكلامه، الخمس معايير C1-C5، العشر قواعد غير القابلة للتفاوض، وجدول الطاقم.",
     "when": "أول حاجة قبل أى مهارة تانية"
    },
    "overlaps": [
     {
      "with": "workflows/studio-pipeline/GATES.md",
-     "winner": "GATES.md for what runs, studio-standard for what the bar is",
-     "why": "its G1-G5 are the bar by name; GATES.md's G0-G8 are the executable commands. The letter G4 means Craft here and motion QA there, which is a real collision: read the file name, never the letter alone.",
-     "winner_ar": "GATES.md لللى بيتنفّذ، وstudio-standard للسقف نفسه",
-     "why_ar": "الـG1-G5 هى السقف بالاسم، والـG0-G8 فى GATES.md هى الأوامر. الحرف G4 هنا يعنى الحرفة وهناك يعنى تدقيق الحركة، وده تصادم حقيقى: اقرأ اسم الملف ومتقرأش الحرف لوحده."
+     "winner": "each owns its own list: studio-standard for the bar (C1-C5), GATES.md for what runs (G0-G8)",
+     "why": "they used to share the letters G1-G5, and G4 meant Craft in one file and motion QA in the other. studio-standard now numbers its craft standards C1-C5 and says so, so a letter means one thing.",
+     "winner_ar": "كل واحد بيملك ليسته: studio-standard للسقف (C1-C5)، وGATES.md لللى بيتنفّذ (G0-G8)",
+     "why_ar": "كانوا بيتشاركوا حروف G، والـG4 كان يعنى الحرفة فى ملف وتدقيق الحركة فى التانى. studio-standard بقى بيرقّم معاييره C1-C5 وبيقولها، فالحرف بقى معناه واحد."
     }
    ]
   },
@@ -1479,9 +1479,9 @@
  "gaps": [
   {
    "id": "gate-letter-collision",
-   "en": "Two gate numbering systems share the letters G1-G5 and G0-G8. studio-standard's G4 is Craft; GATES.md's G4 is motion QA. Read the file name, never the letter alone. Proposal: rename one set to S1-S5 for the bar.",
-   "ar": "نظامين ترقيم للبوابات بيتشاركوا حروف G. G4 فى studio-standard يعنى الحرفة، وفى GATES.md يعنى تدقيق الحركة. اقرأ اسم الملف مش الحرف. المقترح: تسمية مجموعة السقف S1-S5.",
-   "status": "open"
+   "en": "Two gate numbering systems shared the letters G1-G5: studio-standard's G4 was Craft, GATES.md's G4 was motion QA. Fixed on 11 Dec: studio-standard numbers its craft standards C1-C5 and states that the pipeline's own gates are a different list. A letter means one thing now.",
+   "ar": "نظامين ترقيم للبوابات كانوا بيتشاركوا حروف G: الـG4 فى studio-standard كان الحرفة، وفى GATES.md تدقيق الحركة. اتصلحت يوم ١١ ديسمبر: studio-standard بقى بيرقّم معاييره C1-C5 وبيقول إن بوابات الخط ليستة تانية. الحرف بقى معناه واحد.",
+   "status": "resolved"
   },
   {
    "id": "stage-counts",
@@ -1497,9 +1497,9 @@
   },
   {
    "id": "stale-stubs",
-   "en": "skills/ar-ai-tells.md (13 lines) and skills/brand-context.md (6 lines) are older, shorter versions of files that exist in full under skills/references/, and about forty files cite the stubs. They now hold a pointer to the full file instead of a second copy.",
-   "ar": "skills/ar-ai-tells.md وskills/brand-context.md نسخ أقدم وأقصر من الملفات الكاملة فى skills/references/، وحوالى أربعين ملف بيشاوروا على النسخ القديمة. بقوا دلوقتى إشارة للملف الكامل بدل نسخة تانية.",
-   "status": "open"
+   "en": "skills/ar-ai-tells.md and skills/brand-context.md were older, shorter copies of files that exist in full inside their owning skills, and about forty files cite the stubs. They are pointers now, and they point at the owning copy, not at another pointer. The forty citations still go through a pointer; pointing them straight at the owning file is cosmetic and left undone.",
+   "ar": "skills/ar-ai-tells.md وskills/brand-context.md كانوا نسخ أقدم وأقصر من ملفات كاملة جوه مهاراتها، وحوالى أربعين ملف بيشاوروا عليهم. بقوا إشارة للملف الأصلى مباشرة. الأربعين إشارة لسه بتمر على إشارة، وده شكلى مش وظيفى.",
+   "status": "resolved"
   },
   {
    "id": "missing-mindframe",

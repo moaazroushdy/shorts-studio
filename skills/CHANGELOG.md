@@ -133,7 +133,7 @@ marketing-and-distribution because there is no packaging skill here.
 - The hook window stays 0.0-0.5 s: 1.5 s is ad research, not a YouTube number.
 - No cut-cadence rule: the one controlled experiment found higher pacing reduced completion.
 
-Eight claims refused, each with its reason, in skills/references/shorts-algorithm-2026-12.md. They stay
+Eight claims refused, each with its reason, in skills/virality-and-algorithm/references/shorts-algorithm-2026-12.md. They stay
 refused. The corrected reason sentence is recorded there too: the marketing sources do not agree with
 each other, they contradict each other - four windows, no sample, no date, no method.
 
