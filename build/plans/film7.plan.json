@@ -102,5 +102,9 @@
   "radius_px": 105.1,
   "travel_px": 417.9
  },
- "lane": "push"
+ "lane": "push",
+ "panels": {
+  "count": 2,
+  "layout": "stacked"
+ }
 }

@@ -25,7 +25,7 @@ jobs:
       - name: Install ffmpeg and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-dejavu
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-dejavu zip
 
       - name: Install python packages
         run: python3 -m pip install -r requirements.txt
@@ -33,6 +33,13 @@ jobs:
       - name: Rule library manifest
         working-directory: skills
         run: python3 build_manifest.py --check
+
+      - name: The package can reproduce its own verdict
+        # A package missing a module still imports on the machine that built it and
+        # fails on the machine that receives it. This is what caught build/fidelity.py.
+        run: |
+          git ls-files -z | xargs -0 zip -q /tmp/repo.zip
+          python3 check_package.py /tmp/repo.zip
 
       - name: Committed marketing plan matches a fresh run
         run: python3 skills/titan-business-growth/generate.py --brief skills/titan-business-growth/briefs/shorts-studio.brief.json --check

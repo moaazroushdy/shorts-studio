@@ -17,7 +17,7 @@
   "duration_s": 25.0,
   "width": 1080,
   "height": 1920,
-  "passed": 34,
+  "passed": 35,
   "total": 36,
   "verdict": "REFUSED",
   "failed": [
@@ -25,11 +25,6 @@
     "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
     "pass": false,
     "detail": "moving area film 0.0569 vs source 0.1129 = ratio 0.5 (top 0.48, bottom 0.67); mean-energy ratio 0.43 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.6s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
-   },
-   {
-    "check": "rolling object turns about its own axis",
-    "pass": false,
-    "detail": "rotation could not be measured: [Errno 2] No such file or directory: '/tmp/ss/build/fidelity.py'"
    }
   ],
   "motion": {
@@ -162,8 +157,8 @@
    },
    {
     "check": "rolling object turns about its own axis",
-    "pass": false,
-    "detail": "rotation could not be measured: [Errno 2] No such file or directory: '/tmp/ss/build/fidelity.py'"
+    "pass": true,
+    "detail": "measured 150 deg over 2.0s, expected 228 deg for 418px travel (corr 23.25)"
    },
    {
     "check": "principal pose matches the source",

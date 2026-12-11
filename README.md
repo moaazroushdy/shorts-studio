@@ -72,9 +72,8 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 | skills | 21 |
 | library version | 2026-12-11.12 |
 | library content digest | `7bf78089628f` |
-| gate on `out/film7_en.mp4` | 34 of 36 checks passed, **REFUSED** |
+| gate on `out/film7_en.mp4` | 35 of 36 checks passed, **REFUSED** |
 | the check it fails | motion at parity with the source, grain-thresholded (ratio >= 1.0) |
-| the check it fails | rolling object turns about its own axis |
 | the motion measurement behind that verdict | moving area 0.0569 of the picture against the source's 0.1129, ratio 0.5, top panel 0.48, bottom panel 0.67 |
 | the source it is measured against | jpj3u8o8pv0, 13,937,251 views, read 2026-12-11 15:12 Cairo (13:12Z), read from the watch page's ytInitialPlayerResponse |
 
