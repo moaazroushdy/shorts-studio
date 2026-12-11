@@ -243,6 +243,14 @@ def main():
     lufs_v = float(I[-1]) if I else None
     peak_v = float(P[-1]) if P else None
 
+    # Which lane this film is in decides which physical checks it is asked for. A pusher-and-stone
+    # gate refuses a two-panel comparison film with no stone however close the picture is to its
+    # source, and bolting a decorative stone onto it would be gaming the gate rather than describing
+    # the film. No threshold moves: a lane gets the checks that describe what it claims to do.
+    LANES = {"push": "a figure pushing a prop that must roll without slipping",
+             "comparison": "two stacked panels arguing against each other, no prop physics"}
+    lane = str((plan or {}).get("lane") or "push").strip().lower()
+    chk_lane = lambda: None
     struct_desc = str(((plan or {}).get("source_video") or {}).get("structure", "")).lower()
     is_continuous_cmp = ("counter comparison" in struct_desc) or ("0 hard cuts" in struct_desc) or ("0-cut" in struct_desc)
 
@@ -497,7 +505,7 @@ def main():
     # 1. a rolling prop must turn about its own axis, at the rate its travel implies
     roll_err = None
     roll = (plan or {}).get("rolling")
-    if roll:
+    if roll and lane == "push":
         try:
             import importlib.util as _ilu
             spec = _ilu.spec_from_file_location("fidelity", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "fidelity.py"))
@@ -646,10 +654,61 @@ def main():
     # rotation is the angle it applied. A mask inferred from the picture is how a harness
     # counted the stone as figure on 11 Dec.
     kin2 = os.path.splitext(a.mp4)[0] + ".kinematics.json"
-    if not os.path.exists(kin2):
+    if lane == "comparison":
+        # What a comparison film actually claims: two panels, no cuts, a counter that carries the
+        # argument, and a payoff where the source puts it. Measured from the encoded file and the
+        # draw log, the same way the scorecard reads them.
+        # the clean reference written by deconstruct.py has no "profile" wrapper; the older
+        # hand-written profiles do. Accept both rather than silently comparing against nothing.
+        prof = (ref_profile or {}).get("profile") or (ref_profile or {})
+        if prof.get("payoff_pct") is None and _src0.get("id"):
+            # the clean reference carries motion and layout; the payoff position lives in the
+            # hand-written profile beside it, so read it from there rather than comparing to nothing
+            _alt = STUDIO_DIR / "profiles" / f"{_src0['id']}.json"
+            if _alt.exists():
+                _altp = json.loads(_alt.read_text(encoding="utf-8"))
+                _altp = _altp.get("profile") or _altp
+                prof = dict(_altp, **{k: v for k, v in prof.items() if v is not None})
+        pnl = (plan or {}).get("panels") or {}
+        src_pnl = prof.get("panels") or {}
+        same_layout = (int(pnl.get("count") or 0) == int(src_pnl.get("count") or 0)
+                       and str(pnl.get("layout") or "") == str(src_pnl.get("layout") or ""))
+        chk("lane comparison: panel layout matches the source", same_layout,
+            f"plan {pnl.get('count')}/{pnl.get('layout')} vs source {src_pnl.get('count')}/{src_pnl.get('layout')}")
+        declared_cuts = int(((plan or {}).get("hard_cuts")) if (plan or {}).get("hard_cuts") is not None else 0)
+        measured_cuts = len(changes)
+        chk("lane comparison: cut count matches the source", abs(measured_cuts - declared_cuts) <= 1,
+            f"{measured_cuts} measured change points vs {declared_cuts} declared hard cuts (tolerance 1)")
+        lbl = None
+        lpath = os.path.splitext(a.mp4)[0] + ".labels.json"
+        if os.path.exists(lpath):
+            with open(lpath, encoding="utf-8") as fh:
+                _lf = json.load(fh)
+            seen, times = set(), []
+            for fr in _lf:
+                for it in fr.get("items", []):
+                    if it.get("kind") != "text":
+                        continue
+                    s = re.sub(r"\s+", "", str(it.get("text", "")))
+                    if re.search(r"(?:DAY|يوم)[\d٠-٩]+", s, re.I) or re.fullmatch(r"[\d٠-٩]+", s):
+                        if s not in seen:
+                            seen.add(s); times.append(fr["t"])
+            lbl = (len(seen), times)
+        chk("lane comparison: the counter carries the argument",
+            bool(lbl) and lbl[0] >= 5 and (lbl[1][0] if lbl[1] else 99) <= 0.5,
+            f"{lbl[0] if lbl else 0} distinct counter states, first at {lbl[1][0] if lbl and lbl[1] else 'n/a'}s")
+        if lbl and lbl[1] and prof.get("payoff_pct") is not None:
+            cpl = lbl[1][-1] / dur * 100.0
+            chk("lane comparison: payoff lands where the source's does",
+                abs(cpl - float(prof["payoff_pct"])) <= 3.0,
+                f"counter completes at {cpl:.1f}% vs source {prof['payoff_pct']}% (tolerance 3 points)")
+        else:
+            chk("lane comparison: payoff lands where the source's does", False,
+                "no counter completion or no source payoff_pct to compare against")
+    if lane == "push" and not os.path.exists(kin2):
         chk("rig geometry: knees, hip, trailing leg, slip, stride, spin", False,
             f"no {os.path.basename(kin2)} beside the film: rig geometry unmeasured")
-    else:
+    elif lane == "push":
         try:
             import importlib.util as _ilup
             _sp = _ilup.spec_from_file_location(

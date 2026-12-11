@@ -84,6 +84,9 @@ Nothing above is typed by hand. `build/make_stats.py` reads `skills/rules.json`,
 manifest, the plan the film cites and the gate's own JSON, and writes both this block and
 `site/stats.json`, which the landing page reads. CI regenerates both and fails on any difference, so
 the README, the page and the gate cannot drift apart.
+The manifest digest printed here is this repository's own: the studio's working tree carries a
+different set of skills, so its digest and this one are not meant to match. Each is verified with
+`python3 skills/build_manifest.py --check` against its own file list.
 
 ## The systems page
 
