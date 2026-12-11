@@ -189,6 +189,8 @@ def visual(path):
     band_only = [float(diff[:, r, :].mean()) for r in rows]
 
     lum = f.mean(axis=(1, 2))
+    # the longest still run, used by the still-window report below; empty when nothing was still
+    longest = max(runs, key=lambda r: r[1] - r[0]) if runs else (0.0, 0.0)
     out = {
         "frames": n,
         "duration_s": round(n / FPS, 3),
