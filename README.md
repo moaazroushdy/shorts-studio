@@ -24,6 +24,14 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 
 ![The landing page](docs/landing-page.png)
 
+## The systems page
+
+What happens to a film after it is rendered: six interactive simulators, each one carrying its evidence status.
+
+[Open the page](https://moaazroushdy.github.io/shorts-studio/workflows/shorts-systems-2026/) - one self-contained file, no external requests - and the [working rules](workflows/shorts-systems-2026/SKILL.md) behind it.
+
+The deck those six came from was checked against platform sources on 11 December 2026, and three of its six modules did not survive the check, so the page says so on every module instead of in a footnote.
+
 ## What this is honest about
 
 The gate currently refuses the studio's own reference film. Run on the last English cut, it returns

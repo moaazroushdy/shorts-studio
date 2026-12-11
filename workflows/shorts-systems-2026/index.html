@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230A0A0B'/><rect x='30' y='22' width='40' height='56' rx='9' fill='none' stroke='%23FF4D1E' stroke-width='7'/></svg>">
+<title>Six systems a Short meets, and what is actually known</title>
+<meta name="description" content="An interactive page on Shorts distribution and packaging. Every module carries its evidence status: CONFIRMED where a platform source backs it, DECK'S OWN where it is someone's construction. The simulators show shapes, not predictions.">
+<style>
+  :root{
+    --bg:#0A0A0B; --panel:#111113; --panel2:#151517; --line:#212123; --line2:#2C2C2F;
+    --ink:#F4F1EA; --dim:#8E8A82; --body:#C6C2B9;
+    --acc:#FF4D1E; --ok:#5FD08A; --warn:#F2B33D; --info:#7FB2FF;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  html,body{max-width:100%}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:var(--ink)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- header ---------- */
+  header{padding:34px 0 30px}
+  .brand{font:600 11px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .brand b{color:var(--ink);font-weight:600}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--acc);display:inline-block}
+  h1{font-size:clamp(2rem,7.4vw,3.9rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:20px 0 0;max-width:20ch}
+  .lead{font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.35;letter-spacing:-.012em;color:var(--body);margin:16px 0 0;max-width:44ch;font-weight:500}
+
+  .contract{border:1px solid var(--line2);background:linear-gradient(180deg,#131315,#0E0E10);border-radius:16px;padding:18px;margin:24px 0 0}
+  .contract h2{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+  .contract ul{list-style:none;display:grid;gap:12px}
+  .contract li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15px;line-height:1.5;color:var(--body)}
+  .contract li b{color:var(--ink)}
+  .contract .ic{font:600 11px/20px var(--mono);text-align:center;color:var(--acc);border:1px solid var(--line2);border-radius:6px;height:20px;width:20px}
+
+  /* ---------- tags ---------- */
+  .tag{display:inline-flex;align-items:center;gap:6px;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:7px;border:1px solid;white-space:nowrap}
+  .tag.ok{color:var(--ok);border-color:#204a33;background:#0E1A14}
+  .tag.own{color:var(--warn);border-color:#4a3a16;background:#191307}
+  .tag.ill{color:var(--info);border-color:#1e3552;background:#0B131C}
+  .tag.no{color:#F08A8A;border-color:#4a2020;background:#1A0E0E}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:30;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:26px}
+  .navrow{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+  .navrow::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font:600 11px/1 var(--mono);letter-spacing:.06em;padding:9px 11px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--body);cursor:pointer;text-decoration:none;white-space:nowrap}
+  .chip:hover{border-color:#3a3a3f;color:var(--ink)}
+  .chip i{font-style:normal;color:var(--dim);margin-right:6px}
+  .chip.ok i{color:var(--ok)}
+  .chip.own i{color:var(--warn)}
+  .navspacer{flex:1 0 8px}
+  #evidenceBtn{flex:0 0 auto;font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 11px;border-radius:8px;border:1px solid #2b4a3a;background:#0E1A14;color:var(--ok);cursor:pointer;white-space:nowrap}
+  #evidenceBtn[aria-pressed="true"]{background:var(--ok);color:#06120C;border-color:var(--ok)}
+
+  /* ---------- modules ---------- */
+  .mod{padding:44px 0 6px;border-top:1px solid var(--line);margin-top:34px;transition:opacity .3s}
+  .mod:first-of-type{border-top:0}
+  .modhead{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+  .num{font:700 12px/1 var(--mono);color:var(--acc);padding-top:6px;letter-spacing:.08em}
+  .kicker{font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .mod h2{font-size:clamp(1.4rem,4.6vw,2.1rem);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:9px 0 0;max-width:26ch}
+  .shows{margin:14px 0 0;font-size:15.5px;line-height:1.55;color:var(--body);max-width:62ch}
+  .shows b{color:var(--ink);font-weight:700}
+  .stage{margin:18px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+  .btn{font:600 12.5px/1 var(--sans);padding:11px 14px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);cursor:pointer}
+  .btn:hover{border-color:#3d3d43}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--acc);border-color:var(--acc);color:#170700;font-weight:700}
+  .btn.small{font-size:11.5px;padding:9px 11px}
+  .btn[aria-pressed="true"]{background:#221b12;border-color:#5a4517;color:var(--warn)}
+  .seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--panel2)}
+  .seg button{font:600 11.5px/1 var(--sans);padding:10px 12px;background:transparent;border:0;color:var(--body);cursor:pointer;border-right:1px solid var(--line2)}
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:#241a10;color:var(--acc);font-weight:700}
+  .illus{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--dim);letter-spacing:.02em}
+  .readout{font:600 12px/1.5 var(--mono);color:var(--ink);letter-spacing:.01em}
+  .readout span{color:var(--dim);font-weight:500}
+  details.src{margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
+  details.src summary{cursor:pointer;font:600 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);list-style:none}
+  details.src summary::-webkit-details-marker{display:none}
+  details.src summary::before{content:"+ ";color:var(--acc)}
+  details.src[open] summary::before{content:"- "}
+  .srcbody{margin:12px 0 0;display:grid;gap:9px;font-size:14px;line-height:1.55;color:var(--body)}
+  .srcbody .row{display:grid;grid-template-columns:64px 1fr;gap:10px}
+  .srcbody .row b{font:600 10px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .srcbody a{color:var(--info);text-decoration:none;word-break:break-word}
+  .srcbody a:hover{text-decoration:underline}
+
+  /* ---------- module 1: gate ---------- */
+  .gatewrap{position:relative;height:330px;background:radial-gradient(120% 90% at 12% 50%,#121214 0%,#0C0C0E 60%,#0A0A0B 100%)}
+  #gateCanvas{display:block;width:100%;height:100%}
+  .glabel{position:absolute;font:600 9px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);pointer-events:none;text-align:center}
+  .glabel b{display:block;color:var(--body);font-weight:700;letter-spacing:.1em}
+  .glabel.up{left:2%;top:50%;transform:translateY(-50%);width:15%}
+  .glabel.seed{left:29%;top:8%;width:22%}
+  .glabel.out{right:2%;top:26%;width:16%}
+  .glabel.tap{right:6%;bottom:10%;width:20%;color:#6d6259}
+  .gatefoot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--line);background:#0E0E10}
+  .gatefoot .readout{flex:1 1 200px}
+  .slider{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+  .slider label{font:600 10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent;flex:1;min-width:90px}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#2C2C2F}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-top:-6px;border:0;cursor:pointer}
+  input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#2C2C2F}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--acc);cursor:pointer}
+  .toast{margin:0 14px 14px;padding:11px 13px;border-radius:10px;border:1px solid #4a3a16;background:#191307;color:#E8D5AE;font-size:13.5px;line-height:1.5;display:none}
+  .toast.show{display:block}
+  .toast b{color:var(--warn)}
+
+  /* ---------- module 2: hook phone ---------- */
+  .hookstage{display:grid;gap:18px;padding:20px 14px 18px;justify-items:center;justify-content:center}
+  .phone{width:214px;aspect-ratio:9/17;border-radius:26px;border:1px solid #33333a;background:#000;padding:7px;box-shadow:0 18px 50px -20px #000 inset,0 0 0 1px #0d0d0f;position:relative}
+  .pscreen{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:linear-gradient(170deg,#1b1b20,#0d0d10)}
+  .film{position:absolute;inset:0;display:grid;place-items:center}
+  .filmnum{font:800 74px/1 var(--sans);color:#F4F1EA;letter-spacing:-.05em;transform-origin:50% 55%;will-change:transform,opacity}
+  .filmlabel{position:absolute;left:0;right:0;bottom:24%;text-align:center;font:600 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9a958c}
+  .hud{position:absolute;left:8px;top:8px;font:600 10px/1 var(--mono);color:#8E8A82;letter-spacing:.08em}
+  .swipe{position:absolute;left:4px;right:4px;bottom:10px;white-space:nowrap;transform:translateY(6px);opacity:0;transition:opacity .25s,transform .25s;font:600 8.5px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);text-align:center}
+  .swipe.on{opacity:1;transform:translate(-50%,0)}
+  .rulerbox{width:100%;max-width:460px;margin:0 auto}
+  .ruler{position:relative;height:64px;margin:2px 0 0}
+  .rline{position:absolute;left:0;right:0;top:30px;height:1px;background:var(--line2)}
+  .rline .tick{position:absolute;top:-3px;width:1px;height:7px;background:#3a3a3f}
+  .mark{position:absolute;top:30px;width:1px;height:0}
+  .mark i{position:absolute;left:-1px;top:-24px;width:2px;height:26px;background:currentColor;display:block}
+  .mark span{position:absolute;left:0;font:600 9px/1.1 var(--mono);letter-spacing:.06em;white-space:nowrap;transform:translateX(-50%)}
+  .mark.deck{color:var(--acc)}
+  .mark.deck span{top:-40px;color:var(--acc)}
+  .mark.other{color:#6a6a72}
+  .mark.other span{top:8px;color:#7d7d86}
+  .playhead{position:absolute;top:16px;width:0;height:30px;border-left:1px solid var(--ink)}
+  .hookmark{position:absolute;top:10px;width:0;height:42px;border-left:2px dashed var(--info)}
+  .hookmark span{position:absolute;left:4px;top:-2px;font:600 9px/1 var(--mono);letter-spacing:.06em;color:var(--info);white-space:nowrap}
+  .rangebox{display:grid;gap:6px;margin-top:6px}
+  .rangebox .rrow{display:grid;grid-template-columns:66px 1fr;gap:10px;align-items:center}
+  .rangebox label{font:600 9.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .legend{font:500 11px/1.6 var(--mono);color:var(--dim);margin:10px 0 0;letter-spacing:.01em}
+
+  /* ---------- module 3: retention ---------- */
+  .retstage{padding:16px 12px 6px}
+  #retSvg{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair}
+  .retfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px 14px;border-top:1px solid var(--line)}
+
+  /* ---------- module 4: engagement ---------- */
+  .enggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px}
+  .card{display:block;align-content:start;border:1px solid var(--line2);border-radius:12px;background:#131315;padding:12px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+  .card:hover{border-color:#3d3d43}
+  .card .ct{display:flex;justify-content:space-between;align-items:center;gap:6px;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .card .cv{display:block;font:800 22px/1.1 var(--sans);letter-spacing:-.02em;margin:9px 0 0}
+  .card .cv s{color:#7a6f66;text-decoration-thickness:2px}
+  .card .cv em{font:600 9px/1 var(--mono);font-style:normal;letter-spacing:.1em;color:var(--warn);margin-left:6px;vertical-align:2px}
+  .card .bar{display:block;height:4px;border-radius:2px;background:#242427;margin:10px 0 0;overflow:hidden}
+  .card .bar i{display:block;height:100%;background:var(--acc);width:20%}
+  .card .note{display:none;margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--body);border-top:1px solid var(--line);padding-top:9px}
+  .card[aria-expanded="true"]{border-color:#3d3d43;background:#17171a}
+  .card[aria-expanded="true"] .note{display:block}
+  .card.dim{opacity:.5}
+  .verdict{margin:0 14px 14px;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);background:#0E0E10;font-size:13.5px;line-height:1.55;color:var(--body)}
+  .verdict b{color:var(--ink)}
+
+  /* ---------- module 5: surfaces ---------- */
+  .surftabs{display:flex;gap:6px;overflow-x:auto;padding:12px 14px 0;scrollbar-width:none}
+  .surftabs::-webkit-scrollbar{display:none}
+  .surftabs button{flex:0 0 auto;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 10px;border-radius:8px;border:1px solid var(--line2);background:#131315;color:var(--body);cursor:pointer}
+  .surftabs button[aria-pressed="true"]{background:#1c1410;border-color:#5a2a17;color:var(--acc)}
+  .surfstage{display:grid;grid-template-columns:1fr;gap:14px;padding:14px;justify-items:center}
+  .surface{width:190px;aspect-ratio:9/16;border-radius:14px;border:1px solid #33333a;background:#000;position:relative;overflow:hidden;touch-action:none}
+  .chrome{position:absolute;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#111114;pointer-events:none}
+  .chrome.top{top:0;height:24px;border-bottom:1px solid #26262b;justify-content:flex-start;padding-left:9px;font:600 8.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8E8A82}
+  .chrome.bot{bottom:0;height:30px;border-top:1px solid #26262b;gap:14px}
+  .chrome.bot i{width:4px;height:4px;border-radius:50%;background:#4a4a52;display:block}
+  .chrome.bot i:first-child{background:var(--ink)}
+  .cover{position:absolute;left:0;right:0;height:152px;top:50%;transform:translateY(-50%);background:linear-gradient(150deg,#3a1a12,#1a1311 72%);border-top:1px solid #5a3a2c;border-bottom:1px solid #5a3a2c;overflow:hidden;cursor:grab;z-index:2}
+  .cover .big{position:absolute;left:10px;top:6px;font:800 40px/1 var(--sans);letter-spacing:-.04em;color:#FFB59F}
+  .cover .cap{position:absolute;left:10px;bottom:7px;right:10px;font:700 11px/1.25 var(--sans);color:#F4F1EA}
+  .cover .edge{position:absolute;right:6px;top:6px;font:700 10px/1.2 var(--mono);color:#ff9b7d;letter-spacing:.06em;text-align:right}
+  .playling{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#1d1f26,#0b0b0e);z-index:1}
+  .playling .pulse{width:52px;height:52px;border-radius:50%;border:1px solid #3a3a42;display:grid;place-items:center;font:700 15px/1 var(--mono);color:#c9c4bb;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.14);opacity:1}}
+  .safe{position:absolute;inset:0;pointer-events:none;display:none;z-index:5}
+  .safe.on{display:block}
+  .safe .band{position:absolute;left:0;right:0;background:rgba(127,178,255,.10);border-top:1px dashed rgba(127,178,255,.5);border-bottom:1px dashed rgba(127,178,255,.5)}
+  .safe .band.top{top:0;height:12%}
+  .safe .band.bot{bottom:0;height:14%}
+  .safe .margin{position:absolute;left:7%;right:7%;top:12%;bottom:14%;border:1px dashed rgba(127,178,255,.35);border-radius:4px}
+  .surfnote{font-size:13.5px;line-height:1.55;color:var(--body);max-width:34ch}
+  .surfnote b{color:var(--ink)}
+  .surfside{display:grid;gap:10px;justify-items:start}
+
+  /* ---------- module 6: heatmap ---------- */
+  .heatwrap{padding:14px 14px 6px;overflow-x:auto}
+  .heat{display:grid;grid-template-columns:26px repeat(24,minmax(0,1fr));gap:2px}
+  .hlab{font:600 8.5px/1 var(--mono);color:var(--dim);letter-spacing:.04em;display:flex;align-items:center}
+  .hlab.h{justify-content:center;color:#6b6b73}
+  .cell{aspect-ratio:1;border-radius:3px;background:#161618;border:1px solid #1d1d20;cursor:pointer;padding:0}
+  .cell:hover{border-color:#4a4a52}
+  .cell[data-slot="1"]{outline:2px solid var(--info);outline-offset:1px}
+  .heatfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 14px 14px;border-top:1px solid var(--line);background:#0E0E10}
+  .plat{display:none;margin:0 14px 14px;padding:12px 13px;border-radius:10px;border:1px solid #2b4a3a;background:#0E1A14;font-size:13.5px;line-height:1.55;color:#BFD9C9}
+  .plat.show{display:block}
+  .plat b{color:var(--ok)}
+
+  /* ---------- craft ---------- */
+  .craft{margin:44px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .craft h2{font-size:clamp(1.4rem,4.4vw,2rem);letter-spacing:-.025em;font-weight:800;margin:9px 0 0;max-width:26ch}
+  .craftgrid{display:grid;gap:12px;margin:18px 0 0}
+  .craftbox{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px}
+  .crafthead{font:700 15px/1.35 var(--sans);color:var(--ink)}
+  .crafthead span{font:600 10px/1 var(--mono);letter-spacing:.12em;color:var(--dim);display:block;margin-bottom:6px;text-transform:uppercase}
+  .craftbox p{font-size:14px;line-height:1.55;color:var(--body);margin:9px 0 0}
+  .craftbox label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 7px}
+  .craftbox textarea{width:100%;background:#0B0B0D;border:1px solid var(--line2);border-radius:9px;color:var(--ink);font:inherit;font-size:14.5px;line-height:1.5;padding:11px 12px;resize:vertical;min-height:76px}
+  .craftbox textarea:focus{outline:none;border-color:#4a4a52}
+  .endopts{display:grid;gap:8px;margin:12px 0 0}
+  .endopt{border:1px solid var(--line2);border-radius:10px;background:#131315;padding:11px 12px;font-size:13.5px;line-height:1.5;color:var(--body)}
+  .endopt b{color:var(--ink);display:block;font-size:14px;margin-bottom:3px}
+  .endopt.caution{border-color:#4a3a16;background:#191307;color:#E8D5AE}
+  @media (min-width:720px){ .craftgrid{grid-template-columns:1fr 1fr} }
+
+  /* ---------- refusals ---------- */
+  .refuse{margin:44px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .refuse h2{font-size:clamp(1.4rem,4.4vw,2rem);letter-spacing:-.025em;font-weight:800;margin:9px 0 0;max-width:24ch}
+  .reflist{list-style:none;margin:18px 0 0;display:grid;gap:10px}
+  .reflist li{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px 14px}
+  .reflist .rh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:700 14.5px/1.3 var(--sans);color:var(--ink)}
+  .reflist .rh s{color:#7a6f66;text-decoration-thickness:2px}
+  .reflist p{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:var(--body)}
+
+  /* ---------- sources ---------- */
+  .sources{margin:44px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .sources ol{margin:16px 0 0;padding-left:20px;display:grid;gap:11px;font-size:13.5px;line-height:1.55;color:var(--body)}
+  .sources li b{color:var(--ink)}
+  .sources a{color:var(--info);text-decoration:none;word-break:break-word}
+  .sources a:hover{text-decoration:underline}
+  .sources .rd{font:600 10px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em;display:block;margin-top:2px}
+  footer{margin:44px 0 0;padding:24px 0 46px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--dim)}
+  footer a{color:var(--body)}
+
+  body.evidence-only .mod[data-tag="own"],body.evidence-only .mod[data-tag="mixed"]{opacity:.34}
+  body.evidence-only .mod[data-tag="own"] .stage,body.evidence-only .mod[data-tag="mixed"] .stage{filter:grayscale(1)}
+  body.evidence-only .mod[data-tag="own"]::after,body.evidence-only .mod[data-tag="mixed"]::after{content:"dimmed: nothing in this module rests on a platform source";display:block;font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--warn);margin:14px 0 0}
+
+  @media (max-width:560px){
+    .gatefoot{flex-direction:column;align-items:stretch;gap:10px}
+    .slider{flex-wrap:wrap}
+    .glabel{font-size:8px}
+    .glabel.up{width:20%}
+    .glabel.seed{left:26%;width:30%}
+    .glabel.out{right:4%;width:34%;text-align:right}
+    .glabel.tap{right:4%;width:34%;text-align:right}
+    .hookstage{padding:16px 12px}
+    .surfnote{max-width:none}
+  }
+  @media (min-width:720px){
+    body{font-size:18px}
+    .wrap{padding:0 24px}
+    header{padding:52px 0 36px}
+    .contract{padding:22px 24px}
+    .contract ul{grid-template-columns:1fr 1fr;gap:14px 22px}
+    .mod{padding:56px 0 8px}
+    .modhead{grid-template-columns:52px 1fr;gap:16px}
+    .gatewrap{height:380px}
+    .hookstage{grid-template-columns:auto 1fr;justify-items:start;align-items:center;padding:24px}
+    .phone{width:236px}
+    .enggrid{grid-template-columns:repeat(4,1fr);padding:18px}
+    .surfstage{grid-template-columns:auto 1fr;align-items:center;padding:18px;justify-items:start;gap:22px}
+    .surface{width:210px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .playling .pulse{animation:none}
+    *{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand"><span class="dot"></span><b>Shorts systems 2026</b><span>/</span><span>a rebuild of a deck we were shown</span></div>
+  <h1>Six things a Short meets. Three of them survive a source check.</h1>
+  <p class="lead">Six interactive simulators for the parts of a Short that are not the film: the gate it enters, the first seconds, the pacing, the engagement, the cover, the clock. Each one carries what is actually known about it.</p>
+
+  <div class="contract">
+    <h2>The rules of this page</h2>
+    <ul>
+      <li><span class="ic">1</span><span><b>A shape, not a number.</b> Every simulator here shows how a mechanism behaves when you push it. None of them predicts your reach, your retention or your views. Where a figure appears, it is labelled illustrative next to it.</span></li>
+      <li><span class="ic">2</span><span><b>Two tags, no third.</b> <span class="tag ok">CONFIRMED</span> means a platform source backs the claim, and the source and the date are on the module. <span class="tag own">DECK'S OWN</span> means it is someone's construction, including ours. Nothing on this page is marked confirmed because it sounds right.</span></li>
+      <li><span class="ic">3</span><span><b>The numbers are only three kinds.</b> Measured by us and cited, quoted from a named source with its date, or the deck's own figure shown as the deck's. A percentage with no sample behind it is not printed here at all, except where we are striking it out.</span></li>
+      <li><span class="ic">4</span><span><b>What this page is not.</b> It is not a rendering or quality gate. The studio's own gate refuses a film on measured parity with its source; that lives in <span class="mono">gate.py</span> and it is stricter than anything here. This page is about distribution and packaging.</span></li>
+    </ul>
+  </div>
+</header>
+
+<nav>
+  <div class="navrow" role="navigation" aria-label="Modules">
+    <a class="chip" href="#m1"><i>01</i>Gate</a>
+    <a class="chip" href="#m2"><i>02</i>First seconds</a>
+    <a class="chip" href="#m3"><i>03</i>Pacing</a>
+    <a class="chip" href="#m4"><i>04</i>Engagement</a>
+    <a class="chip" href="#m5"><i>05</i>Cover</a>
+    <a class="chip" href="#m6"><i>06</i>Clock</a>
+    <span class="navspacer"></span>
+    <button id="evidenceBtn" aria-pressed="false" title="Dim every module that does not rest on a platform source">Evidence only</button>
+  </div>
+</nav>
+
+<!-- ============ 01 ============ -->
+<section class="mod" id="m1" data-tag="mixed">
+  <div class="modhead">
+    <div class="num">01</div>
+    <div>
+      <div class="kicker">Distribution gate</div>
+      <h2>The seed test is real. The three stages are not.</h2>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag ok">Confirmed &middot; a seed test exists</span>
+    <span class="tag own">Deck's own &middot; the three named stages</span>
+  </div>
+  <p class="shows"><b>Shows</b> the shape of a gate: a small first audience decides whether distribution widens or tapers. <b>Does not show</b> how many viewers a seed is, what share has to stay, or what happens to your film.</p>
+
+  <div class="stage">
+    <div class="gatewrap" id="gateWrap">
+      <canvas id="gateCanvas" aria-label="Particles entering a seed audience and either passing a gate or tapering away"></canvas>
+      <div class="glabel up"><b>Upload</b>a film</div>
+      <div class="glabel seed"><b>Seed audience</b>small, chosen by the system</div>
+      <div class="glabel out"><b>Wider</b>distribution</div>
+      <div class="glabel tap"><b>Taper</b>the test stalls</div>
+    </div>
+    <div class="gatefoot">
+      <div class="slider">
+        <label for="gateStay">Seed that stays (illustrative)</label>
+        <input id="gateStay" type="range" min="5" max="95" step="1" value="35" aria-describedby="gateReadout">
+        <span class="readout" id="gateStayVal">35%</span>
+      </div>
+      <div class="readout" id="gateReadout">Nothing sent yet</div>
+    </div>
+    <div class="controls" style="padding:0 14px 14px">
+      <button class="btn primary" id="gateRun">Send a new upload</button>
+      <button class="btn" id="gateRepost">Repost the same film</button>
+    </div>
+    <div class="toast" id="gateToast"></div>
+  </div>
+  <p class="illus"><span class="tag ill">Illustrative</span> the slider is your input and the particle count is ours. Neither is a threshold.</p>
+
+  <details class="src">
+    <summary>What backs this module</summary>
+    <div class="srcbody">
+      <div class="row"><b>Confirmed</b><span>YouTube's Shorts product lead described a seed test in August 2023: a Short is shown to a small group who may enjoy it, and the system widens or tapers from there. No threshold, no audience size and no percentage was published, then or since.</span></div>
+      <div class="row"><b>Deck's own</b><span>The three named stages (seed test, expansion, viral push) and every bar attached to them are the deck's construction. They are not in any platform document we could reach.</span></div>
+      <div class="row"><b>Refused</b><span>The deck's 75 percent gate, its 54 percent amateur figure, its seed size and its completion band. No sample, no date, no method.</span></div>
+      <div class="row"><b>Also refused</b><span>Reposting a film whose test stalled. The Shorts lead said a repost risks a spam flag, and since 1 October 2026 the systems are tuned to reduce reach for content re-uploaded without something of your own.</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="mod" id="m2" data-tag="mixed">
+  <div class="modhead">
+    <div class="num">02</div>
+    <div>
+      <div class="kicker">The first seconds</div>
+      <h2>The window is real. The 1.5 seconds is not a YouTube number.</h2>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag ok">Confirmed &middot; the initial seconds decide</span>
+    <span class="tag own">Deck's own &middot; 1.5 s</span>
+  </div>
+  <p class="shows"><b>Shows</b> where a hook lands on a phone timeline, and how three different published-sounding numbers put the same window in three different places. <b>Does not show</b> when a viewer will leave your film.</p>
+
+  <div class="stage">
+    <div class="hookstage">
+      <div class="phone">
+        <div class="pscreen">
+          <div class="film"><span class="filmnum" id="hookNum">1</span></div>
+          <div class="filmlabel">a Short, playing</div>
+          <div class="hud"><span id="hookClock">0.0</span>s</div>
+          <div class="swipe" id="hookSwipe">finger leaves here &uarr;</div>
+        </div>
+      </div>
+      <div class="rulerbox">
+        <div class="ruler" id="hookRuler">
+          <div class="rline" id="hookLine"></div>
+          <div class="mark deck" style="left:25%"><i></i><span>1.5s &middot; deck</span></div>
+          <div class="mark other" style="left:33.33%"><i></i><span>2s</span></div>
+          <div class="mark other" style="left:50%"><i></i><span>3s</span></div>
+          <div class="playhead" id="hookPlay"></div>
+          <div class="hookmark" id="hookMark"></div>
+        </div>
+        <div class="rangebox">
+          <div class="rrow"><label for="hookTime">Playhead</label><input id="hookTime" type="range" min="0" max="6" step="0.05" value="0" aria-describedby="hookVerdict"></div>
+          <div class="rrow"><label for="hookAt">Hook at</label><input id="hookAt" type="range" min="0" max="6" step="0.1" value="1.5"></div>
+        </div>
+        <div class="controls" style="margin-top:10px">
+          <button class="btn small" id="hookPlayBtn">Play the first 6 s</button>
+        </div>
+        <p class="readout" id="hookVerdict" style="margin-top:12px">Hook at 1.5 s: on the deck's line, before the 2 s claim and the 3 s claim.</p>
+        <p class="legend">The deck says 1.5 s. Other pages put the same window at 2 s and at 3 s. Four numbers, no sample, no method, and YouTube publishes none of them: its own help page says "the initial seconds" and stops there.</p>
+      </div>
+    </div>
+  </div>
+  <p class="illus"><span class="tag ill">Illustrative</span> the six-second film on the phone is a placeholder for yours; the ruler is a ruler, not a measurement.</p>
+
+  <details class="src">
+    <summary>What backs this module</summary>
+    <div class="srcbody">
+      <div class="row"><b>Confirmed</b><span>YouTube Help, "the initial seconds of your content are when viewers decide to stay or move on, especially for Shorts and long-form videos". Read 11 December 2026. No number, no target, no threshold.</span></div>
+      <div class="row"><b>Deck's own</b><span>1.5 seconds. It traces to ad research that measured recall in a feed of ads, not to anything YouTube publishes about Shorts.</span></div>
+      <div class="row"><b>Uncited</b><span>The 2 s and 3 s versions on other pages. They contradict each other, which is the tell: none of them carries a sample.</span></div>
+      <div class="row"><b>Our rule</b><span>Frame 0 is a composed image with the subject already in it, something is already moving, and the first caption lands inside half a second. That is a rule we can check on the encoded file, which is more than any of these windows can say.</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="mod" id="m3" data-tag="own">
+  <div class="modhead">
+    <div class="num">03</div>
+    <div>
+      <div class="kicker">Pacing and retention</div>
+      <h2>Pattern interrupts are craft. There is no published cadence.</h2>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag own">Deck's own &middot; the reset interval</span>
+  </div>
+  <p class="shows"><b>Shows</b> what a pattern interrupt is supposed to do to a retention curve, and what happens when you keep adding them. <b>Does not show</b> your curve, or any real audience's.</p>
+
+  <div class="stage">
+    <div class="retstage">
+      <svg id="retSvg" viewBox="0 0 600 230" role="img" aria-label="An illustrative retention curve. Tap the chart to add a pattern interrupt.">
+        <g id="retGrid"></g>
+        <path id="retGhost" fill="none" stroke="#3a3a40" stroke-width="1.5" stroke-dasharray="4 4"></path>
+        <path id="retArea" fill="url(#retGrad)" opacity=".55"></path>
+        <path id="retLine" fill="none" stroke="#FF4D1E" stroke-width="2.5" stroke-linejoin="round"></path>
+        <g id="retCuts"></g>
+        <text x="8" y="16" fill="#8E8A82" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1.5">SHARE STILL WATCHING &middot; SHAPE ONLY</text>
+        <text x="592" y="222" fill="#6F6B64" font-family="ui-monospace,monospace" font-size="10" text-anchor="end">30 s</text>
+        <text x="8" y="222" fill="#6F6B64" font-family="ui-monospace,monospace" font-size="10">0 s</text>
+        <defs>
+          <linearGradient id="retGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FF4D1E" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#FF4D1E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="retfoot">
+      <div class="seg" role="group" aria-label="Interrupt presets">
+        <button data-ret="none" aria-pressed="true">None</button>
+        <button data-ret="turn" aria-pressed="false">One at the turn</button>
+        <button data-ret="two" aria-pressed="false">Every 2 s</button>
+      </div>
+      <div class="readout" id="retReadout" style="flex:1 1 190px">0 interrupts <span>&middot; end value</span> 34%</div>
+      <button class="btn small" id="retClear">Clear</button>
+    </div>
+  </div>
+  <p class="illus"><span class="tag ill">Illustrative</span> the decay rate and the size of each restore are ours, chosen to be plausible. The percentage at the end of the line is a property of our arithmetic.</p>
+
+  <details class="src">
+    <summary>What backs this module</summary>
+    <div class="srcbody">
+      <div class="row"><b>Confirmed</b><span>Watch time is a named signal. YouTube's own material treats retention as what it optimises, and its Shorts analytics report "stayed to watch". No cadence, interval or interrupt frequency is published.</span></div>
+      <div class="row"><b>Deck's own</b><span>"A visual reset every couple of seconds." No platform document gives a cadence.</span></div>
+      <div class="row"><b>Measured elsewhere</b><span>The one controlled experiment we found: a 2026 between-subjects study, N=242, seven variants of the same 20-second talking-head clip, cut style crossed with transition frequency. Higher pacing reduced sustained engagement overall, the advantage of disruptive cuts shrank as their frequency rose, and the authors advise against chasing speed. One clip, not Shorts, and not a threshold. It points the other way from the deck.</span></div>
+      <div class="row"><b>Our rule</b><span>No cut-cadence rule. Pace is judged by the studio's gate against a measured source, not by a slogan.</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="mod" id="m4" data-tag="mixed">
+  <div class="modhead">
+    <div class="num">04</div>
+    <div>
+      <div class="kicker">Engagement</div>
+      <h2>Comments cannot be engineered from the film side.</h2>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag ok">Confirmed &middot; what counts as engaged</span>
+    <span class="tag own">Deck's own &middot; the 31% gap</span>
+  </div>
+  <p class="shows"><b>Shows</b> which engagement numbers a film can move and which ones it cannot, and what a replay is worth. <b>Does not show</b> a target for any of them.</p>
+
+  <div class="stage">
+    <div class="enggrid" id="engGrid">
+      <div class="card" role="button" tabindex="0" data-metric="likes" aria-expanded="false">
+        <span class="ct">Likes <span class="tag ok">Confirmed</span></span>
+        <span class="cv">a signal</span>
+        <span class="bar"><i style="width:64%"></i></span>
+        <span class="note">One of the signals YouTube names. The film can earn it, but nothing in the film can make it arrive, and no rate is published as a target.</span>
+      </div>
+      <div class="card" role="button" tabindex="0" data-metric="comments" aria-expanded="false">
+        <span class="ct">Comments <span class="tag own">Deck's</span></span>
+        <span class="cv"><s>31% gap</s><em>no source</em></span>
+        <span class="bar"><i style="width:22%"></i></span>
+        <span class="note">The gap figure arrived with no sample and we do not print it. What a film can do is leave one question worth answering and pin it; that is a craft choice, not a lever.</span>
+      </div>
+      <div class="card" role="button" tabindex="0" data-metric="shares" aria-expanded="false">
+        <span class="ct">Shares <span class="tag own">Deck's</span></span>
+        <span class="cv">not a dial</span>
+        <span class="bar"><i style="width:34%"></i></span>
+        <span class="note">Shares follow a film that says something the viewer wants to be seen saying. No number to hit, and no way to ask for one inside 30 seconds without spending the film on the ask.</span>
+      </div>
+      <div class="card" role="button" tabindex="0" data-metric="loops" aria-expanded="false">
+        <span class="ct">Loops <span class="tag ok">Confirmed</span></span>
+        <span class="cv">not a view</span>
+        <span class="bar"><i style="width:12%"></i></span>
+        <span class="note">Since 24 August 2026 a view counts from the first frame, and the older definition survives as an engaged view: clicking to watch or watching past the initial seconds. A loop is a property of the cut, not a metric to farm.</span>
+      </div>
+    </div>
+    <div class="controls" style="padding:0 14px">
+      <div class="seg" role="group" aria-label="What are you optimising for">
+        <button data-goal="reach" aria-pressed="true">Reach</button>
+        <button data-goal="comments" aria-pressed="false">Comments</button>
+        <button data-goal="replays" aria-pressed="false">Replays</button>
+      </div>
+      <button class="btn small" id="pinBtn" aria-pressed="false">Pin one question</button>
+    </div>
+    <div class="verdict" id="engVerdict"><b>Reach:</b> the film's job is the engaged view, which is decided in the initial seconds. Everything downstream of that is the audience's business, not the film's.</div>
+  </div>
+  <p class="illus"><span class="tag ill">Illustrative</span> the bar lengths are decorative. No engagement rate is being shown or predicted here.</p>
+
+  <details class="src">
+    <summary>What backs this module</summary>
+    <div class="srcbody">
+      <div class="row"><b>Confirmed</b><span>Views and engaged views, blog.youtube, 19 August 2026, effective 24 August 2026: a view counts from the first frame; an engaged view is clicking to watch or watching past the initial seconds, and that is what qualifies for earning.</span></div>
+      <div class="row"><b>Deck's own</b><span>The 31 percent commenting gap. It arrives with no source. A third-party census of channel data is not a rule about your film.</span></div>
+      <div class="row"><b>Refused</b><span>Engineering comments, shares or replays. Designing for loops buys a number that does not decide reach.</span></div>
+      <div class="row"><b>Our rule</b><span>The pinned question is the one engagement lever the film owns: leave the question open at the end, pin it in the first comment, and answer it there.</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="mod" id="m5" data-tag="ok">
+  <div class="modhead">
+    <div class="num">05</div>
+    <div>
+      <div class="kicker">Packaging</div>
+      <h2>The cover is real. It is not where the swipe happens.</h2>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag ok">Confirmed &middot; covers, dates and surfaces</span>
+  </div>
+  <p class="shows"><b>Shows</b> the same Short on five surfaces, and where the cover you choose actually appears. <b>Does not show</b> a click-through rate, because YouTube gives Shorts covers no A/B test and publishes no such number.</p>
+
+  <div class="stage">
+    <div class="surftabs" id="surfTabs" role="tablist" aria-label="Surface">
+      <button data-surf="feed" aria-pressed="true" role="tab">Shorts feed</button>
+      <button data-surf="channel" aria-pressed="false" role="tab">Channel</button>
+      <button data-surf="home" aria-pressed="false" role="tab">Home</button>
+      <button data-surf="search" aria-pressed="false" role="tab">Search</button>
+      <button data-surf="tv" aria-pressed="false" role="tab">TV browse</button>
+    </div>
+    <div class="surfstage">
+      <div class="surface" id="surfStage">
+        <div class="chrome top"><span>Shorts</span></div>
+        <div class="chrome bot"><i></i><i></i><i></i><i></i></div>
+        <div class="playling" id="surfPlay"><span class="pulse">&#9654;</span></div>
+        <div class="cover" id="surfCover" hidden>
+          <span class="big">3</span>
+          <span class="edge" id="surfEdge">edge text</span>
+          <span class="cap">the promise, in five words</span>
+        </div>
+        <div class="safe" id="surfSafe">
+          <span class="band top"></span>
+          <span class="band bot"></span>
+          <span class="margin"></span>
+        </div>
+      </div>
+      <div class="surfside">
+        <p class="surfnote" id="surfNote"><b>Shorts feed.</b> The film plays. There is no cover here, and this is where nearly all Shorts views happen.</p>
+        <div class="controls" style="margin:0">
+          <button class="btn small" id="safeBtn" aria-pressed="false">Show safe area</button>
+          <button class="btn small" id="coverReset">Recentre cover</button>
+        </div>
+        <p class="legend" style="margin:0">Drag the cover up and down to see what the 3:2 crop keeps.</p>
+      </div>
+    </div>
+  </div>
+  <p class="illus"><span class="tag ill">Illustrative</span> the cover is a drawing. The surfaces, the dates and the crop are not.</p>
+
+  <details class="src">
+    <summary>What backs this module</summary>
+    <div class="srcbody">
+      <div class="row"><b>Confirmed</b><span>Custom Shorts thumbnails: shipped 25 July 2026 to channels in the Partner Programme, opened to all creators on 25 November 2026 (Tubefilter, both dates). Set at upload or afterwards in Studio. No A/B testing for Shorts covers.</span></div>
+      <div class="row"><b>Confirmed</b><span>Why the cover is not the swipe: YouTube's own rationale for holding covers back put feed viewing at 99.9 percent of Shorts views in January 2025, as reported by ppc.land. The feed plays the film; the cover lives on the channel page, home, search and TV browse.</span></div>
+      <div class="row"><b>Deck's own</b><span>That a cover is a "packaging surface" you optimise like a long-form thumbnail. On Shorts it is presentation, and on the TV it is the whole browsing experience, which is a different argument and not the deck's.</span></div>
+      <div class="row"><b>Our rule</b><span>The cover makes the same promise as frame one, and its text sits inside the safe area, because the crop is closer to 3:2 than to the 9:16 you drew.</span></div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="mod" id="m6" data-tag="own">
+  <div class="modhead">
+    <div class="num">06</div>
+    <div>
+      <div class="kicker">Upload timing</div>
+      <h2>Timing is not a ranking factor. The heatmap is the deck's.</h2>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag own">Deck's own &middot; the best-times map</span>
+    <span class="tag ok">Confirmed &middot; no time-of-day priority</span>
+  </div>
+  <p class="shows"><b>Shows</b> the only honest use of an upload-time map: one window at a time, seven films, then compare. <b>Does not show</b> a best time, because there is no published one.</p>
+
+  <div class="stage">
+    <div class="heatwrap">
+      <p class="legend" style="margin:0 0 9px">The shading is the deck's claimed pattern: brighter means its claimed better window. It is not data.</p>
+      <div class="heat" id="heat" aria-label="Week by hour grid"></div>
+    </div>
+    <div class="heatfoot">
+      <div class="readout" id="heatReadout">No window selected</div>
+      <div class="controls" style="margin:0;flex:1 1 auto;justify-content:flex-end">
+        <button class="btn small" id="heatAdd">Log a film in this window</button>
+        <button class="btn small" id="heatPlat" aria-pressed="false">What the platform says</button>
+      </div>
+    </div>
+    <div class="plat" id="heatPlatBox"><b>YouTube's Shorts lead, August 2023:</b> no time-of-day priority in the systems, and no upload-count threshold that unlocks anything. He also warned that reposting a failed Short risks a spam flag. The heatmap above is a hypothesis generator, and its own author conceded timing is not a ranking factor.</div>
+  </div>
+  <p class="illus"><span class="tag ill">Illustrative</span> the shading is a made-up pattern, drawn to look like data because that is what makes a heatmap persuasive.</p>
+
+  <details class="src">
+    <summary>What backs this module</summary>
+    <div class="srcbody">
+      <div class="row"><b>Confirmed</b><span>No time-of-day priority and no upload threshold, from the Shorts product lead's August 2023 remarks. Corroborated by YouTube's public material on how recommendations work, which names no schedule.</span></div>
+      <div class="row"><b>Deck's own</b><span>The best-times map, the 3 to 7 uploads a week cadence, and "clone an outlier three to five ways". All refused.</span></div>
+      <div class="row"><b>Why the refusal matters</b><span>A cadence and a clock feel like control. They also produce films made to hit a number of uploads, which is the opposite of what the studio measures.</span></div>
+      <div class="row"><b>Our rule</b><span>Test one window with seven films and compare, or do not test at all. One film proves nothing.</span></div>
+    </div>
+  </details>
+</section>
+
+
+<!-- ============ craft ============ -->
+<section class="craft">
+  <div class="kicker">Craft, not claims</div>
+  <h2>Two things in the deck that are craft, and need no citation.</h2>
+  <p class="shows">A writing rule is not a platform claim, so it does not need a source and it is not dressed as one. These two are the deck's best material: they are testable by reading a script aloud, and they change what you write tomorrow.</p>
+
+  <div class="craftgrid">
+    <div class="craftbox">
+      <div class="crafthead"><span>Craft 1 &middot; structure</span>But and therefore, never and-then</div>
+      <p>Beats joined by <b>but</b> or <b>therefore</b> carry a turn. Beats joined by <b>and then</b> carry a list, and a list is what a viewer scrolls past. This is a reading test, not a measurement: paste the line and read it back.</p>
+      <label for="btInput">Your one line</label>
+      <textarea id="btInput" rows="3" placeholder="a stone wants the top, but the hill keeps giving it back, so he learns to read the slope"></textarea>
+      <div class="verdict" id="btVerdict" style="margin:12px 0 0">Nothing to check yet.</div>
+    </div>
+    <div class="craftbox">
+      <div class="crafthead"><span>Craft 2 &middot; the ending</span>Cut on the payoff, or close the loop</div>
+      <p>Two endings work, and they are both decided before the render, not in the edit.</p>
+      <div class="endopts">
+        <div class="endopt"><b>Cut on the payoff</b>The last frame is the resolved image. Nothing follows it: no thanks, no channel name, no second idea.</div>
+        <div class="endopt"><b>Loop into frame one</b>The last line is the first line. The rewatch starts inside the story instead of after it.</div>
+        <div class="endopt caution"><b>Not this</b>A loop that only repeats the first frame reads as a trick. The platform tells a rewatch from a forced loop, and a replay is not an engaged view, so designing for loops buys a number that does not decide reach.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ refusals ============ -->
+<section class="refuse">
+  <div class="kicker">The refusals</div>
+  <h2>Fourteen things from the deck that are not on this page.</h2>
+  <ul class="reflist">
+    <li><div class="rh"><s>Three-stage gate: seed, expansion, viral push</s><span class="tag own">Deck's own</span></div><p>The seed test is real. The three named stages and every trigger attached to them are not in any platform source we could reach. A ladder with named rungs reads as mechanism and is not.</p></li>
+    <li><div class="rh"><s>An 80 percent stayed figure</s><span class="tag no">No source</span></div><p>No sample, no method, no date. YouTube publishes no target for stayed-to-watch.</p></li>
+    <li><div class="rh"><s>12.4 million projected reach</s><span class="tag no">No source</span></div><p>Reach is not forecastable from a film's properties. A projection like this is a number with a decimal point doing the work of evidence.</p></li>
+    <li><div class="rh"><s>A 94 percent average view rate</s><span class="tag no">No source</span></div><p>Average view rate is not a metric YouTube publishes for Shorts, and the figure has no origin.</p></li>
+    <li><div class="rh"><s>A 31 percent commenting gap</s><span class="tag no">No source</span></div><p>It arrives with no sample: the prose version says it was measured across 1.4 million channels, and no dataset, date or method travels with the number. Comments cannot be engineered from the film side anyway, so a target for them would change nothing we do.</p></li>
+    <li><div class="rh"><s>A 75 percent gate target</s><span class="tag no">No source</span></div><p>No threshold is published for the seed test. A gate that refuses a film at a number nobody measured is a gate that will refuse a good film.</p></li>
+    <li><div class="rh"><s>3 to 7 uploads a week</s><span class="tag no">No source</span></div><p>The Shorts lead said the opposite: no upload-count threshold, and quantity does not unlock anything. A cadence also pushes films out to hit a count.</p></li>
+    <li><div class="rh"><s>1.5 seconds</s><span class="tag own">Deck's own</span></div><p>Real window, invented number. It sits on a phone here beside the 2 s and 3 s versions other pages print, which is the most useful thing that can be done with it.</p></li>
+    <li><div class="rh"><s>A 30 percent swipe line</s><span class="tag no">No source</span></div><p>No platform document gives a swipe-away threshold, and the deck's own stages would need one to mean anything.</p></li>
+    <li><div class="rh"><s>The 22 to 45 second band</s><span class="tag no">No source</span></div><p>A completion band tied to length. No sample behind it. The studio's own length window is 15 to 60 seconds, and that comes from the sources it measures.</p></li>
+    <li><div class="rh"><s>85 to 100 percent retention</s><span class="tag no">No source</span></div><p>Not a published target for any format. A film that claimed it would be claiming something no instrument here can even check.</p></li>
+    <li><div class="rh"><s>A visual reset every 2 seconds</s><span class="tag own">Deck's own</span></div><p>No cadence is published, and the one controlled experiment we found points the other way: higher transition frequency reduced sustained engagement.</p></li>
+    <li><div class="rh"><s>A 48 to 72 hour wait before judging a film</s><span class="tag no">No source</span></div><p>Nobody publishes a judging window. What is measurable is the film's parity with its source, and that is measured before it ships, not after.</p></li>
+    <li><div class="rh"><s>3 to 5 spin-off films from one outlier</s><span class="tag no">No source</span></div><p>Cloning an outlier is the behaviour the 1 October 2026 originality change was written about. The source may supply the shape; the subject, script and drawing have to be yours.</p></li>
+  </ul>
+</section>
+
+<!-- ============ sources ============ -->
+<section class="sources">
+  <div class="kicker">Sources</div>
+  <h2>Everything cited on this page.</h2>
+  <ol>
+    <li><b>YouTube Help, "Tips for improving your channel's performance"</b>: the initial seconds are when viewers decide to stay or move on. <a href="https://support.google.com/youtube/answer/16559650" target="_blank" rel="noopener">support.google.com/youtube/answer/16559650</a><span class="rd">Read 11 December 2026</span></li>
+    <li><b>YouTube Community (TeamYouTube), "Prioritizing original content on Shorts"</b>, 1 October 2026: reach reduced for content re-uploaded without adding something of your own. <a href="https://support.google.com/youtube/thread/470890423/prioritizing-original-content-on-shorts" target="_blank" rel="noopener">support.google.com/youtube/thread/470890423</a><span class="rd">Read 11 December 2026</span></li>
+    <li><b>blog.youtube, "What are Engaged Views on YouTube?"</b>, 19 August 2026, effective 24 August 2026. <a href="https://blog.youtube/inside-youtube/engaged-views-youtube-explained/" target="_blank" rel="noopener">blog.youtube/inside-youtube/engaged-views-youtube-explained</a><span class="rd">Read 11 December 2026</span></li>
+    <li><b>Tubefilter, custom Shorts thumbnails for all creators</b>, 25 November 2026, and the July 2026 Partner Programme launch. <a href="https://www.tubefilter.com/2026/11/25/youtube-shorts-thumbnails-all-creators/" target="_blank" rel="noopener">tubefilter.com/2026/11/25/youtube-shorts-thumbnails-all-creators</a><span class="rd">Read 11 December 2026</span></li>
+    <li><b>ppc.land, Shorts thumbnails and the missing A/B test</b>: the 99.9 percent feed figure YouTube used in January 2025, and the surfaces a Shorts cover appears on. <a href="https://ppc.land/youtube-ends-2-year-wait-for-shorts-thumbnails-but-blocks-a-b-testing/" target="_blank" rel="noopener">ppc.land/youtube-ends-2-year-wait-for-shorts-thumbnails-but-blocks-a-b-testing</a><span class="rd">Read 11 December 2026</span></li>
+    <li><b>Marketing Trends Congress 2026, cut style and transition frequency</b>, between-subjects experiment N=242: higher pacing reduced sustained engagement. <a href="https://archives.marketing-trends-congress.com/2026/PDF/paper_professor_DOST_HUANG.pdf" target="_blank" rel="noopener">archives.marketing-trends-congress.com/2026/PDF/paper_professor_DOST_HUANG.pdf</a><span class="rd">Abstract read 11 December 2026</span></li>
+    <li><b>Benzinga, YouTube's Shorts chief on posting frequency and timing</b>, August 2023. <a href="https://www.benzinga.com/news/23/08/34020532/youtube-shorts-chief-debunks-popular-myths-no-posting-10-videos-a-day-doesnt-affect-your-performance" target="_blank" rel="noopener">benzinga.com/news/23/08/34020532</a><span class="rd">Read 11 December 2026</span></li>
+    <li><b>OutlierKit, "in YouTube's words"</b>: transcript compilation of the August 2023 Creator Insider Q&amp;A used for the seed-test account. <a href="https://outlierkit.com/resources/youtube-shorts-algorithm/" target="_blank" rel="noopener">outlierkit.com/resources/youtube-shorts-algorithm</a><span class="rd">Read 11 December 2026</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Built as a rebuild, not a copy. The deck this page came from had six modules; three of them did not survive a check against sources on 11 December 2026, and this page says so on every module instead of in a footnote.</p>
+  <p style="margin-top:10px">The studio that this belongs to refuses films on measured parity with a measured source. <a href="../../index.html">That gate is here</a>, and <a href="./SKILL.md">the working rules behind this page are here</a>.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+  /* ---------------- 01 distribution gate ---------------- */
+  (function gate(){
+    var cv=$('#gateCanvas'); if(!cv) return;
+    var ctx=cv.getContext('2d');
+    var stayEl=$('#gateStay'), stayVal=$('#gateStayVal'), readout=$('#gateReadout');
+    var toast=$('#gateToast'), wrap=$('#gateWrap');
+    var W=1,H=1,dpr=1,parts=[],run={pass:0,total:0},visible=true,tick=0,lastT=0;
+    var MAXP=300;
+
+    function fit(){
+      var r=cv.getBoundingClientRect();
+      W=Math.max(1,r.width); H=Math.max(1,r.height);
+      dpr=Math.min(window.devicePixelRatio||1,2);
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function geo(){
+      return {upX:W*0.075, seedX:W*0.40, seedY:H*0.52,
+              seedR:Math.min(H*0.30,W*0.135), gateX:W*0.635, gap:H*0.17};
+    }
+    function spawn(n){
+      var g=geo();
+      for(var i=0;i<n && parts.length<MAXP;i++){
+        parts.push({
+          x:g.upX+(Math.random()-0.5)*W*0.02,
+          y:g.seedY+(Math.random()-0.5)*H*0.62,
+          vx:(0.20+Math.random()*0.13)*W, vy:(Math.random()-0.5)*12,
+          a:0.30+Math.random()*0.7, ph:0,
+          wait:0.45+Math.random()*1.15,
+          ang:Math.random()*Math.PI*2,
+          rr:g.seedR*(0.30+Math.random()*0.70),
+          ok:null, dead:false, size:1.1+Math.random()*1.5
+        });
+      }
+    }
+    function step(dt){
+      var g=geo(), stay=(+stayEl.value)/100, changed=false;
+      for(var i=parts.length-1;i>=0;i--){
+        var p=parts[i];
+        if(p.ph===0){
+          p.x+=p.vx*dt; p.y+=p.vy*dt;
+          p.vx+=6*dt;
+          if(p.x>=g.seedX-p.rr*0.15){ p.ph=1; }
+        } else if(p.ph===1){
+          p.ang+=0.85*dt;
+          var tx=g.seedX+Math.cos(p.ang)*p.rr, ty=g.seedY+Math.sin(p.ang)*p.rr*0.72;
+          p.x+=(tx-p.x)*Math.min(1,6*dt); p.y+=(ty-p.y)*Math.min(1,6*dt);
+          p.wait-=dt;
+          if(p.wait<=0){
+            p.ok=Math.random()<stay;
+            run.total++; if(p.ok) run.pass++;
+            changed=true; p.ph=2;
+          }
+        } else if(p.ok){
+          p.x+=(0.42*W+Math.random()*0.05*W)*dt;
+          if(p.x<g.gateX){ p.y+=((g.seedY-p.y)*2.2)*dt; }
+          else { p.vy+=((Math.random()-0.5)*240-p.vy*0.5)*1.5*dt; p.y+=p.vy*dt; p.vx+=30*dt; }
+          if(p.x>W*1.02) p.dead=true;
+        } else {
+          p.vy+=120*dt; p.x+=p.vx*0.25*dt; p.y+=p.vy*dt;
+          if(p.y>H+12||p.x>W*1.02) p.dead=true;
+        }
+        if(p.dead) parts.splice(i,1);
+      }
+      if(changed) paintReadout();
+      return {g:g};
+    }
+    function paintReadout(){
+      if(!run.total){ readout.innerHTML='Nothing sent yet'; return; }
+      readout.innerHTML=run.pass+' of '+run.total+' through the gate <span>&middot; this run, illustrative</span>';
+    }
+    function draw(){
+      var g=geo();
+      ctx.fillStyle='rgba(10,10,11,0.26)';
+      ctx.fillRect(0,0,W,H);
+      /* seed ring */
+      ctx.beginPath();
+      ctx.ellipse(g.seedX,g.seedY,g.seedR*1.05,g.seedR*0.78,0,0,Math.PI*2);
+      ctx.strokeStyle='rgba(244,241,234,0.07)'; ctx.lineWidth=1; ctx.stroke();
+      /* gate bars */
+      var gw=3.5;
+      function bar(y0,y1){
+        ctx.fillStyle='rgba(255,77,30,0.34)';
+        ctx.fillRect(g.gateX,y0,gw,y1-y0);
+      }
+      bar(0,g.seedY-g.gap);
+      bar(g.seedY+g.gap,H);
+      ctx.fillStyle='rgba(255,77,30,0.10)';
+      ctx.fillRect(g.gateX, g.seedY-g.gap, gw, g.gap*2);
+      /* particles */
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i], col;
+        if(p.ph<2) col='198,194,185';
+        else if(p.ok) col='95,208,138';
+        else col='122,110,100';
+        ctx.fillStyle='rgba('+col+','+(p.a*(p.ph<2?0.85:1)).toFixed(3)+')';
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    var frames=0, warned=false;
+    function loop(ts){
+      requestAnimationFrame(loop);
+      if(!lastT) lastT=ts;
+      var dt=Math.min(0.05,(ts-lastT)/1000); lastT=ts;
+      if(!visible) return;
+      try{
+        step(reduce?dt*0.55:dt);
+        draw();
+        frames++;
+        window.__gateState={frames:frames,hidden:document.hidden,vis:document.visibilityState,parts:parts.length};
+      }catch(err){
+        if(!warned){ warned=true; console.error('gate sim frame failed', err); }
+      }
+    }
+    function reset(){
+      parts.length=0; run.pass=0; run.total=0; paintReadout();
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle='#0C0C0E'; ctx.fillRect(0,0,W,H);
+    }
+    function showToast(html){
+      toast.innerHTML=html; toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t=setTimeout(function(){ toast.classList.remove('show'); }, 9000);
+    }
+    $('#gateRun').addEventListener('click',function(){
+      reset(); toast.classList.remove('show'); spawn(110);
+    });
+    $('#gateRepost').addEventListener('click',function(){
+      spawn(34);
+      showToast('<b>Repost refused.</b> A stalled seed test is a failed test: fix the next film, do not re-send this one. Since 1 October 2026 the systems also reduce reach for films re-uploaded without something of your own.');
+    });
+    stayEl.addEventListener('input',function(){ stayVal.textContent=stayEl.value+'%'; });
+
+    /* the sim runs while the page is open; it costs one canvas */
+    visible=true;
+    window.addEventListener('resize',function(){ fit(); },{passive:true});
+    fit(); reset();
+    requestAnimationFrame(loop);
+    /* if the browser stops handing us animation frames while the canvas is on screen
+       (embedded viewers and some headless contexts do this), keep the sim alive */
+    setInterval(function(){
+      var now=performance.now();
+      if(now-lastT<400 || !visible) return;
+      try{
+        step(reduce?0.02:Math.min(0.05,(now-lastT)/1000));
+        draw(); lastT=now; window.__gateFrames=(frames=(frames||0)+1);
+      }catch(err){}
+    },60);
+  })();
+
+  /* ---------------- 02 first seconds ---------------- */
+  (function hook(){
+    var tEl=$('#hookTime'), atEl=$('#hookAt'), clock=$('#hookClock'), num=$('#hookNum');
+    var playEl=$('#hookPlay'), markEl=$('#hookMark');
+    var swipe=$('#hookSwipe'), verdict=$('#hookVerdict'), line=$('#hookLine'), btn=$('#hookPlayBtn');
+    if(!tEl) return;
+
+    for(var i=0;i<=6;i++){
+      var tick=document.createElement('span');
+      tick.className='tick'; tick.style.left=(i/6*100)+'%';
+      line.appendChild(tick);
+    }
+    function render(){
+      var t=+tEl.value, at=+atEl.value;
+      playEl.style.left=(t/6*100)+'%';
+      markEl.style.left=(at/6*100)+'%';
+      clock.textContent=t.toFixed(1);
+      var s=1+0.055*Math.min(t,4);
+      num.style.transform='scale('+s.toFixed(3)+')';
+      num.style.opacity=(t<3.2?1:clamp(1-(t-3.2)*0.22,0.4,1)).toFixed(2);
+      swipe.classList.toggle('on', t>=1.5);
+      var rel=[];
+      rel.push(at<1.5?'before the deck\'s 1.5 s':(Math.abs(at-1.5)<0.06?'on the deck\'s 1.5 s line':'after the deck\'s 1.5 s'));
+      rel.push(at<2?'inside the 2 s claim':(Math.abs(at-2)<0.06?'on the 2 s claim':'after the 2 s claim'));
+      rel.push(at<3?'inside the 3 s claim':(Math.abs(at-3)<0.06?'on the 3 s claim':'after the 3 s claim'));
+      verdict.innerHTML='Hook at '+at.toFixed(1)+' s: '+rel.join(', ')+'. <span style="color:var(--dim)">None of the three is a published threshold.</span>';
+    }
+    tEl.addEventListener('input',render);
+    atEl.addEventListener('input',render);
+    btn.addEventListener('click',function(){
+      if(btn.disabled) return;
+      btn.disabled=true; btn.textContent='Playing...';
+      var t0=performance.now(), from=0, dur=reduce?600:2400;
+      function anim(ts){
+        var k=clamp((ts-t0)/dur,0,1);
+        tEl.value=(from+(6-from)*k).toFixed(2);
+        render();
+        if(k<1) requestAnimationFrame(anim);
+        else { btn.disabled=false; btn.textContent='Play the first 6 s'; }
+      }
+      requestAnimationFrame(anim);
+    });
+    render();
+  })();
+
+  /* ---------------- 03 retention ---------------- */
+  (function ret(){
+    var svg=$('#retSvg'); if(!svg) return;
+    var lineEl=$('#retLine'), ghostEl=$('#retGhost'), areaEl=$('#retArea');
+    var cutsG=$('#retCuts'), gridG=$('#retGrid'), out=$('#retReadout');
+    var W=600,H=230,L=34,R=14,T=30,B=30,DUR=30;
+    var cuts=[], preset='none';
+
+    function X(t){ return L+(t/DUR)*(W-L-R); }
+    function Y(a){ return T+(1-a)*(H-T-B); }
+
+    (function grid(){
+      var ns='http://www.w3.org/2000/svg';
+      [0,0.25,0.5,0.75,1].forEach(function(a){
+        var ln=document.createElementNS(ns,'line');
+        ln.setAttribute('x1',L); ln.setAttribute('x2',W-R);
+        ln.setAttribute('y1',Y(a)); ln.setAttribute('y2',Y(a));
+        ln.setAttribute('stroke','#1F1F22'); ln.setAttribute('stroke-width','1');
+        gridG.appendChild(ln);
+        if(a>0){
+          var tx=document.createElementNS(ns,'text');
+          tx.setAttribute('x',L-6); tx.setAttribute('y',Y(a)+3.5);
+          tx.setAttribute('text-anchor','end'); tx.setAttribute('fill','#5E5B55');
+          tx.setAttribute('font-family','ui-monospace,monospace'); tx.setAttribute('font-size','9');
+          tx.textContent=Math.round(a*100)+'%';
+          gridG.appendChild(tx);
+        }
+      });
+      [5,10,15,20,25].forEach(function(t){
+        var tx=document.createElementNS(ns,'text');
+        tx.setAttribute('x',X(t)); tx.setAttribute('y',H-12);
+        tx.setAttribute('text-anchor','middle'); tx.setAttribute('fill','#5E5B55');
+        tx.setAttribute('font-family','ui-monospace,monospace'); tx.setAttribute('font-size','9');
+        tx.textContent=t+'s';
+        gridG.appendChild(tx);
+      });
+    })();
+
+    function curve(list){
+      var sorted=list.slice().sort(function(a,b){return a-b;}), si=0, a=1, arr=[], n=0, dt=0.1;
+      for(var t=0;t<=DUR+1e-9;t+=dt){
+        arr.push([t,a]);
+        a*=Math.exp(-0.055*dt);
+        while(si<sorted.length && sorted[si]<=t+1e-9){
+          var damp=1/(1+0.9*n);
+          a+=(1-a)*0.26*damp; n++; si++;
+        }
+        if(a<0.02) a=0.02;
+      }
+      return arr;
+    }
+    function pathOf(arr){
+      var d='';
+      for(var i=0;i<arr.length;i++){
+        d+=(i?'L':'M')+X(arr[i][0]).toFixed(2)+' '+Y(arr[i][1]).toFixed(2)+' ';
+      }
+      return d;
+    }
+    function render(){
+      var main=curve(cuts), ghost=curve([]);
+      lineEl.setAttribute('d',pathOf(main));
+      ghostEl.setAttribute('d',pathOf(ghost));
+      var d=pathOf(main);
+      areaEl.setAttribute('d', d+'L '+X(DUR).toFixed(2)+' '+Y(0).toFixed(2)+' L '+X(0).toFixed(2)+' '+Y(0).toFixed(2)+' Z');
+      var ns='http://www.w3.org/2000/svg';
+      cutsG.innerHTML='';
+      cuts.forEach(function(c,idx){
+        var ln=document.createElementNS(ns,'line');
+        ln.setAttribute('x1',X(c)); ln.setAttribute('x2',X(c));
+        ln.setAttribute('y1',T-6); ln.setAttribute('y2',H-B);
+        ln.setAttribute('stroke','#7FB2FF'); ln.setAttribute('stroke-opacity','0.35');
+        ln.setAttribute('stroke-dasharray','3 3'); ln.setAttribute('stroke-width','1');
+        cutsG.appendChild(ln);
+        var ci=document.createElementNS(ns,'circle');
+        ci.setAttribute('cx',X(c)); ci.setAttribute('cy',T-6); ci.setAttribute('r','5');
+        ci.setAttribute('fill','#0A0A0B'); ci.setAttribute('stroke','#7FB2FF'); ci.setAttribute('stroke-width','2');
+        ci.style.cursor='pointer';
+        ci.addEventListener('click',function(ev){ ev.stopPropagation(); cuts.splice(idx,1); render(); });
+        cutsG.appendChild(ci);
+      });
+      var end=main[main.length-1][1];
+      out.innerHTML=cuts.length+(cuts.length===1?' interrupt':' interrupts')+' <span>&middot; end value</span> '+Math.round(end*100)+'%';
+    }
+    function addAt(ev){
+      var r=svg.getBoundingClientRect();
+      var px=((ev.clientX-r.left)/r.width)*W;
+      var t=clamp((px-L)/(W-L-R)*DUR,0,DUR);
+      t=Math.round(t*2)/2;
+      if(t<=0.5) return;
+      if(cuts.some(function(c){ return Math.abs(c-t)<0.4; })) return;
+      cuts.push(t); setPreset(null); render();
+    }
+    function setPreset(name){
+      preset=name;
+      $$('.seg [data-ret]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.ret===(name||''))); });
+    }
+    svg.addEventListener('click',addAt);
+    $$('.seg [data-ret]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=b.dataset.ret;
+        if(k==='none') cuts=[];
+        if(k==='turn') cuts=[7];
+        if(k==='two'){ cuts=[]; for(var t=2;t<=28;t+=2) cuts.push(t); }
+        setPreset(k); render();
+      });
+    });
+    $('#retClear').addEventListener('click',function(){ cuts=[]; setPreset('none'); render(); });
+    render();
+  })();
+
+  /* ---------------- 04 engagement ---------------- */
+  (function eng(){
+    var grid=$('#engGrid'); if(!grid) return;
+    var cards=$$('.card',grid), goalBtns=$$('[data-goal]'), verdict=$('#engVerdict'), pin=$('#pinBtn');
+    var goal='reach', pinned=false;
+    var dims={ reach:['comments','shares','loops'], comments:['likes','shares','loops'], replays:['likes','comments','shares'] };
+    var copy={
+      reach:'<b>Reach:</b> the film\'s job is the engaged view, which is decided in the initial seconds. Everything downstream of that is the audience\'s business, not the film\'s.',
+      comments:'<b>Comments:</b> there is no lever from the film side. The gap figure the deck prints has no source, so it is struck out above. The one move a film owns is leaving a question worth answering.',
+      replays:'<b>Replays:</b> a loop is a property of the cut, not a goal. Designing for it buys a number that does not decide reach.'
+    };
+    function render(){
+      cards.forEach(function(c){
+        c.classList.toggle('dim', dims[goal].indexOf(c.dataset.metric)>-1);
+      });
+      var t=copy[goal];
+      if(goal==='comments' && pinned){
+        t+=' <b>Pinned question: on.</b> That is the craft move: the question is open at the end and the answer sits in the first comment. It is not a rate and we publish no target for it.';
+      }
+      verdict.innerHTML=t;
+    }
+    goalBtns.forEach(function(b){
+      b.addEventListener('click',function(){
+        goal=b.dataset.goal;
+        goalBtns.forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.goal===goal)); });
+        render();
+      });
+    });
+    cards.forEach(function(c){
+      function toggle(){
+        var open=c.getAttribute('aria-expanded')==='true';
+        c.setAttribute('aria-expanded', String(!open));
+      }
+      c.addEventListener('click',toggle);
+      c.addEventListener('keydown',function(ev){
+        if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(); }
+      });
+    });
+    pin.addEventListener('click',function(){
+      pinned=!pinned;
+      pin.setAttribute('aria-pressed', String(pinned));
+      render();
+    });
+    render();
+  })();
+
+  /* ---------------- 05 packaging surfaces ---------------- */
+  (function surf(){
+    var tabs=$$('#surfTabs button'); if(!tabs.length) return;
+    var cover=$('#surfCover'), play=$('#surfPlay'), safe=$('#surfSafe'), note=$('#surfNote');
+    var safeBtn=$('#safeBtn'), reset=$('#coverReset'), stage=$('#surfStage');
+    var off=0, dragging=false, startY=0, startOff=0;
+    var copy={
+      feed:'<b>Shorts feed.</b> The film plays. There is no cover here, and this is where nearly all Shorts views happen.',
+      channel:'<b>Channel page.</b> The cover appears in the Shorts shelf, cropped closer to 3:2 inside the 9:16 frame you drew.',
+      home:'<b>Home.</b> The cover appears as a recommendation tile, same crop, and the promise has to read at a glance.',
+      search:'<b>Search.</b> The cover sits beside the result. Same crop, same promise.',
+      tv:'<b>TV browse.</b> Here the cover carries the whole decision, because browsing on a television is thumbnail-driven.'
+    };
+    function setSurf(name){
+      tabs.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.surf===name)); });
+      var isFeed=name==='feed';
+      play.hidden=!isFeed; cover.hidden=isFeed;
+      note.innerHTML=copy[name];
+    }
+    function paint(){ cover.style.transform='translateY(calc(-50% + '+off+'px))'; }
+    tabs.forEach(function(b){ b.addEventListener('click',function(){ setSurf(b.dataset.surf); }); });
+    safeBtn.addEventListener('click',function(){
+      var on=safeBtn.getAttribute('aria-pressed')!=='true';
+      safeBtn.setAttribute('aria-pressed', String(on));
+      safe.classList.toggle('on', on);
+    });
+    reset.addEventListener('click',function(){ off=0; paint(); });
+    cover.addEventListener('pointerdown',function(e){
+      dragging=true; startY=e.clientY; startOff=off;
+      cover.setPointerCapture(e.pointerId); cover.style.cursor='grabbing';
+    });
+    cover.addEventListener('pointermove',function(e){
+      if(!dragging) return;
+      off=clamp(startOff+(e.clientY-startY),-46,46); paint();
+    });
+    function endDrag(e){ dragging=false; cover.style.cursor='grab'; if(cover.releasePointerCapture&&e.pointerId!=null){ try{cover.releasePointerCapture(e.pointerId);}catch(err){} } }
+    cover.addEventListener('pointerup',endDrag);
+    cover.addEventListener('pointercancel',endDrag);
+    setSurf('feed'); paint();
+  })();
+
+  /* ---------------- 06 upload timing ---------------- */
+  (function heat(){
+    var grid=$('#heat'); if(!grid) return;
+    var readout=$('#heatReadout'), add=$('#heatAdd'), platBtn=$('#heatPlat'), platBox=$('#heatPlatBox');
+    var days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    var slot=null, films=0;
+
+    function val(d,h){
+      var base=0.06;
+      var evening=Math.exp(-Math.pow((h-19.5)/2.6,2))*0.80;
+      var lunch=Math.exp(-Math.pow((h-13)/1.8,2))*0.30;
+      var weekend=(d>=5)?Math.exp(-Math.pow((h-11)/3.0,2))*0.42:0;
+      return clamp(base+evening+lunch+weekend,0,1);
+    }
+    (function build(){
+      var hdr=document.createElement('div'); hdr.className='hlab'; grid.appendChild(hdr);
+      for(var h=0;h<24;h++){
+        var lab=document.createElement('div'); lab.className='hlab h';
+        lab.textContent=(h%3===0)?String(h):'';
+        grid.appendChild(lab);
+      }
+      for(var d=0;d<7;d++){
+        var dl=document.createElement('div'); dl.className='hlab'; dl.textContent=days[d]; grid.appendChild(dl);
+        for(var hh=0;hh<24;hh++){
+          var c=document.createElement('button');
+          c.type='button'; c.className='cell';
+          c.dataset.d=String(d); c.dataset.h=String(hh);
+          c.dataset.v=val(d,hh).toFixed(2);
+          c.style.background='rgba(255,77,30,'+(0.05+val(d,hh)*0.72).toFixed(3)+')';
+          c.setAttribute('aria-label',days[d]+' '+hh+':00, illustrative shading, not data');
+          c.addEventListener('click',function(){
+            var k=this.dataset.d+'-'+this.dataset.h;
+            if(slot===k){ slot=null; films=0; }
+            else { slot=k; films=0; }
+            paint();
+          });
+          grid.appendChild(c);
+        }
+      }
+    })();
+    function paint(){
+      $$('.cell',grid).forEach(function(c){
+        c.dataset.slot=(slot===(c.dataset.d+'-'+c.dataset.h))?'1':'0';
+      });
+      if(!slot){ readout.innerHTML='No window selected'; return; }
+      var p=slot.split('-'), d=+p[0], h=+p[1];
+      var msg=days[d]+' '+String(h).padStart(2,'0')+':00 &middot; films in this window: '+films+'/7';
+      if(films>=7) msg+=' <span>&middot; compare now, then move the window</span>';
+      else msg+=' <span>&middot; seven films, then compare</span>';
+      readout.innerHTML=msg;
+    }
+    add.addEventListener('click',function(){
+      if(!slot){ readout.innerHTML='Pick a window first &middot; one at a time'; return; }
+      films=Math.min(7,films+1); paint();
+    });
+    platBtn.addEventListener('click',function(){
+      var on=platBtn.getAttribute('aria-pressed')!=='true';
+      platBtn.setAttribute('aria-pressed', String(on));
+      platBox.classList.toggle('show', on);
+    });
+    paint();
+  })();
+
+  /* ---------------- craft: but / therefore ---------------- */
+  (function craft(){
+    var ta=$('#btInput'), out=$('#btVerdict'); if(!ta) return;
+    function check(){
+      var raw=ta.value.trim();
+      if(!raw){ out.innerHTML='Nothing to check yet.'; return; }
+      var t=' '+raw.toLowerCase().replace(/\s+/g,' ')+' ';
+      var hasBut=/\bbut\b/.test(t), hasSo=/\b(so|therefore|which means|until)\b/.test(t);
+      var andThen=/\band then\b/.test(t);
+      var sentences=raw.split(/[.!?]+/).filter(function(x){ return x.trim().length; }).length;
+      var msg='';
+      if(andThen) msg+='<b>And-then found.</b> That join is a list, not a turn: replace it with <b>but</b> or <b>therefore</b>. ';
+      if(hasBut && hasSo) msg+='<b>Structure holds:</b> a want, a turn and a consequence. Read it aloud; if the consequence does not change anything, the line is a topic.';
+      else if(hasBut) msg+='<b>You have the turn.</b> Add the consequence: "so ..." what is different at the end?';
+      else if(hasSo) msg+='<b>You have the consequence.</b> Add the obstacle: "but ..." what stops the want?';
+      else msg+='<b>No turn yet.</b> This reads as a topic or a sequence. Try: someone wants something, but something stops them, so something changes.';
+      if(sentences>2) msg+=' <span style="color:var(--dim)">Two sentences is already a second idea; one film carries one.</span>';
+      out.innerHTML=msg;
+    }
+    ta.addEventListener('input',check);
+    check();
+  })();
+
+  /* ---------------- evidence-only view ---------------- */
+  (function evidence(){
+    var b=$('#evidenceBtn'); if(!b) return;
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true';
+      b.setAttribute('aria-pressed', String(on));
+      document.body.classList.toggle('evidence-only', on);
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>
