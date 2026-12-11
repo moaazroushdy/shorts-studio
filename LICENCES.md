@@ -25,6 +25,7 @@ in `fonts/LICENSE-DejaVu.txt`. The font is redistributed unmodified.
 
 ## Everything else
 
-Code in this repository is under the MIT licence at the root. Profiles in
+No code licence has been granted yet: there is no `LICENSE` file at the root, so
+the default is that all rights are reserved until one lands. Profiles in
 `profiles/` are measurements of public videos and contain no frame of anyone's
 work.
