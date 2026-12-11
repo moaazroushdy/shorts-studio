@@ -48,6 +48,7 @@ NEEDED = [
     "gate.min_text_contrast", "gate.lufs", "gate.peak_dbfs", "gate.clipped_share_max",
     "gate.accent_ratio", "gate.accent_share", "gate.letterbox_max_bar_pct", "gate.freeze_s",
     "gate.plan_requires_source",
+    "gate.comparison_min_length_s", "gate.comparison_length_tolerance_s",
     # ported from studioV3: parity line, his warning floor, per-panel still ceiling, 3s roll floor
     "gate.motion_ratio_min", "gate.min_source_motion_ratio", "gate.max_panel_still_s",
     "gate.min_roll_deg_per_3s",
@@ -261,7 +262,19 @@ def main():
 
     chk("vertical 9:16, phone-native", r["vertical_9x16"] and p["height"] >= T["min_height_px"],
         f'{p["width"]}x{p["height"]}')
-    chk(f"length {T['length_s'][0]}-{T['length_s'][1]}s", T["length_s"][0] <= dur <= T["length_s"][1], f"{dur}s")
+    # A comparison film replicates a source, so its runtime is a parity question against that
+    # source's measured length, not a preference. The general 15 s floor is a distribution rule
+    # and it does not fit a lane whose sources run 14 s; the lane floor is 10 s and it only
+    # applies when the plan declares the source's length (decided 11 Dec, see skills/CHANGELOG.md).
+    src_len = float(((plan or {}).get("source_video") or {}).get("length_s") or 0.0)
+    if lane == "comparison" and src_len > 0:
+        _tol = float(T["comparison_length_tolerance_s"])
+        lo = max(float(T["comparison_min_length_s"]), src_len - _tol)
+        hi = min(float(T["length_s"][1]), src_len + _tol)
+        chk(f"length matches the source it replicates ({lo:g}-{hi:g}s)", lo <= dur <= hi,
+            f"{dur}s vs source {src_len}s (lane floor {T['comparison_min_length_s']}s)")
+    else:
+        chk(f"length {T['length_s'][0]}-{T['length_s'][1]}s", T["length_s"][0] <= dur <= T["length_s"][1], f"{dur}s")
     chk(f"picture moving within {T['hook_motion_s']}s",
         (v.get("first_motion_s") is not None and v["first_motion_s"] <= T["hook_motion_s"]),
         f'first motion {v.get("first_motion_s")}s')
@@ -677,8 +690,22 @@ def main():
             f"plan {pnl.get('count')}/{pnl.get('layout')} vs source {src_pnl.get('count')}/{src_pnl.get('layout')}")
         declared_cuts = int(((plan or {}).get("hard_cuts")) if (plan or {}).get("hard_cuts") is not None else 0)
         measured_cuts = len(changes)
-        chk("lane comparison: cut count matches the source", abs(measured_cuts - declared_cuts) <= 1,
-            f"{measured_cuts} measured change points vs {declared_cuts} declared hard cuts (tolerance 1)")
+        if declared_cuts > 0:
+            # a lane that cuts: the change points are cuts, so compare them to the declared count
+            chk("lane comparison: cut count matches the source", abs(measured_cuts - declared_cuts) <= 1,
+                f"{measured_cuts} measured change points vs {declared_cuts} declared hard cuts (tolerance 1)")
+        else:
+            # a 0-cut film: the change points are state changes, not cuts, and comparing them to
+            # zero refused every film with a turn in it (11 Dec). They are measured against the
+            # state changes the plan declares instead.
+            declared_states = (plan or {}).get("state_changes")
+            if declared_states is None:
+                chk("lane comparison: picture changes match the plan's declared state changes", False,
+                    "the plan declares no state_changes: change points unmeasured against a claim, which is not a pass")
+            else:
+                chk(f"lane comparison: picture changes match the plan's declared {int(declared_states)} state changes",
+                    abs(measured_cuts - int(declared_states)) <= 1,
+                    f"{measured_cuts} measured change points vs {int(declared_states)} declared state changes (tolerance 1)")
         lbl = None
         lpath = os.path.splitext(a.mp4)[0] + ".labels.json"
         if os.path.exists(lpath):

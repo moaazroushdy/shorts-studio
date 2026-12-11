@@ -1,0 +1,26 @@
+{
+ "id": "fCuHLv8N8LM",
+ "title": "ACTION vs HOPE - flooded room",
+ "views": 1154043,
+ "views_measured": "2026-12-11T19:04:00+02:00",
+ "measured_from": "viewCount 1154043 and lengthSeconds 33 read off the page; the layout, palette, seam height, label sizes and payoff position are from my own frame teardown in ref/TEARDOWN-fCuHLv8N8LM.md (frames captured 2026-12-11 17:40). No mp4: yt-dlp is refused by YouTube's bot check.",
+ "profile": {
+  "length_s": 33.0,
+  "native": "1080x1920",
+  "hard_cuts": 0,
+  "panels": {"count": 2, "layout": "stacked", "same_stage": true, "seam_y_1080": [900, 950]},
+  "shared_counter": {"present": true, "unit": "water line", "range": [0, 26], "visible_from_s": 0.0},
+  "payoff_s": 28.7,
+  "payoff_pct": 87.0,
+  "payoff_text": "WHICH ONE ARE YOU?",
+  "end_card": {"present": false},
+  "palette": {"top_panel_rgb": [25, 34, 52], "bottom_panel_rgb": [64, 71, 78], "bottom_band": "pure black"},
+  "visual_mechanics": {
+   "top": "ACTION: tries the locked door, finds a key, drops it, climbs the table, swims, dives to the floor drain, pries the grate, the room drains, the EXIT opens into warm light",
+   "bottom": "HOPE: shouts for help, checks a dead phone, finds the door locked, sits and waits, prays as the water reaches his chin, and is still in it when the other door opens",
+   "clock": "one translucent water line rises continuously in both panels from ankle to chin across 0..26 s"
+  },
+  "calibrated_motion": null,
+  "calibrated_motion_note": "not measured: no mp4 of the source could be fetched on this box, so the gate's source-parity ratio cannot be computed. The gate falls back to its own floor."
+ }
+}

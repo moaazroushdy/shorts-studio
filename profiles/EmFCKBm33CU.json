@@ -1,0 +1,26 @@
+{
+ "id": "EmFCKBm33CU",
+ "title": "Boss vs Leader - same rock, same rope, same team",
+ "views": 345169,
+ "views_measured": "2026-12-11T19:04:00+02:00",
+ "measured_from": "read off the page at https://www.youtube.com/shorts/EmFCKBm33CU (lengthSeconds 14, viewCount 345169). Frames were NOT captured: yt-dlp is refused by YouTube's bot check from this box, so the structure below is the brief's shot list, not my measurement of pixels.",
+ "profile": {
+  "length_s": 14.0,
+  "native": "unknown",
+  "hard_cuts": 0,
+  "panels": {"count": 2, "layout": "stacked", "same_stage": true, "seam_y_1080": [930, 990]},
+  "shared_counter": {"present": true, "unit": "metre", "range": [0, 13], "visible_from_s": 0.0},
+  "payoff_s": 11.2,
+  "payoff_pct": 80.0,
+  "payoff_text": "BOSS RIDES / LEADER PULLS",
+  "payoff_note": "the brief puts the verdict lines in a 10-13 s window of a 14 s film (71-93%). The lane rule is a payoff at 80-90% of the runtime, so 80% is recorded here and a film whose verdict starts at 80% is at parity.",
+  "end_card": {"present": false},
+  "visual_mechanics": {
+   "top": "one figure rides a gold-loaded cart and shouts; three muted pullers drag it",
+   "bottom": "a bright leader pulls in front; a lightbulb at 3 s; the crew fits three rollers and the cart overtakes",
+   "camera": "locked off, 0 hard cuts"
+  },
+  "calibrated_motion": null,
+  "calibrated_motion_note": "not measured: no frames of the source were captured on this box, so the gate's source-parity motion ratio cannot be computed for this film. The gate falls back to its own floor (motion_energy >= 0.30, longest still <= 3.0 s)."
+ }
+}

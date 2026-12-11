@@ -1,0 +1,27 @@
+{
+ "id": "MBghiGJ6Gso",
+ "title": "Motivation vs Discipline vs Obsession: 365 Days on One Bar",
+ "views": 33032053,
+ "views_measured": "2026-12-11T19:04:00+02:00",
+ "measured_from": "viewCount 33032053 and lengthSeconds 50 read off the page at https://www.youtube.com/shorts/MBghiGJ6Gso. Frames were NOT captured (yt-dlp refused by the bot check), so the structure is the brief's shot list and the title, not my measurement of pixels.",
+ "profile": {
+  "length_s": 50.0,
+  "native": "unknown",
+  "hard_cuts": 0,
+  "panels": {"count": 1, "layout": "single scene", "same_stage": true},
+  "shared_counter": {"present": true, "unit": "day", "range": [1, 365], "visible_from_s": 0.0},
+  "payoff_s": 43.0,
+  "payoff_pct": 86.0,
+  "payoff_text": "WHO'S GONNA CARRY THE BOATS? then WHICH ONE ARE YOU?",
+  "payoff_note": "the brief puts NEVER FINISHED at 40 s (80%) and WHO'S GONNA CARRY THE BOATS at 43 s (86%), with the closing question at 48-49 s (96-98%). The lane rule is a payoff at 80-90%, so 86% is recorded as the payoff position and the closing question stays as the last card.",
+  "end_card": {"present": false},
+  "visual_mechanics": {
+   "stage": "one locked-off near-black alley, two dim amber side lamps, chain-link fence at the bottom, one horizontal pull-up bar at y=600",
+   "cast": "three faceless rounded stickmen hanging side by side, one label and one counter each",
+   "weather": "dry 0-14 s, diagonal rain 24-34 s, snow 35-49 s",
+   "turn": "the third figure loses an arm at 39 s and keeps going one-armed"
+  },
+  "calibrated_motion": null,
+  "calibrated_motion_note": "not measured: no frames of the source were captured on this box."
+ }
+}

@@ -95,7 +95,10 @@ def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True)
 
     # 1. Core metadata & Details Law
     dur = float(spec.get("duration_s") or 0.0)
-    chk("duration in 15..60s", 15.0 <= dur <= 60.0, f"{dur}s")
+    # The pre-render contract carries the same floor as the gate: a comparison film may run
+    # down to 10 s because its job is to match a shorter source (skills/CHANGELOG.md, 11 Dec).
+    _lane_floor = 10.0 if (spec.get("panels") or {}).get("count") in (1, 2) else 15.0
+    chk(f"duration in {_lane_floor:g}..60s", _lane_floor <= dur <= 60.0, f"{dur}s")
     chk("canvas 1080x1920", spec.get("canvas") == [1080, 1920], f"{spec.get('canvas')}")
     dl = spec.get("details_law") or {}
     missing_dl = [k for k in ("environmental_pressure", "micro_actions", "motif", "final_image")

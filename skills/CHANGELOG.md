@@ -87,3 +87,21 @@ each other, they contradict each other - four windows, no sample, no date, no me
 Note on format: six of the seven arrived with a prose source parenthetical that the library parser does
 not accept (it wants a short source token and a second field). They were normalised to
 (source: Publisher, date) with the rule text unchanged, which is why the count moved by exactly seven.
+
+## 2026-12-11 - two gate rules that were wrong for the comparison lane
+
+**Length (gate + spec_check).** The gate refused any film under 15 s. Every source in the
+comparison lane is shorter than that (EmFCKBm33CU is 14 s, fCuHLv8N8LM is 33 s), so the
+lane could not replicate its own sources: film11 was built at 15 s to satisfy the gate and
+then failed the length-parity check against its 14 s source. The 15 s floor is a general
+distribution rule and it does not belong on a lane whose job is to match an original.
+The comparison lane may now run down to `gate.comparison_min_length_s` = 10 s, and only
+when the plan declares the source's measured length; the runtime is then checked against
+that number (`gate.comparison_length_tolerance_s` = 0.6 s) instead of a fixed band.
+
+**Picture-change points (gate).** The lane compared measured picture-change points to the
+declared hard cuts. A 0-cut film has no cuts, so any film with a turn in it failed by
+construction (film11: 3 change points, 0 cuts, refused). Where a film declares 0 cuts the
+change points are now measured against `state_changes` declared in the plan; where it
+declares cuts, the old comparison stands.
+
