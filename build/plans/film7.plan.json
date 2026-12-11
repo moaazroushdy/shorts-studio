@@ -85,5 +85,22 @@
   "rule_count": 107
  },
  "created_at": "2026-12-11 11:46:13",
- "what_is_ours": "Our own subject and drawing: a man who spends a hundred days chipping a stone he will never move against one who plans a hundred days and never lifts one, drawn on this studio's own rig, board and stage; the source's counter comparison structure is borrowed, none of its content."
+ "what_is_ours": "Our own subject and drawing: a man who spends a hundred days chipping a stone he will never move against one who plans a hundred days and never lifts one, drawn on this studio's own rig, board and stage; the source's counter comparison structure is borrowed, none of its content.",
+ "details": {
+  "environmental_pressure": "A heavy square stone under a hanging spotlight, chips flying off the contact corner, the floor carrying the rubble he has already knocked off",
+  "micro_action": "Braced two-handed push, weight shifting foot to foot, chips leaving the stone, the overthinker's pen laying ink and crossing out what he drew",
+  "motif": "Ground rubble accumulating under the doer against cross-outs accumulating on the overthinker's board",
+  "final_image": "The stone rolling on alone past a standing man while the other man stands back from a full board he cannot use"
+ },
+ "rolling": {
+  "prop": "doer_stone",
+  "from_s": 11.0,
+  "to_s": 13.0,
+  "cx": 591.2,
+  "cy": 665.0,
+  "cx_to": 623.3,
+  "radius_px": 105.1,
+  "travel_px": 417.9
+ },
+ "lane": "push"
 }

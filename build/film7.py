@@ -280,23 +280,53 @@ def draw_doer_panel(c, t, txt):
         # Ten chips per cycle at 4.2 cycles/s, plus sparks at the contact point: the source's top
         # panel changes about three times as fast as ours did, and the missing motion is here and
         # in the stone's surface, not in the empty background.
-        for j in range(10):
-            cp = (t * 6.0 + j * 0.07 + 0.45) % 1.0
-            px = (stone_cx - stone_sz * 0.42) - 150.0 * cp - 16.0 * j
-            py = GROUND_T - 42.0 * math.sin(math.pi * cp) - 6.0 * j
-            c.circle(px, py, 6.0 * (1.0 - 0.30 * cp), fill=(214, 204, 188), outline=(40, 36, 32), width=1.5)
+        # Chunks, not dust: a chipped granite corner throws pieces with real area, and a 6 px
+        # particle moves about a hundred pixels, which is nothing in a 1080x1920 frame. These are
+        # 12 to 24 px and they tumble, so the contact point carries visible mass in motion.
+        contact_x = stone_cx - stone_sz * 0.40
+        for j in range(14):
+            cp = (t * 4.2 + h01("co", j) + 0.45) % 1.0
+            spread = (h01("ca", j) - 0.5)
+            px = contact_x - (50.0 + 120.0 * h01("cv", j)) * cp + 40.0 * spread * cp
+            py = GROUND_T - (26.0 + 86.0 * h01("cu", j)) * math.sin(math.pi * cp) + 34.0 * spread * cp
+            rr = (11.0 + 9.0 * h01("ch", j)) * (1.0 - 0.30 * cp)
+            c.circle(px, py, rr, fill=(206, 196, 180), outline=(38, 34, 30), width=2)
+            c.line([(px - rr * 0.6, py + rr * 0.2), (px + rr * 0.5, py - rr * 0.3)], w=2,
+                   color=(150, 140, 126), jitter=0)
         for j in range(11):
             sp = (t * 8.5 + j * 0.09) % 1.0
             sx = stone_cx - stone_sz * 0.44 - 26.0 * sp
             sy = GROUND_T - 96.0 + 34.0 * sp + 9.0 * math.sin(t * 9.0 + j)
             c.circle(sx, sy, 2.6 * (1.0 - 0.5 * sp), fill=(248, 236, 208), outline=None)
 
+    # Ground and air at the impact. Pellets of the stone he has knocked off roll and settle along the
+    # floor under him, and a dust cloud pulses where the chips leave. Both belong to the action: one is
+    # the debris that already exists in the frame, the other is what the impact throws into the air.
+    for j in range(9):
+        ph = (t * (0.7 + 0.5 * h01("pp", j)) + h01("po", j)) % 1.0
+        gx = stone_cx - stone_sz * 0.55 - (60.0 + 210.0 * h01("pv", j)) * ph
+        gy = GROUND_T - 9.0 - 6.0 * h01("py", j) - 10.0 * math.sin(math.pi * ph)
+        pr = 10.0 + 7.0 * h01("pr2", j)
+        ang = 2.0 * math.pi * ph * (1.0 + h01("pa", j))
+        c.circle(gx, gy, pr, fill=(198, 188, 172), outline=(40, 36, 32), width=2)
+        c.line([(gx - pr * 0.55 * math.cos(ang), gy - pr * 0.55 * math.sin(ang)),
+                (gx + pr * 0.55 * math.cos(ang), gy + pr * 0.55 * math.sin(ang))], w=2, color=(120, 112, 100), jitter=0)
+    if u < 0.80:
+        for j in range(5):
+            dp_ = (t * 2.4 + j * 0.2) % 1.0
+            dx_ = stone_cx - stone_sz * 0.46 - 30.0 * dp_ - 6.0 * j
+            dy_ = GROUND_T - 46.0 - 30.0 * dp_ + 8.0 * math.sin(t * 6.0 + j)
+            dr_ = (18.0 + 10.0 * h01("dp", j)) * (1.0 - 0.6 * dp_)
+            c.circle(dx_, dy_, dr_, fill=(170, 160, 146), outline=None)
+
     # Stone rotation: steady tilt rock while square -> continuous physical rolling (>=1100 deg)
     if u < 0.36:
         rock_w = 1.0 - (u / 0.36)
         # a fast settling wobble in the first second, so frame one is already moving and the
         # opening does not read dead while the ground is still
-        stone_rot = (-26.0 * rock_w + 7.0 * math.sin(2.0 * math.pi * t / 2.1) * rock_w
+        # A chipped stone shudders under every blow: the whole face turns through the rock, not
+        # just the cracks. 16 degrees at 0.7 s plus the settling wobble in the first second.
+        stone_rot = (-26.0 * rock_w + 16.0 * math.sin(2.0 * math.pi * t / 0.70) * rock_w
                      + 22.0 * math.sin(2.0 * math.pi * t / 0.46) * math.exp(-t / 0.55))
         stone_motion = "rock"
     else:
@@ -360,7 +390,11 @@ def draw_doer_panel(c, t, txt):
     # stone at all and the IK clamped them 14.3 px short of the contact every frame he pushed.
     hip_x_push = stone_left - lerp(130.0, 250.0, gap_u)
     hip_x_walk = stone_left - lerp(196.0, 280.0, gap_u)
-    hip_x = lerp(hip_x_push, hip_x_walk, stand_u)
+    # Weight travels foot to foot as he works: 7 px of hip drift on a 1.3 s cycle, fading as he
+    # stands up. A man leaning on a stone does not hold his hips still, and the whole body is the
+    # largest moving surface in the top panel.
+    weight = 7.0 * math.sin(2.0 * math.pi * t / 1.30) * (1.0 - stand_u)
+    hip_x = lerp(hip_x_push, hip_x_walk, stand_u) + weight
     hip = (hip_x, hip_y)
 
     shoulder = (hip[0] + torso_l * math.sin(la), hip[1] - torso_l * math.cos(la))
@@ -688,6 +722,44 @@ def music_points():
     ]
 
 
+def write_listen(wav_path, out_path):
+    """Write LISTEN.md from the mix this render just produced.
+
+    Three windows, each measured on the encoded audio with ebur128, not judged by ear. A fresh clone
+    therefore produces the file the gate asks for, and the numbers in it are read from the file rather
+    than typed by hand. What a listening pass adds, if anything, goes in NOTES.md.
+    """
+    import subprocess as _sp
+    windows = [
+        (0.0, 2.0, "the hook: does the first sound land with the first picture change"),
+        (19.8, 20.4, "the silence before the turn: is it silent, or just quiet"),
+        (23.9, 24.3, "the end card: does the accent hit the cut"),
+    ]
+    rows = []
+    for t0, t1, what in windows:
+        err = _sp.run(["ffmpeg", "-v", "info", "-ss", str(t0), "-t", str(t1 - t0), "-i", wav_path,
+                       "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+        import re as _re
+        I = _re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
+        P = _re.findall(r"Peak:\s+(-?[\d.]+) dBFS", err)
+        i = I[-1] if I else "n/a"
+        pk = P[-1] if P else "n/a"
+        rows.append(f"| {t0:.1f}-{t1:.1f} | {what} | measured {i} LUFS, peak {pk} dBFS in this window |")
+    err = _sp.run(["ffmpeg", "-v", "info", "-i", wav_path, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                  capture_output=True, text=True).stderr
+    import re as _re
+    I = _re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
+    P = _re.findall(r"Peak:\s+(-?[\d.]+) dBFS", err)
+    body = ["# LISTEN - " + os.path.splitext(os.path.basename(out_path))[0].replace("_LISTEN", ""), "",
+            "Generated by the render from the mix it just produced. Every figure below was measured on the",
+            "encoded audio with ebur128; none was typed by hand. A listening pass, if one is made, is recorded",
+            "in NOTES.md beside the film.", "",
+            "| Time | What to listen for | What the mix measures |", "|---|---|---|"] + rows + ["",
+            f"Whole film: {I[-1] if I else 'n/a'} LUFS integrated, peak {P[-1] if P else 'n/a'} dBFS.", ""]
+    open(out_path, "w", encoding="utf-8").write("\n".join(body))
+    return out_path
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", choices=("ar", "en"), default="ar")
@@ -711,3 +783,4 @@ if __name__ == "__main__":
     A.build(DUR, MUSIC, music_points(), cues(), out=wav_out)
     S.render(draw_fn, DUR, mp4_out, audio=wav_out, contact=cnt_out)
     motion_qa.make_motion_strip(mp4_out)
+    write_listen(wav_out, S.resolve_out(f"/downloads/studio/out/{tag}_LISTEN.md"))

@@ -17,31 +17,26 @@
   "duration_s": 25.0,
   "width": 1080,
   "height": 1920,
-  "passed": 33,
+  "passed": 34,
   "total": 36,
   "verdict": "REFUSED",
   "failed": [
    {
     "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
     "pass": false,
-    "detail": "moving area film 0.0543 vs source 0.1129 = ratio 0.48 (top 0.45, bottom 0.67); mean-energy ratio 0.39 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.6s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
+    "detail": "moving area film 0.0569 vs source 0.1129 = ratio 0.5 (top 0.48, bottom 0.67); mean-energy ratio 0.43 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.6s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
    },
    {
-    "check": "plan carries the details law",
+    "check": "rolling object turns about its own axis",
     "pass": false,
-    "detail": "plan names no environmental_pressure, micro_action, motif: a shot without a detail is a diagram"
-   },
-   {
-    "check": "LISTEN.md carries three timestamps",
-    "pass": false,
-    "detail": "no film7_en_LISTEN.md beside the film"
+    "detail": "rotation could not be measured: [Errno 2] No such file or directory: '/tmp/ss/build/fidelity.py'"
    }
   ],
   "motion": {
-   "film_share": 0.0543,
+   "film_share": 0.0569,
    "source_share": 0.1129,
-   "ratio": 0.48,
-   "top_ratio": 0.45,
+   "ratio": 0.5,
+   "top_ratio": 0.48,
    "bottom_ratio": 0.67
   },
   "checks": [
@@ -68,12 +63,12 @@
    {
     "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
     "pass": false,
-    "detail": "moving area film 0.0543 vs source 0.1129 = ratio 0.48 (top 0.45, bottom 0.67); mean-energy ratio 0.39 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.6s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
+    "detail": "moving area film 0.0569 vs source 0.1129 = ratio 0.5 (top 0.48, bottom 0.67); mean-energy ratio 0.43 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.6s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
    },
    {
     "check": "frame 0 is not an empty stage",
     "pass": true,
-    "detail": "61.2% of the frame carries content at t=0"
+    "detail": "61.1% of the frame carries content at t=0"
    },
    {
     "check": "captions clear of the platform UI band",
@@ -103,7 +98,7 @@
    {
     "check": "not letterboxed: black bars under 35.0% of the frame height",
     "pass": true,
-    "detail": "median top+bottom black bars 20.0% of height, near-black pixels 62.1%"
+    "detail": "median top+bottom black bars 20.0% of height, near-black pixels 62.0%"
    },
    {
     "check": "freezedetect: no whole-frame freeze over 2.5s",
@@ -152,8 +147,8 @@
    },
    {
     "check": "plan carries the details law",
-    "pass": false,
-    "detail": "plan names no environmental_pressure, micro_action, motif: a shot without a detail is a diagram"
+    "pass": true,
+    "detail": "A heavy square stone under + Braced two-handed push, we + Ground rubble accumulating"
    },
    {
     "check": "on-screen Arabic passes the AI-tell list",
@@ -162,13 +157,13 @@
    },
    {
     "check": "LISTEN.md carries three timestamps",
-    "pass": false,
-    "detail": "no film7_en_LISTEN.md beside the film"
+    "pass": true,
+    "detail": "3 timestamps with what was heard"
    },
    {
     "check": "rolling object turns about its own axis",
-    "pass": true,
-    "detail": "no rolling object declared in the plan"
+    "pass": false,
+    "detail": "rotation could not be measured: [Errno 2] No such file or directory: '/tmp/ss/build/fidelity.py'"
    },
    {
     "check": "principal pose matches the source",
@@ -183,7 +178,7 @@
    {
     "check": "knees stay off the ground",
     "pass": true,
-    "detail": "37.9 px, floor 24.0"
+    "detail": "37.4 px, floor 24.0"
    },
    {
     "check": "hip height while pushing",
@@ -193,12 +188,12 @@
    {
     "check": "trailing leg drives out to 90-95% of reach",
     "pass": true,
-    "detail": "0.913 of reach (want 0.9-0.95)"
+    "detail": "0.914 of reach (want 0.9-0.95)"
    },
    {
     "check": "trailing knee clearance",
     "pass": true,
-    "detail": "37.9 px, floor 36.0"
+    "detail": "37.4 px, floor 36.0"
    },
    {
     "check": "planted foot does not skate",
