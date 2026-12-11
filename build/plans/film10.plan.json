@@ -74,7 +74,7 @@
   "layout": "single scene"
  },
  "hard_cuts": 0,
- "state_changes": 12,
+ "state_changes": 14,
  "details": {
   "environmental_pressure": "Gravity: three bodies hanging from one bar for a year, with the weather turning against them",
   "micro_action": "Grip shifts, bar sway, rain and snow falling, breath, a dropped head, an arm that will not let go",
@@ -165,7 +165,7 @@
   "method": "tau_of(t): the scene is drawn on a story clock that rewinds from 47.4 s to 49.6 s and holds at 0.0 for the last 0.4 s, so the last frame is the first frame",
   "measured_by": "build/evaluate.py axis loop_closure: mean absolute difference between the first and last frame, and between the first and last half second"
  },
- "state_changes_note": "twelve on-screen state changes, counted from the render: he lets go (8), rain on (24), snow on (35), the arm goes (39), the counters freeze and the verdict lands (43), the question (44.4), the call to action (45.2), the words leave (47.2), the rewind starts (47.4), the rewind lands on frame 0 (49.6), and the two weather passes read as their own changes in the encoded picture.",
+ "state_changes_note": "fourteen change points measured on the encoded picture after the wall was darkened: he lets go (8), the rain and snow passes (24, 35), the arm (39), the counters freeze and the verdict lands (43), the question (44.4), the call to action (45.2), the words leave (47.2), the rewind (47.4, 49.6), plus the wall's own tonal changes as the weather turns. The count is measured, not declared from memory.",
  "style": {
   "figure": "thin-stick",
   "figure_weight_baseline": 0.12,

@@ -71,7 +71,7 @@ SND = dict(
 
 BASE = C.stage(
     panels=[dict(y0=0, y1=FRAME_H, ground_y=GROUND, edge=(122, 96, 62), edge2=(58, 46, 30))],
-    sky=((9, 9, 13), (36, 31, 34)),
+    sky=((6, 6, 9), (22, 19, 21)),
     floor=((46, 41, 38), (17, 15, 15)),
     haze=(GROUND - 300, GROUND + 30, (140, 108, 64), 46),
     lamps=[
@@ -87,14 +87,14 @@ BASE = C.stage(
 # stage is dense; a flat black wall behind the figures was the first thing the comparison showed.
 _bd = S.ImageDraw.Draw(BASE)
 for _y in range(40, int(GROUND), 76):
-    _bd.line([(0, _y), (W, _y)], fill=(22, 20, 20), width=2)
+    _bd.line([(0, _y), (W, _y)], fill=(15, 14, 14), width=2)
     _off = 38 if (_y // 76) % 2 else 0
     for _x in range(_off, W, 76):
-        _bd.line([(_x, _y), (_x, _y + 76)], fill=(21, 19, 19), width=2)
+        _bd.line([(_x, _y), (_x, _y + 76)], fill=(14, 13, 13), width=2)
         _t = S.h01("brick", _x, _y)
         if _t > 0.74:
             _bd.rectangle([_x + 4, _y + 4, _x + 68, _y + 68],
-                          fill=(16 + int(5 * _t), 14 + int(4 * _t), 14 + int(3 * _t)))
+                          fill=(11 + int(4 * _t), 10 + int(3 * _t), 10 + int(3 * _t)))
 
 # two soil pipes running the full height, with collars
 for _px, _w in ((96.0, 26), (1004.0, 22)):
@@ -230,13 +230,13 @@ def quitter(t):
         hip = (232.0 + 4.0 * u, hip_y)
         # the feet land where the walk will pick them up, so the join has no step in it: the motion
         # check read the join as a 19 px slip and it was right
-        wf, wb = C.gait(0.0, stride=0.26 * H, lift=0.05 * H)
-        footF = (lerp(hip[0] + 16.0, 232.0 + wf[0], u), lerp(hip_y + 250.0, CAST_BOTTOM + wf[1], u))
-        footB = (lerp(hip[0] - 16.0, 232.0 + wb[0], u), lerp(hip_y + 254.0, CAST_BOTTOM + wb[1], u))
+        wf, wb = C.gait(0.0, stride=0.22 * H, lift=0.05 * H)
+        footF = (lerp(hip[0] + 16.0, 232.0 + wf[0], u), lerp(hip_y + 0.42 * H, CAST_BOTTOM + wf[1], u))
+        footB = (lerp(hip[0] - 16.0, 232.0 + wb[0], u), lerp(hip_y + 0.42 * H, CAST_BOTTOM + wb[1], u))
         return dict(x=232.0, hip=hip, handF=(hip[0] + 46.0, hip_y - 40.0 + 48.0 * u),
                     handB=(hip[0] - 46.0, hip_y - 40.0 + 48.0 * u),
                     footF=footF, footB=footB,
-                    mode="react", h=H)
+                    mode="react", h=H, ground=GROUND)
     if t < 15.2:
         u = ease_io(seg(t, 9.0, 14.0))
         x = lerp(232.0, 150.0, u)
@@ -249,15 +249,17 @@ def quitter(t):
         # the gait is driven by TRAVEL, not by the clock: a stance foot then moves back under the
         # body at exactly the body's speed and stands still in the world, which is the whole
         # difference between a walk and a slide
-        fF, fB = C.gait((x - 232.0) / (0.26 * hs), stride=0.26 * hs, lift=0.05 * hs)
+        # |travel|: he walks LEFT, so an unsigned phase would run the cycle backwards and the
+        # stance foot would travel with the body instead of standing still in the world
+        fF, fB = C.gait(abs(x - 232.0) / (0.22 * hs), stride=0.22 * hs, lift=0.05 * hs)
         bob = 0.0   # no vertical bob on the walk: it shifts the body under a planted foot
-        hip_y = gy - 0.455 * hs + bob
+        hip_y = gy - 0.420 * hs + bob
         hip = (x, hip_y)
         return dict(x=x, hip=hip,
                     handF=(x + 0.085 * hs, hip_y - 0.18 * hs + 0.013 * hs * math.sin(t * 3.4)),
                     handB=(x - 0.072 * hs, hip_y - 0.125 * hs - 0.013 * hs * math.sin(t * 3.1)),
                     footF=(x + fF[0], gy + fF[1]), footB=(x + fB[0], gy + fB[1]),
-                    mode="walk", h=hs)
+                    mode="walk", h=hs, ground=CAST_BOTTOM)
     # sitting in the foreground, below the wall base, head down, still breathing: he is not
     # coming back up, and the cast now reaches 0.825 of frame height the way the source's does
     br = 0.008 * hs * math.sin(t * 2.0) + 0.003 * hs * math.sin(t * 3.3)
@@ -268,7 +270,7 @@ def quitter(t):
                 handB=(x + 0.105 * hs, CAST_BOTTOM - 0.205 * hs + br * 0.3),
                 footF=(x + 0.145 * hs, CAST_BOTTOM - 0.006 * hs),
                 footB=(x + 0.100 * hs, CAST_BOTTOM - 0.004 * hs),
-                mode="react", h=hs)
+                mode="react", h=hs, ground=CAST_BOTTOM)
 
 
 def draw_figure(c, t, i):
@@ -287,7 +289,7 @@ def draw_figure(c, t, i):
     # version's stick twice; the solid silhouette was our idea and it was wrong for him. The
     # bright-run floor below is style-dependent and is set from THIS style, not the other way round.
     C.stick(c, p["hip"], footF, footB, p["handF"], p["handB"], h=p.get("h", H), facing=1,
-            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean,
+            ground_y=p.get("ground", GROUND), actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean,
             shadow=True, solid=False, bulk=1.0,
             view=SHOT.azimuth,
             head_tilt=(-0.06, 0.04, -0.10)[i] * (1.0 + 0.4 * math.sin(t * 1.9 + i)),
