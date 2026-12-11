@@ -8,9 +8,9 @@ Every lesson inside carries its source video id and view count. A rule with no s
 
 Manifest generated 2026-12-11 23:37 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `6ad227864f7bcda677e295aa1b65bfb6c38e2ae18e661563cc507bce0c728215`**
+**Library digest: `769f8633ada5b376d1ff0636bf04fa3e37f27cafd5535f851304abe2be83e584`**
 
-Digest = sha256 over the sorted `<path> <sha256>` lines of the 71 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
+Digest = sha256 over the sorted `<path> <sha256>` lines of the 75 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
 Every file in every skill directory is hashed, helper scripts included (`qa-gate/check.py` and anything beside it). Compiled artifacts (`__pycache__/`, `*.pyc`) are skipped.
 
@@ -19,8 +19,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skill | files | lines | skill sha256 | last changed | what it covers |
 | --- | --- | --- | --- | --- | --- |
 | agent-design | 1 | 78 | `f5bf1fb86dea` | 2026-12-11 23:20 | Design the production crew as agents: who owns what artifact, in what order, with what input and output format, and how the work is checked between st |
-| art-direction | 1 | 104 | `-` | 2026-12-11 23:20 |  |
-| camera-angles | 1 | 55 | `f292d18562f9` | 2026-12-11 23:36 | Read the camera angle off a source film, write it into the plan as numbers, and refuse a shot whose rendered frame does not match it. Load it before a |
+| art-direction | 5 | 1148 | `-` | 2026-12-11 23:37 |  |
+| camera-angles | 1 | 55 | `f292d18562f9` | 2026-12-11 23:37 | Read the camera angle off a source film, write it into the plan as numbers, and refuse a shot whose rendered frame does not match it. Load it before a |
 | character-design | 2 | 102 | `56fec20abbaf` | 2026-12-11 23:20 | Draw a cast that reads at phone size and acts with its whole body: proportions, silhouette, faces, expression range, one drawing family. Load it befor |
 | cinematography | 3 | 144 | `1187d33aad64` | 2026-12-11 23:20 | Decide where the camera stands, what it sees and how it moves, for every shot of a 2D or code-rendered film. Load it when writing a shot list or when  |
 | colour-and-grade | 1 | 70 | `b0db2d5dd528` | 2026-12-11 23:20 | Choose the palette, assign meaning to each colour, and grade the film so it reads on a phone. Load it at the start of any film, when a frame looks mud |
@@ -28,7 +28,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | creative-script | 5 | 217 | `fed19a68e356` | 2026-12-11 23:20 | Idea generation and line writing. Every film starts from a named, proven video with its view count and reuses that video's idea structure - the same t |
 | drawing-and-colour | 1 | 105 | `0f0efb67af0e` | 2026-12-11 23:20 | Draw the frame itself, before any grade: the layer stack, the single ground band, the cast's colour budget, the staging sizes that survive a muted pho |
 | edit-and-rhythm | 4 | 247 | `215e7f32f71b` | 2026-12-11 23:20 | Assemble the cut: where cuts land, how long shots hold, what transitions mean, and how the film breathes. Load it when joining shots, when a film feel |
-| frame-layout | 1 | 32 | `840abc06e383` | 2026-12-11 23:36 | Place everything that is not the scene - counters, labels, verdict, call to action - on measured rules instead of on whoever draws it. Load it when a  |
+| frame-layout | 1 | 32 | `840abc06e383` | 2026-12-11 23:37 | Place everything that is not the scene - counters, labels, verdict, call to action - on measured rules instead of on whoever draws it. Load it when a  |
 | lighting | 1 | 56 | `7dd7198cb495` | 2026-12-11 23:20 | Decide what is lit, from where, and how much, in every shot of a code-rendered or drawn film. Load it when a frame looks flat, muddy, or when the subj |
 | marketing-and-distribution | 1 | 33 | `23cfa8c126ff` | 2026-12-11 23:20 | Title, thumbnail frame, description, hashtags, channel handle and posting packaging for a short. Load it after the film is cut and before anything is  |
 | movement-and-animation | 4 | 226 | `61b6df094ed0` | 2026-12-11 23:20 | Make motion believable and correct: pose to pose, contacts, weight, easing, anticipation, follow-through, and how a body moves when it is tired, heavy |
@@ -48,22 +48,26 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 
 | file | lines | sha256 | last changed |
 | --- | --- | --- | --- |
-| CHANGELOG.md | 197 | `e0e69cdb745e6bc11fd33899d3aff16086783b243b19e9cc34d7fb25ca9d4227` | 2026-12-11 23:20 |
+| CHANGELOG.md | 233 | `74ea712c773d40dc047e7342042d99fd7b4164a86522e798cfa1e58e32f65a3b` | 2026-12-11 23:37 |
 | build_rules.py | 114 | `a851c77778bfaa0c8768db8135d2e52f27109a35340e46ea7a196cff58cbdc0a` | 2026-12-11 23:20 |
 | build_manifest.py | 154 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 23:20 |
 | gate_rules.src.json | 356 | `a2b3b1817b34f36b6ceec340481599cdb24f630e781a061a2f4b0c2f9e035e2e` | 2026-12-11 23:20 |
-| rules.json | 1758 | `fcf7f65b1619c596ad8e1b01160ae7100420142cff028c778dd320ebecbcf6d9` | 2026-12-11 23:36 |
+| rules.json | 1758 | `fcf7f65b1619c596ad8e1b01160ae7100420142cff028c778dd320ebecbcf6d9` | 2026-12-11 23:37 |
 
 ## Every file, with its hash
 
 | file | lines | bytes | sha256 | last changed |
 | --- | --- | --- | --- | --- |
-| CHANGELOG.md | 197 | 24912 | `e0e69cdb745e6bc11fd33899d3aff16086783b243b19e9cc34d7fb25ca9d4227` | 2026-12-11 23:20 |
+| CHANGELOG.md | 233 | 27624 | `74ea712c773d40dc047e7342042d99fd7b4164a86522e798cfa1e58e32f65a3b` | 2026-12-11 23:37 |
 | agent-design/SKILL.md | 78 | 4040 | `f5bf1fb86dea0b6ca8c865f8cd8e6bed1b1099d6a777cdcf4b717633dd5b5e31` | 2026-12-11 23:20 |
 | art-direction/GAP-STUDY.md | 104 | 6332 | `8dff709da0f097e81a8e51d9b7872f481c2abb726de37c38eb4c7a22ac2060b2` | 2026-12-11 23:20 |
+| art-direction/references/proportions.ar.md | 104 | 7387 | `2ec86c2ce03200547b80e6670bdc77903c971a758e2f66431e34da6f148e54fa` | 2026-12-11 23:37 |
+| art-direction/references/proportions.json | 590 | 14365 | `cdcf31be6db96d19c9476154175e004d04583d81a22f7db58f88367fedee810d` | 2026-12-11 23:37 |
+| art-direction/references/proportions.md | 298 | 18460 | `d7e82929a138cfe6689868d1d24a14a072e3f9a5511125363b8c9c3b667d5b00` | 2026-12-11 23:37 |
+| art-direction/references/proportions.svg | 52 | 6437 | `109acc66b022ae6ef9913f40d0f329081a3913fb6528d27be92ebf748d8a0f54` | 2026-12-11 23:37 |
 | build_manifest.py | 154 | 6386 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 23:20 |
 | build_rules.py | 114 | 5086 | `a851c77778bfaa0c8768db8135d2e52f27109a35340e46ea7a196cff58cbdc0a` | 2026-12-11 23:20 |
-| camera-angles/SKILL.md | 55 | 6058 | `f292d18562f964c59cfe8aae3473ea33eec4f833099b513f81035108560c66ca` | 2026-12-11 23:36 |
+| camera-angles/SKILL.md | 55 | 6058 | `f292d18562f964c59cfe8aae3473ea33eec4f833099b513f81035108560c66ca` | 2026-12-11 23:37 |
 | character-design/SKILL.md | 48 | 4649 | `56fec20abbaf726e4f25d634efba64db4b3072b869834bf8ece0b439fa605703` | 2026-12-11 23:20 |
 | character-design/references/trait-readability.md | 54 | 3321 | `0970575542f3344c04353cd4a309e07977ec7fcbbe1f7a3920e088edb4f11967` | 2026-12-11 23:20 |
 | cinematography/SKILL.md | 77 | 7953 | `1187d33aad64123098adb82586bc7aa728f1b8ca3c00780ac4858f24aaf5b922` | 2026-12-11 23:20 |
@@ -81,7 +85,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | edit-and-rhythm/evals/evals.json | 24 | 997 | `c439076d36391ead8885a5c050159711e0b72da0ea8a13cb1ec98a3005a8098d` | 2026-12-11 23:20 |
 | edit-and-rhythm/references/cut-templates.md | 38 | 2010 | `e6b3f9fa6837e6a5b92a34a582827ec1099d6428e8ca9c6c624307f6cd934daf` | 2026-12-11 23:20 |
 | edit-and-rhythm/references/dead-air.md | 68 | 3664 | `b1f11e448d271853abb9ec3ce2407701c8b94d1dff19c212550cfe73f351d2b8` | 2026-12-11 23:20 |
-| frame-layout/SKILL.md | 32 | 4173 | `840abc06e3834ab4d38579a3da99dd28d1037c07dea40a67f33ff6bdec72dd37` | 2026-12-11 23:36 |
+| frame-layout/SKILL.md | 32 | 4173 | `840abc06e3834ab4d38579a3da99dd28d1037c07dea40a67f33ff6bdec72dd37` | 2026-12-11 23:37 |
 | gate_rules.src.json | 356 | 15240 | `a2b3b1817b34f36b6ceec340481599cdb24f630e781a061a2f4b0c2f9e035e2e` | 2026-12-11 23:20 |
 | lighting/SKILL.md | 56 | 4905 | `7dd7198cb49574b5b07794c16c156b37fe3d7df9cd1f8d3c1fe488be21d0134d` | 2026-12-11 23:20 |
 | marketing-and-distribution/SKILL.md | 33 | 6599 | `23cfa8c126ff4633ccd81ee10bb7746e280517f20a3df3a8f0bec32791e5ff29` | 2026-12-11 23:20 |
@@ -97,7 +101,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | qa-gate/references/readability-tests.md | 31 | 1934 | `6ca857506c198489474ce2c7c070f8bbb902ee2a3ba1b48952cb2253b20a338d` | 2026-12-11 23:20 |
 | references/README.md | 35 | 2308 | `ba4aea1b8bb1d1476717b1aa0f0321227ae34a9238714c785bdca65d1aae0f40` | 2026-12-11 23:20 |
 | render-pipeline/SKILL.md | 94 | 4229 | `da0db949324aa871fdea6f29385424b88e0c5f0574743883f71bcccb4ce3c30c` | 2026-12-11 23:20 |
-| rules.json | 1758 | 79985 | `fcf7f65b1619c596ad8e1b01160ae7100420142cff028c778dd320ebecbcf6d9` | 2026-12-11 23:36 |
+| rules.json | 1758 | 79985 | `fcf7f65b1619c596ad8e1b01160ae7100420142cff028c778dd320ebecbcf6d9` | 2026-12-11 23:37 |
 | scene-description/SKILL.md | 85 | 6938 | `b7df3fb36256584e4cb80b9b78aec67d0a7f6cf27c5255f9501048c0f026e190` | 2026-12-11 23:20 |
 | sound-and-music/SKILL.md | 61 | 4856 | `3fb78f4fe4777cf346e0aec65a3446833aa7c34fd106245f57d4a6c86ded6791` | 2026-12-11 23:20 |
 | sound-and-music/evals/evals.json | 24 | 1002 | `79e1fb1def6d73fc49eeae0244414f7725265439329533146ec74287e53c866e` | 2026-12-11 23:20 |
