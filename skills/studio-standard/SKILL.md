@@ -12,15 +12,16 @@ Four tests decide whether a film clears the bar:
 2. **Frame 0 is the poster.** The first frame is a composed image with a subject in it, not black, not a logo, not a title card. Most platforms use it as the thumbnail and every viewer uses it as the decision.
 3. **Sound-off.** Watch it muted. The idea must still land from picture plus on-screen text alone. If it only works with narration, the picture is decoration.
 4. **Progress.** The principal picture changes at least every 2.5 seconds: a new state, a new subject, a reveal, a consequence. Subtitle turnover, camera drift, a zoom on a still and a wobble do not count as change.
-## 2. The five gates
-A film passes all five or it does not go to him. Each gate has one owner and a pass condition that can be checked by looking at the encoded MP4.
+## 2. The five craft standards
+A film passes all five or it does not go to him. Each standard has one owner and a pass condition that can be checked by looking at the encoded MP4.
+These are C1-C5 on purpose: the pipeline's own gates are G1-G4 in `workflows/studio-pipeline/GATES.md` and they are a different list. A letter means one thing.
 | Gate | Question | Owner | Pass condition |
 |---|---|---|---|
-| G1 Idea | Is there one idea, stated in one line, that a stranger can repeat? | story-and-hook | The line exists before assets, and the last beat echoes it |
-| G2 Hook | Does the first second stop a thumb, and does the first three seconds promise the film's payoff? | story-and-hook + edit-and-rhythm | Frame 0 has a subject; something moves or appears in frame 1; the promise made in the first 3s is delivered by the end |
-| G3 Structure | Does every cut earn its place, and does the rhythm breathe? | edit-and-rhythm | No shot over 3s without a state change; no three shots the same length in a row; a hold after each reveal |
-| G4 Craft | Do light, colour, costume, staging, movement and sound each do a job you can point at? | every craft role signs its own line | Each role's own check passes on the encoded frames, not on the plan |
-| G5 Delivery | Is the file correct, readable on a phone, and does it survive a muted viewing? | qa-gate | Technical checks pass and a full muted watch-through is recorded |
+| C1 Idea | Is there one idea, stated in one line, that a stranger can repeat? | story-and-hook | The line exists before assets, and the last beat echoes it |
+| C2 Hook | Does the first second stop a thumb, and does the first three seconds promise the film's payoff? | story-and-hook + edit-and-rhythm | Frame 0 has a subject; something moves or appears in frame 1; the promise made in the first 3s is delivered by the end |
+| C3 Structure | Does every cut earn its place, and does the rhythm breathe? | edit-and-rhythm | No shot over 3s without a state change; no three shots the same length in a row; a hold after each reveal |
+| C4 Craft | Do light, colour, costume, staging, movement and sound each do a job you can point at? | every craft role signs its own line | Each role's own check passes on the encoded frames, not on the plan |
+| C5 Delivery | Is the file correct, readable on a phone, and does it survive a muted viewing? | qa-gate | Technical checks pass and a full muted watch-through is recorded |
 ## 3. The ten non-negotiables
 1. One film, one idea. Two ideas means two films.
 2. Hook in the first second: movement, an object entering, or text landing. Never a logo, never a fade from black.

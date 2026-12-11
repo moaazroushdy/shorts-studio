@@ -42,6 +42,7 @@ DEFAULT_BASELINE = STUDIO / "workflows" / "studio-pipeline" / "density-baseline.
 TOL = {"edge_density": 0.85, "palette_bins": 0.85, "char_scale": 0.90, "label_scale": 0.90, "text_rate": 0.85}
 # The contract is the three metrics a still frame can baseline. label_scale and text_rate need a draw
 # log on both sides, so they are enforced only when the baseline carries them, and reported otherwise.
+BRIGHT_FLOOR = 0.24   # the figure floor: bright_run_panel. Sources measure 0.24-0.40 of panel height.
 CONTRACT = ("edge_density", "palette_bins", "char_scale")
 W, H = 270, 480
 
@@ -74,6 +75,33 @@ def palette_bins(a):
     q = (a.astype(np.uint16) >> 4)
     flat = (q[..., 0] << 8) | (q[..., 1] << 4) | q[..., 2]
     return int(np.unique(flat).size)
+
+
+def bright_run(a, thr=140):
+    """The figure measure: the longest continuous bright run down any column, as a share of the
+    height it is measured in. A stack of capsules reads short however thick the capsules are; a
+    filled body reads long. Measured per panel, because a two-panel film draws its cast at half the
+    frame height, and on the whole frame as well so the number is comparable to the source sheet."""
+    g = a.astype(np.float32).mean(axis=2)
+    h = g.shape[0]
+
+    def longest(block):
+        best = 0
+        for col in range(block.shape[1]):
+            lit = block[:, col] > thr
+            if not lit.any():
+                continue
+            run = cur = 0
+            for v in lit:
+                cur = cur + 1 if v else 0
+                run = max(run, cur)
+            best = max(best, run)
+        return best
+
+    full = longest(g) / float(h)
+    half = h // 2
+    panels = [longest(g[:half]) / float(half), longest(g[half:]) / float(h - half)]
+    return round(float(full), 4), round(float(max(panels)), 4)
 
 
 def char_scale(a):
@@ -133,6 +161,9 @@ def measure(path, log_path=None, duration_s=None):
         "palette_bins": int(round(float(np.mean([palette_bins(f) for f in fr])))),
         "char_scale": None,
     }
+    br = [bright_run(f) for f in fr]
+    m["bright_run"] = round(float(np.mean([b[0] for b in br])), 4)
+    m["bright_run_panel"] = round(float(np.mean([b[1] for b in br])), 4)
     cs = [c for c in (char_scale(f) for f in fr) if c]
     m["char_scale"] = round(float(np.max(cs)), 4) if cs else None
     ls, tr = text_metrics(log_path, duration_s)
@@ -208,6 +239,20 @@ def main(argv=None):
             if row["status"] == "FAIL":
                 refused.append(f"{k} {f} < floor {row['floor']} (source {b})")
         out["checks"].append(row)
+
+    # the figure floor: a drawn body must read as one continuous bright run, at 0.24 of the panel
+    # height it stands in. This is the rule the 11 Dec gap study produced and the one that fails
+    # loudly when a film falls back to a capsule stack.
+    brp = film.get("bright_run_panel")
+    fig = {"metric": "bright_run_panel", "baseline": BRIGHT_FLOOR, "film": brp,
+           "tolerance": "floor", "floor": BRIGHT_FLOOR}
+    if brp is None:
+        fig["status"] = "UNMEASURED"
+    else:
+        fig["status"] = "PASS" if brp >= BRIGHT_FLOOR else "FAIL"
+        if fig["status"] == "FAIL":
+            refused.append(f"bright_run_panel {brp} < floor {BRIGHT_FLOOR}: the figure does not read as a filled body")
+    out["checks"].append(fig)
 
     hard_fail = [c for c in out["checks"] if c["status"] == "FAIL"]
     unmeasured = [c for c in out["checks"] if c["status"] == "UNMEASURED"]

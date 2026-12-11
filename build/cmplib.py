@@ -215,8 +215,41 @@ def _torso_fill(c, hip, shoulder, rx_h, rx_s, fill):
     c.circle(bx, by, rx_s, fill=fill, outline=None, width=0)
 
 
+_SCRIM = {}
+
+
+def _scrim_sprite(hpx):
+    """A soft dark plate that sits behind one figure: the ground is darkest right where a body is,
+    which is what makes the sources' white bodies read at a glance. Cached per figure height."""
+    key = int(hpx)
+    if key not in _SCRIM:
+        w, hh = max(40, int(hpx * 0.86)), max(60, int(hpx * 1.18))
+        lay = Image.new("RGBA", (w, hh), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).ellipse([w * 0.05, hh * 0.02, w * 0.95, hh * 0.98],
+                                    fill=(5, 6, 8, 104))
+        _SCRIM[key] = lay.filter(ImageFilter.GaussianBlur(max(6, int(hpx * 0.07))))
+    return _SCRIM[key]
+
+
+def scrim_behind(c, cx, cy, hpx):
+    """Composite the dark plate behind a figure, in its own box: a full-frame composite costs 8 ms
+    a figure and a film has 1500 frames."""
+    sp = _scrim_sprite(hpx)
+    x0 = int(cx - sp.width / 2.0)
+    y0 = int(cy - sp.height / 2.0)
+    x1, y1 = x0 + sp.width, y0 + sp.height
+    x0c, y0c = max(0, x0), max(0, y0)
+    x1c, y1c = min(c.img.width, x1), min(c.img.height, y1)
+    if x1c <= x0c or y1c <= y0c:
+        return
+    box = c.img.crop((x0c, y0c, x1c, y1c)).convert("RGBA")
+    part = sp.crop((x0c - x0, y0c - y0, x1c - x0, y1c - y0))
+    c.img.paste(Image.alpha_composite(box, part).convert("RGB"), (x0c, y0c))
+    c.d = ImageDraw.Draw(c.img)
+
+
 def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, footB,
-                 kneeF, kneeB, h, body, ink, head_fill, light=(-0.25, -0.95)):
+                 kneeF, kneeB, h, body, ink, head_fill, light=(-0.25, -0.95), scrim=False):
     """The body as ONE filled mass.
 
     Drawn in three passes - every shape's ink, then every shape's fill, then the light - so the only
@@ -225,6 +258,9 @@ def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, fo
     measured 0.10. A silhouette has one outline, not fourteen.
     """
     tone_hi = tuple(min(255, int(v * 1.03) + 5) for v in body)
+    if scrim:
+        scrim_behind(c, (hip[0] + head[0]) / 2.0,
+                     (head[1] + max(footF[1], footB[1])) / 2.0, h)
     tone_back = tuple(int(v * 0.88) for v in body)
     tone_arm = tuple(int(v * 0.95) for v in body)
     legs = ((hip, kneeB, 0.070 * h, 0.055 * h), (kneeB, footB, 0.052 * h, 0.040 * h),
@@ -279,7 +315,7 @@ BULK = 1.35
 def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
           actor_id=None, mode="stand", lean=0.0, head_tilt=0.0, ink=INK,
           body=BONE, head_fill=(238, 234, 226), pin=None, arm_light=(-0.25, -0.95),
-          bulk=BULK, shadow=False, solid=False):
+          bulk=BULK, shadow=False, solid=False, scrim=False):
     """A faceless rounded stickman, 4.5 heads tall, dark outline, capsule limbs.
 
     Joints in, joints out: the caller owns the choreography, the IK owns the knees and
@@ -310,7 +346,7 @@ def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
                 c.img.paste(sp.resize((w, hgt), Image.LANCZOS), (int(pc[0] - w / 2), int(pc[1] - hgt / 2)), sp.resize((w, hgt), Image.LANCZOS))
                 c.d = ImageDraw.Draw(c.img)
         solid_figure(c, hip, shoulder, head, endHF, endHB, elF, elB, endFF, endFB,
-                     kneeF, kneeB, h, body, ink, head_fill, light=arm_light)
+                     kneeF, kneeB, h, body, ink, head_fill, light=arm_light, scrim=scrim)
         if actor_id and ground_y is not None and hasattr(c, "log_kinematics"):
             c.log_kinematics(actor_id, {
                 "ground_y": ground_y, "mode": mode, "max_leg": thigh + shin,

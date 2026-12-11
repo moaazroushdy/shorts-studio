@@ -212,7 +212,8 @@ def draw_panel(c, t, which):
     C.stick(c, hip, (hip[0] + 30.0, gy + hip_dy), (hip[0] - 34.0, gy + hip_dy), handF, handB,
             h=h, facing=1, ground_y=gy + hip_dy, actor_id=("action" if top else "hope"),
             mode="react", lean=math.radians(4.0 + 2.0 * math.sin(t * 1.5 + ph)),
-            body=WHITE if top else PALE, head_fill=(236, 240, 244))
+            solid=True, scrim=True, shadow=True,
+            body=WHITE if top else PALE, head_fill=(250, 252, 254))
 
     # the key, the phone, the tool: one held object, drawn where the hand is
     if top and 3.0 <= t < 17.4:

@@ -92,3 +92,14 @@ If any answer is "I cannot tell", the frame is not drawn yet. Do not fix it with
 - [colour] One hue per film with the cast in white against it: 22 deg amber (EmFCKBm33CU, 32,910 views), 200 deg blue (fCuHLv8N8LM, 747,520), 124 deg green (7owqvI9foy4, 471,635), 353 deg red on a 74-97% near-black stage (FGbp4MGzWuE, 328,746). (source: 7owqvI9foy4, 471,635 views)
 - [staging] Comparison films hold the same ground band at the same height in both panels and change only the cast's behaviour, so the eye can compare without moving: 2 cuts in 14.0 s (EmFCKBm33CU, 32,910 views) and 2 cuts in 33.1 s (fCuHLv8N8LM, 747,520). (source: EmFCKBm33CU, 32,910 views)
 - [muted] Near-black stage with one red accent and one white cast still measures 5.2 to 11.2 contrast, so the film reads muted with no ground band drawn at all (74-97% of the frame near black). (source: FGbp4MGzWuE, 328,746 views)
+
+## Hard floors a film inherits, not advice
+
+These are enforced, not described. A film that breaks one is refused by a tool before it reaches him.
+
+- **The figure.** A body is ONE filled silhouette: tapered limbs, a single outline around the whole mass, arms keeping their own edge so a limb still reads against the body, a contact shadow that puts the feet on the ground, and a dark scrim behind the cast so a pale body sits against something darker than itself. `cmplib.stick(..., solid=True, scrim=True, shadow=True)` is the only body a film uses; `BULK` is not the lever, because a thicker capsule is still a capsule.
+- **The figure measure.** The longest continuous bright run down any column, as a share of the panel height the figure stands in, floor **0.24** (`density_check.BRIGHT_FLOOR`). Sources measure 0.24-0.40. `char_scale` is NOT a figure measure: it latches onto on-screen type and reads the same whatever you do to the limbs.
+- **Type floors.** Labels at 1/18 of the frame height, captions at 1/48. `density_check` measures `label_scale` and `text_rate` from the draw log.
+- **The set is three planes.** Ground, mid-ground furniture, wall or sky, each with its own tone. A flat backdrop is refused by the palette and edge floors.
+- **Density.** `build/density_check.py --film <mp4> --source <id>` refuses a film under 85% of its source's edge density and palette bins, 90% of char_scale, and under the 0.24 figure floor. A check that cannot run is a refusal, not a pass.
+- **Nothing is claimed as matching before it is measured.** Every visual claim carries a number measured on the encoded frames with the source's number beside it, and a polluted measure is flagged rather than quoted.

@@ -34,8 +34,8 @@ RAIN_T = 24.0
 SNOW_T = 35.0
 ARM_T = 39.0             # the third loses an arm and keeps going
 
-WHITE = (242, 239, 233)
-PALE = (198, 194, 184)
+WHITE = (251, 249, 246)
+PALE = (229, 225, 217)
 AMBER = C.AMBER
 RED = C.RED
 
@@ -158,12 +158,12 @@ def reps_obs(t):
     return int(round(1 + 999 * (0.35 * u + 0.65 * u * u)))
 
 
-H = 560.0
+H = 528.0
 
 
 def _hang(t, i):
     """Joints for a body hanging from the bar: hands on the bar, feet clear of the floor."""
-    x = (250.0, 540.0, 830.0)[i]
+    x = (232.0, 520.0, 806.0)[i]
     rate = (2.4, 2.4, 1.9)[i]
     phase = (1.571, 3.671, 4.971)[i]
     up = pull_u(t, phase, rate)
@@ -190,15 +190,15 @@ def quitter(t):
         u = clamp((t - QUIT_T) / 1.0)
         e = u * u
         hip_y = lerp(BAR_Y + bar_dy(t) + 308.0 - 28.0 * pull_u(t, 1.571), GROUND - 0.455 * H, e)
-        hip = (250.0 + 4.0 * u, hip_y)
-        return dict(x=250.0, hip=hip, handF=(hip[0] + 46.0, hip_y - 40.0 + 48.0 * u),
+        hip = (232.0 + 4.0 * u, hip_y)
+        return dict(x=232.0, hip=hip, handF=(hip[0] + 46.0, hip_y - 40.0 + 48.0 * u),
                     handB=(hip[0] - 46.0, hip_y - 40.0 + 48.0 * u),
                     footF=(hip[0] + 16.0, hip_y + 250.0), footB=(hip[0] - 16.0, hip_y + 254.0),
                     mode="react")
     if t < 14.6:
         u = ease_io(seg(t, 9.0, 14.6))
-        x = lerp(250.0, 900.0, u)
-        travel = x - 250.0
+        x = lerp(232.0, 952.0, u)
+        travel = x - 232.0
         fF, fB = C.gait(travel / 150.0, stride=142.0, lift=30.0)
         bob = -7.0 * abs(math.sin(math.pi * travel / 150.0))
         hip_y = GROUND - 0.455 * H + bob
@@ -209,7 +209,7 @@ def quitter(t):
                     mode="walk")
     # sitting against the fence, head down, still breathing: he is not coming back up
     br = 4.2 * math.sin(t * 2.0) + 1.6 * math.sin(t * 3.3)
-    x = 900.0 + 3.0 * math.sin(t * 1.3)
+    x = 952.0 + 3.0 * math.sin(t * 1.3)
     hip = (x, GROUND - 124.0 + br * 0.4)
     return dict(x=x, hip=hip, handF=(x + 96.0, GROUND - 166.0), handB=(x + 64.0, GROUND - 154.0),
                 footF=(x + 96.0, GROUND - 6.0), footB=(x + 72.0, GROUND - 4.0), mode="react")
@@ -217,7 +217,7 @@ def quitter(t):
 
 def draw_figure(c, t, i):
     p = quitter(t) if i == 0 else _hang(t, i)
-    body = (WHITE, PALE, (214, 206, 196))[i]
+    body = (WHITE, PALE, (238, 234, 226))[i]
     lean = math.radians((1.5, -1.0, 2.5)[i] * math.sin(t * 1.4 + i))
     # secondary motion: the feet lag the hip by a sixth of a second, so a pull is a chain and not a
     # body moving as one block
@@ -228,9 +228,9 @@ def draw_figure(c, t, i):
     footB = (p["footB"][0] + 0.35 * (q["footB"][0] - p["footB"][0]),
              p["footB"][1] + 0.35 * (q["footB"][1] - p["footB"][1]))
     C.stick(c, p["hip"], footF, footB, p["handF"], p["handB"], h=H, facing=1,
-            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean, shadow=True, solid=True,
+            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean, shadow=True, solid=True, scrim=True,
             head_tilt=(-0.06, 0.04, -0.10)[i] * (1.0 + 0.4 * math.sin(t * 1.9 + i)),
-            body=body, head_fill=(234, 230, 222))
+            body=body, head_fill=(252, 250, 246))
     # the breath is visible: a small chest line that moves with the pull
     return p
 

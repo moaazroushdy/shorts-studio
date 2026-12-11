@@ -150,7 +150,7 @@ def cart_x_bot(t):
     return 240.0 + 30.0 * m_bot(t)
 
 
-def _pullers(c, t, ground_y, cx, n=3, h=336.0, lead_colour=WHITE, crew_colour=(196, 190, 178),
+def _pullers(c, t, ground_y, cx, n=3, h=450.0, lead_colour=WHITE, crew_colour=(228, 224, 216),
              seed="w", speed=2.0, stumble=None, actor_prefix="crew", lean=26.0, leader_front=False,
              travel=0.0):
     """n pullers ahead of the cart, on one rope, all striding from frame 0."""
@@ -179,9 +179,9 @@ def _pullers(c, t, ground_y, cx, n=3, h=336.0, lead_colour=WHITE, crew_colour=(1
         C.stick(c, hip, (x + fF[0], ground_y + fF[1]), (x + fB[0], ground_y + fB[1]),
                 hand, (x + 26.0, hip_y - 44.0), h=h, facing=1, ground_y=ground_y,
                 actor_id=f"{actor_prefix}{k}", mode=("react" if stumble_k > 0.45 else "walk"),
-                lean=math.radians(lean), shadow=True, solid=True,
+                lean=math.radians(lean), shadow=True, solid=True, scrim=True,
                 head_tilt=-0.10, body=lead_colour if is_lead else crew_colour,
-                head_fill=(232, 226, 216))
+                head_fill=(250, 247, 242))
         # dust at the planted foot, and it never stops
         C.dust_puff(c, t + k * 0.31, x - 20.0, ground_y, n=4, spread=54.0, period=0.9,
                     col=(176, 148, 108), seed=(seed, k))
@@ -201,7 +201,7 @@ def sand_drift(c, t, y0, y1, seed, n=46, speed=150.0, col=(178, 146, 100)):
 
 
 def draw_top(c, t):
-    C.motes(c, t, 60, 1020, 90, GROUND_T - 30, n=30, seed="t", col=(214, 176, 120), drift=34.0, fall=22.0)
+    C.motes(c, t, 60, 1020, 90, GROUND_T - 30, n=62, seed="t", col=(214, 176, 120), drift=120.0, fall=46.0)
     sand_drift(c, t, 120.0, GROUND_T + 96, "ts", n=120, speed=190.0, col=(206, 170, 116))
     cx = cart_x_top(t)
     lift = 4.0 * math.sin(t * 2.2)
@@ -225,10 +225,10 @@ def draw_top(c, t):
     arm_u = 0.5 + 0.5 * math.sin(t * 6.4)
     handF = (hip[0] + 96.0, hip[1] - 88.0 - 26.0 * arm_u) if shout else (hip[0] + 74.0, hip[1] - 30.0)
     C.stick(c, hip, (hip[0] + 58.0, GROUND_T - lift - 26.0), (hip[0] - 30.0, GROUND_T - lift - 26.0),
-            handF, (hip[0] - 40.0, hip[1] - 34.0), h=322.0, facing=1, ground_y=GROUND_T - lift,
+            handF, (hip[0] - 40.0, hip[1] - 34.0), h=418.0, facing=1, ground_y=GROUND_T - lift,
             actor_id="boss", mode="stand", lean=math.radians(-6.0 + 3.0 * math.sin(t * 1.7)),
-            shadow=True, solid=True,
-            head_tilt=0.05, body=(206, 198, 186), head_fill=(230, 224, 214))
+            shadow=True, solid=True, scrim=True,
+            head_tilt=0.05, body=(206, 198, 186), head_fill=(250, 247, 242))
     c.line([(hip[0] - 10.0, hip[1] - 74.0), (hip[0] + 12.0, hip[1] - 62.0)], w=9, color=RED, jitter=0)
 
     if shout:
@@ -246,7 +246,7 @@ def _shout_at(t):
 
 
 def draw_bot(c, t):
-    C.motes(c, t, 60, 1020, 1060, GROUND_B - 30, n=30, seed="b", col=(214, 176, 120), drift=32.0, fall=20.0)
+    C.motes(c, t, 60, 1020, 1060, GROUND_B - 30, n=62, seed="b", col=(214, 176, 120), drift=116.0, fall=44.0)
     sand_drift(c, t, 1080.0, GROUND_B + 120, "bs", n=120, speed=190.0, col=(206, 170, 116))
     cx = cart_x_bot(t)
     lift_u = seg(t, 4.2, 6.4) * (1.0 - seg(t, 7.4, 8.0))
