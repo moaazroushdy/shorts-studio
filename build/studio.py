@@ -743,7 +743,16 @@ def bigtext(c, x, y, s, size=120, color=INK, font=F_AR, maxw=900, anchor="mm"):
 
 
 # ---------------------------------------------------------------- render
-def render(draw_fn, duration, out_path, fps=30, audio=None, crf=19, contact=None, log=True):
+def render(draw_fn, duration, out_path, fps=30, audio=None, crf=19, contact=None, log=True,
+           source=None, plan=None):
+    """Draw, encode, and - when the film names its source - evaluate itself against it.
+
+    `source` is the source video id this film copies (profiles/<id>.json must exist and the id
+    must have a measured baseline in workflows/studio-pipeline/source-measures.json). Passing it
+    makes the self-evaluation run on every render, so a film cannot be finished without being
+    measured against its source: build/evaluate.py writes out/records/<film>.json and refuses to
+    call a miss resolved unless the film records a deviation with a reason and a rule.
+    """
     out_path = resolve_out(out_path)
     if audio:
         audio = resolve_out(audio)
@@ -795,6 +804,18 @@ def render(draw_fn, duration, out_path, fps=30, audio=None, crf=19, contact=None
         sheet.save(contact, quality=88)
     if log:
         print(f"{out_path}: {n} frames, {os.path.getsize(out_path) / 1e6:.1f} MB")
+    if source:
+        import evaluate
+        tag = os.path.splitext(os.path.basename(out_path))[0]
+        rec = os.path.join(os.path.dirname(out_path), "records", tag + ".json")
+        dev = os.path.join(os.path.dirname(out_path), "records", tag + ".deviations.json")
+        print(f"self-eval: {tag} against {source}")
+        evaluate.main(["--film", out_path, "--source", source,
+                       "--log", os.path.splitext(out_path)[0] + ".labels.json",
+                       "--plan", plan or "",
+                       "--record", rec, "--deviations", dev])
+    else:
+        print("self-eval: skipped - this film names no source, so it was not measured against one")
     return out_path
 
 

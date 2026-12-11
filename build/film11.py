@@ -357,6 +357,7 @@ if __name__ == "__main__":
     mp4_out = S.resolve_out(f"/downloads/studio/out/{tag}.mp4")
     cnt_out = S.resolve_out(f"/downloads/studio/out/{tag}_contact.jpg")
     A.build(DUR, MUSIC, music_points(), cues(), out=wav_out)
-    S.render(draw, DUR, mp4_out, audio=wav_out, contact=cnt_out)
+    S.render(draw, DUR, mp4_out, audio=wav_out, contact=cnt_out,
+             source="EmFCKBm33CU", plan="build/plans/film11.plan.json")
     motion_qa.make_motion_strip(mp4_out)
     write_listen(wav_out, S.resolve_out(f"/downloads/studio/out/{tag}_LISTEN.md"))

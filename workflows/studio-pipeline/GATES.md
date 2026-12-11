@@ -129,3 +129,37 @@ window.
 4. Add it to `pipeline.json`, to this file, and to the stage it guards.
 5. Run `python3 workflows/studio-pipeline/check_pipeline.py` - the pipeline validates itself against the
    repository, so a gate citing a script that does not exist fails the check.
+
+## G9 - Self-evaluation against the source
+
+Owner: production-designer. Runs inside `studio.render()` whenever a film names its `source=`, so
+every render is measured against the film it copies without anyone remembering to run it.
+
+`build/evaluate.py` compares the encoded film to its source on the six axes the gap study uses,
+with the same code that produced the study's numbers:
+
+| axis | how it is measured | threshold |
+|---|---|---|
+| figure_weight | longest continuous bright column run / frame height | at or above 0.90 of the source's lowest measured value |
+| set_density | edge density, `build/density_check.py` | at or above 0.85 of the source's |
+| palette | occupied 4x4x4-bit colour bins | at or above 0.85 of the source's |
+| type_scale | median label height / frame height, from the draw log | at or above 1/48 |
+| cut_rhythm | measured change points against the plan's declared hard cuts | equal counts |
+| motion_energy | mean absolute change between frames 2 s apart, exactly as the source was read | within 0.5x to 2x the source's mean |
+
+Rules of the loop, not advice:
+
+1. An unmeasured axis is a miss. No draw log, no motion curve, no baseline: the axis reports
+   `UNRESOLVED`, never `pass`.
+2. A miss is never a verdict word. It is either inside the threshold, or it carries an entry in
+   `out/records/<film>.deviations.json` with a `reason` and a `rule` id. Anything else exits 1 and
+   the film is not finished.
+3. The record is written per film: `out/records/<film>.json` (measures, axes, misses, accepted
+   deviations, verdict, film sha) so a later run can be compared to this one instead of remembered.
+4. Baselines live in `workflows/studio-pipeline/source-measures.json` with their provenance. A
+   source with no measured baseline cannot be evaluated and its film must not be called finished.
+
+First run, film10 (11 Dec 2026, sha 2e95c4936eb2503d): figure_weight 0.302 against 0.235-0.269,
+set_density 0.136 against 0.075-0.126, palette 331 against 224-240, cut_rhythm 0 against 0. Two
+misses, both named: type_scale 0.0156 (30 px captions) against the 1/48 floor of 0.0208, and
+motion_energy at 0.455 of the source's mean change. Neither is accepted yet; the film is not clean.
