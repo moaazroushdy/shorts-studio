@@ -115,7 +115,7 @@
   .row.pass .st{color:var(--ok)}
   .row.fail .st{color:var(--acc)}
   .row .what{color:var(--body)}
-  .row .val{color:var(--ink);text-align:right}
+  .row .val{color:var(--ink);text-align:right;max-width:52ch;overflow-wrap:anywhere}
   .row.fail .val{color:#FFC9B8}
   .verdict{
     display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline;
@@ -133,7 +133,7 @@
   .bar .track{height:14px;background:#1B1B1E;border:1px solid #2A2A2E;border-radius:7px;overflow:hidden}
   .bar .fill{height:100%;border-radius:6px;background:#3A3A3F}
   .bar.src .fill{background:var(--acc);width:100%}
-  .bar.ours .fill{background:#9C9588;width:31.9%}
+  .bar.ours .fill{background:#9C9588;width:0}
   .bar .sub{font:400 12px/1.5 var(--mono);color:var(--dim);margin-top:8px}
 
   /* ---------- commands ---------- */
@@ -255,35 +255,31 @@
 
     <div class="receipt">
       <div class="receipt-head">
-        <span><b>gate.py</b> &middot; film7_en.mp4 &middot; 25.0 s &middot; 1080&times;1920</span>
-        <span>11 Dec 2026 &middot; abridged from 34 checks</span>
+        <span><b>gate.py</b> &middot; <span id="receipt-meta">reading site/stats.json</span></span>
+        <span><span id="receipt-count">&hellip;</span> checks &middot; read from <b>site/stats.json</b></span>
       </div>
-      <div class="row pass"><span class="st">PASS</span><span class="what">vertical 9:16, phone native</span><span class="val">1080&times;1920</span></div>
-      <div class="row pass"><span class="st">PASS</span><span class="what">length 15 to 60 s</span><span class="val">25.0 s</span></div>
-      <div class="row pass"><span class="st">PASS</span><span class="what">picture moving within 0.5 s</span><span class="val">first motion 0.0 s</span></div>
-      <div class="row pass"><span class="st">PASS</span><span class="what">no still picture over 3.0 s</span><span class="val">longest still 2.77 s</span></div>
-      <div class="row fail"><span class="st">FAIL</span><span class="what">motion at parity with the source</span><span class="val">0.32 of 1.0</span></div>
-      <div class="row fail"><span class="st">FAIL</span><span class="what">stone turns 45&deg; in every 3 s window</span><span class="val">7.7&deg; in 7.2 to 10.2 s</span></div>
-      <div class="row fail"><span class="st">FAIL</span><span class="what">every panel says what moves inside it</span><span class="val">top panel undeclared at 19.5 s</span></div>
-      <div class="verdict"><span>31 of 34 checks passed</span><b>REFUSED</b></div>
+      <div id="receipt-rows">
+        <div class="row"><span class="st">&hellip;</span><span class="what">reading the gate's own output</span><span class="val"></span></div>
+      </div>
+      <div class="verdict" id="receipt-verdict"><span>&hellip;</span><b>&hellip;</b></div>
     </div>
-    <p class="cap">The gate's own output, abridged. The verdict is not an opinion: every failure carries the number that produced it, and every passing check carries the number it measured.</p>
+    <p class="cap">The gate's own output, every line of it, fetched from the file the gate wrote. The verdict is not an opinion: every failure carries the number that produced it, and every passing check carries the number it measured.</p>
 
     <div class="bars">
       <div class="bar src">
-        <div class="top"><span class="who">The source film</span><span class="num">11.3%</span></div>
+        <div class="top"><span class="who">The source film</span><span class="num"><span data-stat="gate.motion.source_share" data-fmt="pct">%</span></span></div>
         <div class="track"><div class="fill"></div></div>
-        <div class="sub">Overthinker vs Doer, 13,935,145 views when it was measured</div>
+        <div class="sub">Overthinker vs Doer, <span data-stat="gate.source.views" data-fmt="int">&hellip;</span> views when it was measured</div>
       </div>
       <div class="bar ours">
-        <div class="top"><span class="who">Our replica of it</span><span class="num">3.6%</span></div>
+        <div class="top"><span class="who">Our replica of it</span><span class="num"><span data-stat="gate.motion.film_share" data-fmt="pct">%</span></span></div>
         <div class="track"><div class="fill"></div></div>
         <div class="sub">same function, same frame rate, both files</div>
       </div>
     </div>
-    <p class="say" style="margin-top:26px">That is the share of the picture that changes from one frame to the next, measured above each film's own grain floor so a clean render cannot win by being clean. <strong>0.32 against a line of 1.0.</strong></p>
-    <p class="say">We published 0.77 for this film earlier the same day. That number came from an average that grain inflates, and our render has no grain, so it flattered us. We withdrew it. 0.32 is the honest one.</p>
-    <p class="say">Behind those checks sit <strong>153 rules</strong>. 44 are thresholds a film has to clear. 109 are lessons, and each one points at the video, the measurement or the failure that produced it.</p>
+    <p class="say" style="margin-top:26px">That is the share of the picture that changes from one frame to the next, measured above each film's own grain floor so a clean render cannot win by being clean. <strong><span data-stat="gate.motion.ratio" data-fmt="num">0</span> against a line of 1.0.</strong></p>
+    <p class="say">We published a better ratio for this film earlier the same day. That number came from an average that grain inflates, and our render has no grain, so it flattered us. We withdrew it. The ratio above is the one the gate printed, and it is the honest one.</p>
+    <p class="say">Behind those checks sit <strong><span data-stat="rules.total" data-fmt="int">0</span> rules</strong>. <span data-stat="rules.thresholds" data-fmt="int">0</span> are thresholds a film has to clear. <span data-stat="rules.lessons" data-fmt="int">0</span> are lessons, and each one points at the video, the measurement or the failure that produced it.</p>
   </div>
 </section>
 
@@ -345,8 +341,8 @@ ffmpeg -version   <span class="c"># must print a version</span></pre>
         <p>It promises the film matches the measurements of a film that worked. Distribution is a separate job, and nobody can guarantee it.</p>
       </div>
       <div class="limit">
-        <b>It does not ship music.</b>
-        <p>The licensed audio library stays out of the repo. You bring the track. The mix is still measured.</p>
+        <b>It does not ship a music library.</b>
+        <p>A starter set of eight synthesised CC0 sounds ships so a fresh clone renders; the production library those films were mixed against stays out of the repo. Point <code>STUDIO_AUDIO_LIB</code> at your own and the mix is still measured.</p>
       </div>
       <div class="limit">
         <b>It does not work first time.</b>
@@ -363,9 +359,60 @@ ffmpeg -version   <span class="c"># must print a version</span></pre>
 <footer>
   <div class="wrap">
     <p class="sig">The Studio</p>
-    <p>20 skills, 153 rules, and the measured profiles behind them. Python and ffmpeg. No GPU, no accounts, no API keys, no rendered video in the repo.</p>
+    <p><span data-stat="rules.skills" data-fmt="int">0</span> skills, <span data-stat="rules.total" data-fmt="int">0</span> rules, and the measured profiles behind them. Python and ffmpeg. No GPU, no accounts, no API keys, no rendered video in the repo.</p>
   </div>
 </footer>
 
+<script>
+/* Every number on this page comes from site/stats.json, written by build/make_stats.py
+   from the rule library and the gate's own JSON. Nothing here is typed by hand. */
+(function () {
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; });
+  }
+  function get(o, path) {
+    return path.split(".").reduce(function (a, k) { return a == null ? a : a[k]; }, o);
+  }
+  function fmt(v, how) {
+    if (v == null) return null;
+    if (how === "int") return Number(v).toLocaleString("en-US");
+    if (how === "pct") return (Number(v) * 100).toFixed(1) + "%";
+    if (how === "num") return Number(v).toFixed(2);
+    return String(v);
+  }
+  function fill(s) {
+    document.querySelectorAll("[data-stat]").forEach(function (el) {
+      var v = fmt(get(s, el.getAttribute("data-stat")), el.getAttribute("data-fmt"));
+      if (v != null) el.textContent = v;
+    });
+    var g = s.gate;
+    if (!g) return;
+    var rows = document.getElementById("receipt-rows");
+    if (rows) {
+      rows.innerHTML = g.checks.map(function (c) {
+        return '<div class="row ' + (c.pass ? "pass" : "fail") + '">' +
+          '<span class="st">' + (c.pass ? "PASS" : "FAIL") + '</span>' +
+          '<span class="what">' + esc(c.check) + '</span>' +
+          '<span class="val">' + esc(c.detail || "") + '</span></div>';
+      }).join("");
+    }
+    var v = document.getElementById("receipt-verdict");
+    if (v) v.innerHTML = "<span>" + g.passed + " of " + g.total + " checks passed</span><b>" + esc(g.verdict) + "</b>";
+    var meta = document.getElementById("receipt-meta");
+    if (meta) meta.textContent = g.file + " \u00b7 " + g.duration_s + " s \u00b7 " + g.width + "\u00d7" + g.height;
+    var count = document.getElementById("receipt-count");
+    if (count) count.textContent = g.checks.length;
+    var ours = document.querySelector(".bar.ours .fill");
+    if (ours && g.motion && g.motion.ratio != null) ours.style.width = Math.min(100, g.motion.ratio * 100) + "%";
+  }
+  fetch("site/stats.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(fill)
+    .catch(function () {
+      var rows = document.getElementById("receipt-rows");
+      if (rows) rows.innerHTML = '<div class="row"><span class="st">note</span><span class="what">site/stats.json did not load; run python3 build/make_stats.py</span><span class="val"></span></div>';
+    });
+})();
+</script>
 </body>
 </html>

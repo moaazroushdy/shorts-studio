@@ -1,0 +1,57 @@
+name: ci
+
+# CI is the source of the numbers. It renders the film that ships in this repo,
+# gates the encoded file, and regenerates site/stats.json and the README block.
+# If either disagrees with the tree, the build fails: a count typed by hand is a
+# count that drifts.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-dejavu
+
+      - name: Install python packages
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Rule library manifest
+        working-directory: skills
+        run: python3 build_manifest.py --check
+
+      - name: Studio doctor
+        run: python3 studio doctor
+
+      - name: Render the film that ships here and gate it
+        run: python3 studio demo --lang en
+
+      - name: Regenerate the numbers and fail on drift
+        run: python3 build/make_stats.py --gate-json out/film7_en.gate.json --check
+
+      - name: Upload the gate's output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate
+          if-no-files-found: warn
+          path: |
+            out/film7_en.gate.json
+            out/film7_en.mp4
+            out/film7_en_contact.jpg
+            out/film7_en_motion_strip.jpg
+            site/stats.json

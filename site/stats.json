@@ -1,0 +1,221 @@
+{
+ "generated_by": "build/make_stats.py",
+ "rules": {
+  "total": 160,
+  "thresholds": 44,
+  "lessons": 116,
+  "skills": 20,
+  "version": "2026-12-11.12",
+  "content_sha256": "7bf78089628f83a0b0c213c79f6045eb4893211d33539661f28254a31da6721a",
+  "file_sha256": "5780b8d384e4854009e212edf50c6598e71e9f4fc2cb7cc00c4ad1b14dd01bc8",
+  "generated_at": "2026-12-11 17:14:23"
+ },
+ "manifest_digest": "f6b243322e59085aeb48635f54602897b6b1f4188ae15e6d70f419f70992b045",
+ "gate": {
+  "film": "film7_en",
+  "file": "film7_en.mp4",
+  "duration_s": 25.0,
+  "width": 1080,
+  "height": 1920,
+  "passed": 34,
+  "total": 35,
+  "verdict": "REFUSED",
+  "failed": [
+   {
+    "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
+    "pass": false,
+    "detail": "moving area film 0.0543 vs source 0.1129 = ratio 0.48 (top 0.45, bottom 0.67); mean-energy ratio 0.39 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.6s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
+   }
+  ],
+  "motion": {
+   "film_share": 0.0543,
+   "source_share": 0.1129,
+   "ratio": 0.48,
+   "top_ratio": 0.45,
+   "bottom_ratio": 0.67
+  },
+  "checks": [
+   {
+    "check": "vertical 9:16, phone-native",
+    "pass": true,
+    "detail": "1080x1920"
+   },
+   {
+    "check": "length 15-60s",
+    "pass": true,
+    "detail": "25.0s"
+   },
+   {
+    "check": "picture moving within 0.5s",
+    "pass": true,
+    "detail": "first motion 0.0s"
+   },
+   {
+    "check": "no still picture over 3.0s",
+    "pass": true,
+    "detail": "longest still 0.0s at 0.0s; moving area inside that window 0.0 (still = under 0.005)"
+   },
+   {
+    "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
+    "pass": false,
+    "detail": "moving area film 0.0543 vs source 0.1129 = ratio 0.48 (top 0.45, bottom 0.67); mean-energy ratio 0.39 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.6s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
+   },
+   {
+    "check": "frame 0 is not an empty stage",
+    "pass": true,
+    "detail": "61.2% of the frame carries content at t=0"
+   },
+   {
+    "check": "captions clear of the platform UI band",
+    "pass": true,
+    "detail": "caption pill bottom 17.7% up from the frame bottom"
+   },
+   {
+    "check": "subject separates from the stage",
+    "pass": true,
+    "detail": "best non-background contrast against the stage 17.72:1"
+   },
+   {
+    "check": "loudness in band",
+    "pass": true,
+    "detail": "-14.0 LUFS, peak -1.2 dBFS"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "detail": "clipped share 0.0, peak -1.2 dBFS"
+   },
+   {
+    "check": "every picture change is heard",
+    "pass": true,
+    "detail": "1/1 changes carry an accent (median ratio 3.6)"
+   },
+   {
+    "check": "not letterboxed: black bars under 35.0% of the frame height",
+    "pass": true,
+    "detail": "median top+bottom black bars 20.0% of height, near-black pixels 62.1%"
+   },
+   {
+    "check": "freezedetect: no whole-frame freeze over 2.5s",
+    "pass": true,
+    "detail": "none"
+   },
+   {
+    "check": "picture-only (caption band excluded) no freeze over 2.5s",
+    "pass": true,
+    "detail": "none"
+   },
+   {
+    "check": "no label/text overlap or prop collision",
+    "pass": true,
+    "detail": "0 overlaps across 125 sampled frames"
+   },
+   {
+    "check": "kinematic + 3s roll window + encoded-MP4 asymmetry",
+    "pass": true,
+    "detail": "0 kinematic defects across 125 sampled frames"
+   },
+   {
+    "check": "pre-render spec contract and studio call signatures",
+    "pass": true,
+    "detail": "film7.spec.json verified"
+   },
+   {
+    "check": "plan cites the library rules it used",
+    "pass": true,
+    "detail": "7 rule ids, e.g. story-and-hook/L22, story-and-hook/L17, story-and-hook/L21"
+   },
+   {
+    "check": "plan names a proven source video with views",
+    "pass": true,
+    "detail": "jpj3u8o8pv0 (13937251 views) -> counter comparison: two stacked panels on one dark stage, sh"
+   },
+   {
+    "check": "plan names what is ours that the source does not have",
+    "pass": true,
+    "detail": "Our own subject and drawing: a man who spends a hundred days chipping a stone he will never move against one who plans a hundred days and never lifts one, drawn on this studio's own rig, board and stage; the source's counter comparison structure is borrowed, none of its content."
+   },
+   {
+    "check": "plan carries the details law",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "on-screen Arabic passes the AI-tell list",
+    "pass": true,
+    "detail": "0 Arabic line(s) clean"
+   },
+   {
+    "check": "LISTEN.md carries three timestamps",
+    "pass": true,
+    "detail": "3 timestamps with what was heard"
+   },
+   {
+    "check": "rolling object turns about its own axis",
+    "pass": true,
+    "detail": "no rolling object declared in the plan"
+   },
+   {
+    "check": "principal pose matches the source",
+    "pass": true,
+    "detail": "no source pose declared in the plan"
+   },
+   {
+    "check": "figure pushes: both hands on the prop, head leading",
+    "pass": true,
+    "detail": "no push_pose declared in the plan"
+   },
+   {
+    "check": "knees stay off the ground",
+    "pass": true,
+    "detail": "37.9 px, floor 24.0"
+   },
+   {
+    "check": "hip height while pushing",
+    "pass": true,
+    "detail": "125.5 px, floor 120.0"
+   },
+   {
+    "check": "trailing leg drives out to 90-95% of reach",
+    "pass": true,
+    "detail": "0.913 of reach (want 0.9-0.95)"
+   },
+   {
+    "check": "trailing knee clearance",
+    "pass": true,
+    "detail": "37.9 px, floor 36.0"
+   },
+   {
+    "check": "planted foot does not skate",
+    "pass": true,
+    "detail": "1.8 px on 116 stance samples, cap 6.0"
+   },
+   {
+    "check": "legs alternate, never frozen",
+    "pass": true,
+    "detail": "11 lead changes, longest frozen 0.0s (measured while the ground travels; the braced chipping stance is planted by design)"
+   },
+   {
+    "check": "stone spins a full turn while rolling",
+    "pass": true,
+    "detail": "1190.0 deg cumulative, floor 360.0"
+   },
+   {
+    "check": "stone turns in every 3 s window of the roll",
+    "pass": true,
+    "detail": "4 sub-windows, rates 37-109 deg/s, band 75.0-110.0, none dead"
+   },
+   {
+    "check": "stone turns at least two and a half times",
+    "pass": true,
+    "detail": "3.31 turns, floor 2.5"
+   }
+  ],
+  "source": {
+   "id": "jpj3u8o8pv0",
+   "views": 13937251,
+   "views_read_at": "2026-12-11 15:12 Cairo (13:12Z), read from the watch page's ytInitialPlayerResponse",
+   "structure": "counter comparison: two stacked panels on one dark stage, shared day counter in the seam changing 10 times, no cut inside a panel, verdict at 88%, end card in the last 4%"
+  }
+ }
+}

@@ -44,7 +44,33 @@ def _resolve_asset(rel):
     for path in trials:
         if path and os.path.exists(path):
             return path
-    raise FileNotFoundError(f"audio asset not found: {rel!r} (checked under LIB={LIB!r})")
+    alias = _resolve_alias(rel)
+    if alias:
+        return alias
+    raise FileNotFoundError(
+        f"audio asset not found: {rel!r} (checked under LIB={LIB!r} and the starter aliases)")
+
+
+def _resolve_alias(rel):
+    """Answer a production-library path with a bundled starter file.
+
+    The production library is not redistributed. audio-library/aliases.json maps
+    each path the films ask for onto a synthesised starter file, so a fresh clone
+    renders. A real file at the requested path is always found before this runs,
+    and STUDIO_AUDIO_LIB pointing at a real library keeps the aliases unused.
+    """
+    path = _STUDIO_DIR / "audio-library" / "aliases.json"
+    if not path.is_file():
+        return None
+    try:
+        mapping = json.loads(path.read_text(encoding="utf-8")).get("map") or {}
+    except (OSError, ValueError):
+        return None
+    target = mapping.get(rel) or mapping.get(rel[6:] if rel.startswith("audio/") else rel)
+    if not target:
+        return None
+    cand = _STUDIO_DIR / "audio-library" / target
+    return str(cand) if cand.is_file() else None
 
 
 def decode(path, sr=SR):
