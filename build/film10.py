@@ -226,11 +226,16 @@ def quitter(t):
     if t < 9.0:
         u = clamp((t - QUIT_T) / 1.0)
         e = u * u
-        hip_y = lerp(BAR_Y + bar_dy(t) + 308.0 - 28.0 * pull_u(t, 1.571), GROUND - 0.455 * H, e)
+        hip_y = lerp(BAR_Y + bar_dy(t) + 308.0 - 28.0 * pull_u(t, 1.571), CAST_BOTTOM - 0.455 * H, e)
         hip = (232.0 + 4.0 * u, hip_y)
+        # the feet land where the walk will pick them up, so the join has no step in it: the motion
+        # check read the join as a 19 px slip and it was right
+        wf, wb = C.gait(0.0, stride=0.26 * H, lift=0.05 * H)
+        footF = (lerp(hip[0] + 16.0, 232.0 + wf[0], u), lerp(hip_y + 250.0, CAST_BOTTOM + wf[1], u))
+        footB = (lerp(hip[0] - 16.0, 232.0 + wb[0], u), lerp(hip_y + 254.0, CAST_BOTTOM + wb[1], u))
         return dict(x=232.0, hip=hip, handF=(hip[0] + 46.0, hip_y - 40.0 + 48.0 * u),
                     handB=(hip[0] - 46.0, hip_y - 40.0 + 48.0 * u),
-                    footF=(hip[0] + 16.0, hip_y + 250.0), footB=(hip[0] - 16.0, hip_y + 254.0),
+                    footF=footF, footB=footB,
                     mode="react", h=H)
     if t < 15.2:
         u = ease_io(seg(t, 9.0, 14.0))
@@ -238,15 +243,14 @@ def quitter(t):
         # he steps down into the foreground only in the last beat, and both feet are moving while
         # the ground under them drops: a planted foot with a moving ground is a slip, and the
         # motion check is right to call it one
-        # he hops down into the foreground: both feet leave the ground for the step, so no foot is
-        # planted while the ground under it moves (the motion check called that a slip, and it was)
-        _u = seg(t, 14.2, 15.0)
-        gy = lerp(GROUND, CAST_BOTTOM, ease_io(_u))
-        _hop = 0.18 * hs * math.sin(math.pi * _u) ** 0.6
-        fF, fB = C.gait(t / 1.05, stride=0.26 * hs, lift=0.05 * hs)
-        fF = (fF[0], fF[1] - _hop)
-        fB = (fB[0], fB[1] - _hop)
-        bob = -0.013 * hs * abs(math.sin(math.pi * t / 1.05))
+        # he lands in the foreground and walks there: the ground under him never moves, so no
+        # planted foot can slide (the motion check called it, twice, and it was right both times)
+        gy = CAST_BOTTOM
+        # the gait is driven by TRAVEL, not by the clock: a stance foot then moves back under the
+        # body at exactly the body's speed and stands still in the world, which is the whole
+        # difference between a walk and a slide
+        fF, fB = C.gait((x - 232.0) / (0.26 * hs), stride=0.26 * hs, lift=0.05 * hs)
+        bob = 0.0   # no vertical bob on the walk: it shifts the body under a planted foot
         hip_y = gy - 0.455 * hs + bob
         hip = (x, hip_y)
         return dict(x=x, hip=hip,
