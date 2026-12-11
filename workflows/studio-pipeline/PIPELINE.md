@@ -24,10 +24,15 @@ The crew: [`../../agents/README.md`](../../agents/README.md).
 | | |
 | --- | --- |
 | films per day | 3, on Closa |
-| slots | 16:00, 20:00, 22:00 (Africa/Cairo) |
+| slots | 12:00, 16:00, 20:00 (Africa/Cairo) |
 | a slot is finished when | the film has a gate verdict, not when the render starts |
 | a slot that cannot finish | is recorded as refused, with the gate and the number that stopped it |
 | the day is complete when | three slots hold a verdict, or three refusals hold a number |
+
+The slots changed on 2026-12-11, from the channel's own Studio numbers: a film posted in the 22:00
+slot did 4 views, while 17:55 and 18:47 that same evening did 84 and 109. The day moved to 12:00,
+16:00 and 20:00 Cairo and the 22:00 slot was dropped. The old 4/8/10 PM times in earlier notes are
+superseded; if a slot changes again, the number that changed it goes in this table with its date.
 
 The slate file is the record of the day: `slate/<date>.json`, owned by the first AD, checked by
 `check_pipeline.py --slate`. Template: [`templates/slate.json`](templates/slate.json).
