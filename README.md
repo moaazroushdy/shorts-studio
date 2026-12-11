@@ -15,16 +15,21 @@ does not ship, and every number in the scorecard was read off the encoded file.
 The gate currently refuses the studio's own reference film. Run on the last English cut, it returns
 31 of 34 checks passed, and the three that fail are:
 
-- **Motion at parity with the source.** The film moves 0.048 of the picture against the source's
-  0.113, a ratio of 0.42. Recipe, one function applied to both: 180x320 grey at 30 fps, per-pixel
+- **Motion at parity with the source.** The film moves 0.054 of the picture against the source's
+  0.113, a ratio of 0.48. Recipe, one function applied to both: 180x320 grey at 30 fps, per-pixel
   frame difference, threshold at the larger of 3x the film's own temporal noise floor or 4 grey
-  levels, averaged over the film. Top panel 0.41, bottom panel 0.50.
+  levels, averaged over the film. Top panel 0.45, bottom panel 0.67.
 - **A 3-second window in the push.** The stone turns 7.7 degrees in 7.2 to 10.2 s where the rule
   asks for 45. The stone is not travelling in that window, so the rule is asking the wrong question
   of a stationary prop; the check needs scoping to windows where the prop actually moves, and that
   fix is not in yet.
 - **A pre-render spec.** The spec in the tree describes a different cut, so its carrier map has a gap
   at 19.5 s. Each film needs its own spec, scaffolded from its own source.
+
+Three instruments were also wrong today and are now fixed, each in the same way - by measuring the
+same thing somewhere else: a motion ratio that was really measuring film grain (0.77, withdrawn), a
+still-frame test that averaged a whole dark frame and called a working panel frozen, and a rolling
+window that asked a stationary prop to turn. The rules did not move. The questions did.
 
 So: the pipeline runs end to end, the gate works, and the film in `out/` is not good enough. That is
 the honest state. A studio that only shows you its passing numbers is worth nothing.

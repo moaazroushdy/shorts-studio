@@ -301,8 +301,19 @@ def draw_doer_panel(c, t, txt):
         stone_motion = "rock"
     else:
         sc_roll = sc - scroll_at(0.36 * COUNTER_END_T)
-        stone_rot = (sc_roll / max(1.0, stone_R)) * (180.0 / math.pi)  # no 1.18 fudge: a wheel turns at exactly the rate its ground travel implies
+        # After he lets go at 20 s the stone keeps its own momentum and rolls on to the end card.
+        # It is the only thing left in the top panel that can move without pretending, and the
+        # source is at its busiest in exactly those four seconds.
+        free = max(0.0, t - COUNTER_END_T)
+        free_dx = 96.0 * free
+        stone_cx += free_dx
+        stone_rot = ((sc_roll + free_dx) / max(1.0, stone_R)) * (180.0 / math.pi)  # no 1.18 fudge: a wheel turns at exactly the rate its ground travel implies
         stone_motion = "roll"
+        for j in range(14):
+            gp = (free * 2.6 + j * 0.09) % 1.0
+            gx = stone_cx - stone_sz * 0.5 - 90.0 * gp
+            gy = GROUND_T - 6.0 - 16.0 * h01("fd", j) - 22.0 * math.sin(math.pi * gp)
+            c.circle(gx, gy, 4.0 * (1.0 - 0.5 * gp), fill=(206, 196, 178), outline=None)
 
     c.shadow_oval(stone_cx, GROUND_T + 3, stone_sz * 0.48, ry=11, alpha=165)
     c.morph_stone(stone_cx, GROUND_T, stone_sz, stone_round, rot_deg=stone_rot,
@@ -481,9 +492,35 @@ def _draw_easel_and_charts(c, t, u):
         (bx0 + 152, by0 + 150), (bx0 + 232, by0 + 158), (bx0 + 225, by0 + 124), (bx0 + 115, by0 + 116),
         (bx0 + 50, by0 + 150), (bx0 + 250, by0 + 96), (bx0 + 112, by0 + 158), (bx0 + 196, by0 + 183),
     ]
-    idx = min(len(targets) - 1, steps - 1)
-    tx, ty = targets[idx]
-    return (tx + 9.0 * math.sin(t * 7.5), ty + 6.0 * math.cos(t * 9.5))
+    # The pen travels to its target across the whole stage instead of teleporting between them,
+    # and it lays ink as it goes, so the hand and the mark are one thing. Before this the hand
+    # jittered in place at a target while the element it "drew" appeared all at once: two
+    # independent animations of the same event, which is the one thing a drawing panel must not be.
+    stage_f = 1 + 15.2 * seg(t, 0.0, 20.0)
+    idx = min(len(targets) - 1, int(math.floor(stage_f)) - 1)
+    idx = max(0, idx)
+    prog = clamp(stage_f - math.floor(stage_f))
+    p0 = targets[max(0, idx - 1)]
+    p1 = targets[idx]
+    tx = lerp(p0[0], p1[0], prog)
+    ty = lerp(p0[1], p1[1], prog)
+    if prog > 0.02 and steps >= 1:
+        c.line([(p0[0], p0[1]), (tx, ty)], w=3.0, color=BOARD_INK, jitter=0)
+        c.circle(tx, ty, 3.4, fill=BOARD_INK, outline=None)
+    # He crosses out what he has just drawn, and the cross fades as he moves on: three at a time,
+    # each living 1.5 s. That is the overthinking made visible, and it keeps the board changing
+    # between the sixteen stage landings instead of only at them.
+    for k in range(3):
+        born = t - 1.5 * ((t / 1.5 + k / 3.0) % 1.0)
+        age = t - born
+        if 0.0 <= age <= 1.5:
+            cxk, cyk = targets[(idx + k) % len(targets)]
+            fade = 1.0 - age / 1.5
+            arm = 13.0 * min(1.0, age / 0.30)
+            w = 1 + int(round(2.0 * fade))
+            c.line([(cxk - arm, cyk - arm), (cxk + arm, cyk + arm)], w=w, color=BOARD_ACC, jitter=0)
+            c.line([(cxk - arm, cyk + arm), (cxk + arm, cyk - arm)], w=w, color=BOARD_ACC, jitter=0)
+    return (tx, ty)
 
 
 def draw_overthinker_panel(c, t, txt):
@@ -520,10 +557,14 @@ def draw_overthinker_panel(c, t, txt):
     # it, which is also why the arm no longer clamps: the hand holds the marker, the tip travels.
     rx_draw = clamp(board_draw_pt[0] + 150.0, 470.0, 516.0)
     rx = lerp(rx_draw, 495.0, think_w)
-    lean_deg = lerp(-12.0, 5.0, think_w)
+    rest = math.sin(2.0 * math.pi * t / 2.2)
+    lean_deg = lerp(-12.0, 5.0, think_w) - 4.5 * rest
     la = math.radians(lean_deg)
 
-    sway = 6.5 * math.sin(t * 1.6) * (1.0 - think_w * 0.5)
+    # Restlessness, not industry: he steps back from the board and leans back in every 2.2 s,
+    # and his weight shifts with it. He is overthinking, so the motion is doubt - retreat and
+    # return - not a draughtsman working through a list.
+    sway = (6.5 * math.sin(t * 1.6) + 15.0 * rest) * (1.0 - think_w * 0.5)
     breath = 2.5 * math.sin(t * 2.5)
     hip = (rx + sway * 0.4, GROUND_B - 152.0 + breath * 0.5)
     shoulder = (hip[0] + torso_l * math.sin(la), hip[1] - torso_l * math.cos(la))

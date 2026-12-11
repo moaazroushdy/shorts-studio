@@ -159,7 +159,15 @@ def visual(path):
             events.append(ti)
 
     # still stretches: consecutive frames below a low noise floor
-    quiet = per_frame < 1.0
+    # "Still" means nothing in the picture moved, not "the average pixel changed little".
+    # On a dark frame with a small moving subject the whole-frame mean sits under 1.0 while 4.4%
+    # of the picture is changing - measured on this film at 5.4-10.1 s - so the old test called a
+    # working panel a still frame. Same family of error as the grain ratio: a whole-frame average
+    # standing in for a question about movement. The threshold here is on moving area, 0.5%.
+    _sig = float(np.median(f.std(axis=0)))
+    _thr = max(3.0 * _sig, 4.0)
+    _share = (diff > _thr).mean(axis=(1, 2))
+    quiet = _share < 0.005
     runs, start = [], None
     for i, q in enumerate(quiet):
         if q and start is None:
@@ -190,6 +198,7 @@ def visual(path):
         "change_rate_per_s": round(len(events) / (n / FPS), 3),
         "change_times": [round(x, 2) for x in events],
         "longest_still_s": round(max((b - a) for a, b in runs), 2) if runs else 0.0,
+        "still_definition": "moving area below 0.5% of the picture",
         "longest_still_at_s": round(max(runs, key=lambda r: r[1] - r[0])[0], 2) if runs else 0.0,
         "stills_over_2s": [[round(a, 2), round(b, 2)] for a, b in runs if b - a > 2.0],
         "first_motion_s": round(float(t[np.argmax(per_frame > 1.0)]), 2) if (per_frame > 1.0).any() else None,
