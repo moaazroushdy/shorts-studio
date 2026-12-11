@@ -264,21 +264,29 @@ def main(argv=None):
     unmeasured = [c for c in out["checks"] if c["status"] == "UNMEASURED"]
     if hard_fail:
         out["verdict"] = "REFUSED"
-        out["reason"] = "; ".join(refused)
+        # A refusal is one of two things and a newcomer has to be told which: the film rendered
+        # correctly and the art is not there yet, or something is actually broken.
+        out["kind"] = "ART NOT THERE YET"
+        out["reason"] = ("ART NOT THERE YET - the film rendered; the picture is below its source, so "
+                         "do not go looking for a crash: " + "; ".join(refused))
         code = 1
     elif unmeasured:
         out["verdict"] = "REFUSED"
-        out["reason"] = "cannot measure: " + ", ".join(c["metric"] for c in unmeasured) + " - a check that cannot run is not a pass"
+        out["kind"] = "BROKEN"
+        out["reason"] = ("BROKEN, not art - a check could not run at all: "
+                         + ", ".join(c["metric"] for c in unmeasured)
+                         + ". A check that cannot run is not a pass; fix the measurement first.")
         code = 2
     else:
         out["verdict"] = "PASS"
+        out["kind"] = "PASS"
         out["reason"] = "all contract density metrics at or above the source floor"
         code = 0
 
     if a.json:
         print(json.dumps(out, indent=2))
     else:
-        print(f"density {out['verdict']}  {a.film}  vs {a.source}")
+        print(f"density {out['verdict']}  {out.get('kind', '')}  {a.film}  vs {a.source}")
         for c in out["checks"]:
             print(f"  {c['status']:10s} {c['metric']:13s} film={c['film']}  source={c['baseline']}  floor={c.get('floor')}")
         if out["verdict"] != "PASS":

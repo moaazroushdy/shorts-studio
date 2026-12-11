@@ -12,7 +12,22 @@ number identifies the exact state of the library that a verdict was gated on.
 import hashlib, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.1.2"
+def library_version():
+    """One number, taken from the top of the changelog. A hand-kept counter beside the changelog
+    drifted (the manifest said 1.1.2 while the changelog said v1.1.12) and two people then disagree
+    about what is deployed. The changelog is the only place the number is written."""
+    try:
+        with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as fh:
+            for line in fh:
+                m = re.match(r"##\s*v?(\d+\.\d+\.\d+)", line.strip())
+                if m:
+                    return m.group(1)
+    except Exception:
+        pass
+    return "unknown"
+
+
+VERSION = library_version()
 TOP = ["CHANGELOG.md", "build_rules.py", "build_manifest.py", "gate_rules.src.json", "rules.json"]
 SKIP_DIRS = {"__pycache__"}
 

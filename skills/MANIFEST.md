@@ -1,14 +1,14 @@
 # Skills library - one library, one standard
 
-Version: 1.1.2
+Version: 1.1.12
 Changelog: `skills/CHANGELOG.md`
 
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-11 23:08 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-11 23:09 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `02f7226e02fe5c277b33d3c0f295ff4f7b43dc66c68fd44ee1120843f3a85cec`**
+**Library digest: `7625ceb576a1efba718b68a8ad590d9f3e92e225d58d0bd9cf2f5d04326786d5`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 85 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -48,7 +48,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | --- | --- | --- | --- |
 | CHANGELOG.md | 195 | `c9300f83196377011d3135eaf22e3750a41674533d2238376246b6fada12be49` | 2026-12-11 23:08 |
 | build_rules.py | 114 | `a851c77778bfaa0c8768db8135d2e52f27109a35340e46ea7a196cff58cbdc0a` | 2026-12-11 19:45 |
-| build_manifest.py | 139 | `e5680f2c5b324c8efed47032ebcb2e1bebd2644ea8bdd74e0897f988a3b879d0` | 2026-12-11 19:45 |
+| build_manifest.py | 154 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 23:09 |
 | gate_rules.src.json | 356 | `a2b3b1817b34f36b6ceec340481599cdb24f630e781a061a2f4b0c2f9e035e2e` | 2026-12-11 19:45 |
 | rules.json | 1656 | `fa7839f4ff8d7e65fb918633e44a4da907c4988a29924a7f0ffeed21b53d6425` | 2026-12-11 19:45 |
 
@@ -59,7 +59,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | CHANGELOG.md | 195 | 24498 | `c9300f83196377011d3135eaf22e3750a41674533d2238376246b6fada12be49` | 2026-12-11 23:08 |
 | agent-design/SKILL.md | 78 | 4040 | `f5bf1fb86dea0b6ca8c865f8cd8e6bed1b1099d6a777cdcf4b717633dd5b5e31` | 2026-12-11 19:28 |
 | art-direction/GAP-STUDY.md | 104 | 6332 | `8dff709da0f097e81a8e51d9b7872f481c2abb726de37c38eb4c7a22ac2060b2` | 2026-12-11 22:35 |
-| build_manifest.py | 139 | 5766 | `e5680f2c5b324c8efed47032ebcb2e1bebd2644ea8bdd74e0897f988a3b879d0` | 2026-12-11 19:45 |
+| build_manifest.py | 154 | 6386 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 23:09 |
 | build_rules.py | 114 | 5086 | `a851c77778bfaa0c8768db8135d2e52f27109a35340e46ea7a196cff58cbdc0a` | 2026-12-11 19:45 |
 | character-design/SKILL.md | 48 | 4649 | `56fec20abbaf726e4f25d634efba64db4b3072b869834bf8ece0b439fa605703` | 2026-12-11 19:28 |
 | character-design/references/trait-readability.md | 54 | 3321 | `0970575542f3344c04353cd4a309e07977ec7fcbbe1f7a3920e088edb4f11967` | 2026-12-11 19:28 |
