@@ -1,7 +1,7 @@
 # Teardown index (videos above 13M views). One line per video torn down, newest last.
 Format: date-time Cairo | video id | views at capture | length | skills changed
 
-2026-12-10 18:43 | jpj3u8o8pv0 | 13M | 25s | (reference, see ../ref/TEARDOWN.md; lessons folded into skills in the first teardown pass below)
+2026-12-10 18:43 | jpj3u8o8pv0 | 13M | 25s | (reference: the shape of record is workflows/counter-comparison-30m/WORKFLOW.md and profiles/jpj3u8o8pv0.json; lessons folded into skills in the first teardown pass below)
 2026-12-10 19:09 | 8TRNiaYDchM | 40M | 59s | story-and-hook, edit-and-rhythm, studio-standard, marketing-and-distribution, virality-and-algorithm
 2026-12-10 19:11 | ipxkqTZj6P8 | 55M | 13.6s | story-and-hook, edit-and-rhythm, studio-standard, marketing-and-distribution
 2026-12-10 19:12 | p9O7gTVIf6Q | 43M | 27.6s | story-and-hook, edit-and-rhythm, studio-standard, marketing-and-distribution, virality-and-algorithm

@@ -48,7 +48,7 @@ Plain, specific, numbered. Every claim about the film carries a number, a file p
 
 ## Handoff
 Hands to: director (the shot), motion-graphics (typesetting).
-Loads these repo skills: `skills/story-and-hook/SKILL.md`, `skills/ar-ai-tells/SKILL.md`, `skills/brand-context/SKILL.md`.
+Loads these repo skills: `skills/story-and-hook/SKILL.md`, `skills/creative-script/references/ar-ai-tells.md`, `skills/studio-standard/references/brand-context.md`.
 
 ## Verified sources for this discipline
 

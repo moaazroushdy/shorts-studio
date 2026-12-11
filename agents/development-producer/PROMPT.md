@@ -46,7 +46,7 @@ Plain, specific, numbered. Every claim about the film carries a number, a file p
 
 ## Handoff
 Hands to: screenwriter (script and captions), director (the shot).
-Loads these repo skills: `skills/creative-script/SKILL.md`, `skills/success-factors/SKILL.md`, `skills/brand-context/SKILL.md`, `skills/studio-standard/SKILL.md`.
+Loads these repo skills: `skills/creative-script/SKILL.md`, `skills/success-factors/SKILL.md`, `skills/studio-standard/references/brand-context.md`, `skills/studio-standard/SKILL.md`.
 
 ## Verified sources for this discipline
 

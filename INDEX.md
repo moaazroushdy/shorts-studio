@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 12 |
 | 7. After the film | 5 |
 | The crew and the line | 6 |
-| Records and library | 13 |
+| Records and library | 14 |
 
 ## Start here
 
@@ -49,8 +49,8 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/story-and-hook/SKILL.md`](skills/story-and-hook/SKILL.md) | The writer and first director: the one-line idea, the first-second hook, but/therefore structure, beat timings for 20-60 s, caption line rules, and episode writing for a series. | a measured source and its structure → idea line, hook, beat sheet, caption script | before any asset exists. **Not** for: where the premise comes from: that is creative-script's source law | **mandatory** |
 | [`skills/creative-script/SKILL.md`](skills/creative-script/SKILL.md) | Where the premise comes from and how the line is said: the source law (a named, measured video, never an invented premise), the structure table taken from teardowns, and the Egyptian Arabic line. | a torn-down source video id and views → the premise, the structure to reuse, the line | the film is new and has no premise yet. **Not** for: beats, timings and captions: story-and-hook owns those | optional |
 | [`skills/scene-description/SKILL.md`](skills/scene-description/SKILL.md) | The shot spec: one JSON object per shot with every number in frames and every object in coordinates, written before the build file, so nothing is improvised at the keyboard. | the script and the plan → build/specs/<film>.spec.json | after the plan, before the render. **Not** for: prose description: a spec that needs a guess is not finished | **mandatory** |
-| [`skills/references/brand-context.md`](skills/references/brand-context.md) | The standing brief: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice. | none → a brief a film can contradict or obey | before writing a line or choosing a frame. **Not** for: the Arabic tells list, which is separate | **mandatory** |
-| [`skills/references/ar-ai-tells.md`](skills/references/ar-ai-tells.md) | The Egyptian Arabic AI-tell blacklist, and the machine copy the gate reads: house craft, not teardown evidence, so it is never cited as a numbered lesson. | an Arabic line → a rewrite or a pass | every caption, title and on-screen line. **Not** for: as evidence with a view count | **mandatory** |
+| [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | The standing brief, owned by studio-standard: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice. | none → a brief a film can contradict or obey | before writing a line or choosing a frame. **Not** for: the Arabic tells list, which is separate | **mandatory** |
+| [`skills/creative-script/references/ar-ai-tells.md`](skills/creative-script/references/ar-ai-tells.md) | The Egyptian Arabic AI-tell blacklist, owned by creative-script, and the machine copy the gate reads (creative-script/references/ar-ai-tells.src.json, named by gate.ar_ai_tells_file). House craft, not teardown evidence, so it is never cited as a numbered lesson. | an Arabic line → a rewrite or a pass | every caption, title and on-screen line. **Not** for: as evidence with a view count | **mandatory** |
 
 ## 2. The look
 
@@ -152,6 +152,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`build/make_stats.py`](build/make_stats.py) | The one place the published numbers come from: writes site/stats.json and the README block between its markers, and --check fails CI when the committed block disagrees. | the artifacts → stats.json and the README block | after anything that changes a count. **Not** for: to type a number into the README by hand | **mandatory** |
 | [`check_package.py`](check_package.py) | Verifies a package can reproduce its own verdict: every local import and every file gate.py loads by path must be inside it. | a zip → pass or the missing module named | before shipping the repo as a package. **Not** for: the working tree | optional |
 | [`PACKAGE-CONTENTS.md`](PACKAGE-CONTENTS.md) | A snapshot of what a package contained on 2026-12-11 17:08. Kept as the delivery record, not as a description of the repo: its README size is already wrong. | none → a historical inventory | you need what was shipped that day. **Not** for: to learn what is in the repo now: skills/MANIFEST.md is the live inventory | deprecated |
+| [`skills/references/README.md`](skills/references/README.md) | A pointer, not a library: the table of where each shared reference file lives now, one owner per rule. It holds no rules itself. | none → the path of any shared reference | you remember a reference file by name but not which skill owns it. **Not** for: to read a rule: follow the path | optional |
 
 ## Where two things overlap, and who wins
 
@@ -159,27 +160,26 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | --- | --- | --- | --- |
 | `skills/studio-standard/SKILL.md` | workflows/studio-pipeline/GATES.md | GATES.md for what runs, studio-standard for what the bar is | its G1-G5 are the bar by name; GATES.md's G0-G8 are the executable commands. The letter G4 means Craft here and motion QA there, which is a real collision: read the file name, never the letter alone. |
 | `skills/creative-script/SKILL.md` | story-and-hook | creative-script for the premise and the wording, story-and-hook for structure and timing | both describe the one-line idea; creative-script carries the source law that the plan and the gate enforce, story-and-hook carries the beats |
-| `skills/movement-and-animation/SKILL.md` | skills/edit-and-rhythm/references/motion-escalation.md | skills/references/motion-escalation.md (68 lines, same as edit-and-rhythm's) | two files named motion-escalation.md hold different content: 68 lines in the hub and edit-and-rhythm, 23 lines in movement-and-animation |
 
 ## Known gaps
 
-Things the map found that are wrong in the repo today. None of them are fixed by the map.
+What the map found wrong, and what happened to it. `open` means it is still wrong in the repo.
 
-| # | gap |
-| --- | --- |
-| 1 | Two gate numbering systems share the letters G1-G5 and G0-G8. studio-standard's G4 is Craft; GATES.md's G4 is motion QA. Read the file name, never the letter alone. Proposal: rename one set to S1-S5 for the bar. |
-| 2 | README says seven stages (its numbered list has eight steps because it splits spec authoring from spec checking); PIPELINE.md says fourteen stages; the infographic draws seven. The seven are the render stages; the fourteen include the crew and the packaging around them. |
-| 3 | Sixteen reference files exist twice, byte-identical: once in skills/references/ and once in the owning skill's references/. One name, motion-escalation.md, holds two different files (68 lines in edit-and-rhythm and the hub, 23 in movement-and-animation). Proposal: keep one copy per file, and keep the path that gate_rules.src.json names (gate.ar_ai_tells_file points at creative-script/references/ar-ai-tells.src.json, so that one cannot move without a rules change). Not done here because it changes the library digest while another change is in flight. |
-| 4 | skills/ar-ai-tells.md (13 lines) and skills/brand-context.md (6 lines) are older, shorter versions of files that exist in full under skills/references/, and about forty files cite the stubs. They now hold a pointer to the full file instead of a second copy. |
-| 5 | skills/references/brand-context.md, studio-standard and virality-and-algorithm cite mindframe/SALES_LANE.md and mindframe/RETRO_LOG.md. There is no mindframe/ directory in this repo. Those numbers and that retro log are not here. |
-| 6 | teardowns/PROCESS.md and the CHANGELOG describe teardowns/cap2.js, res.js, fn.sh and analyze.py. The repo has no teardowns/*.js or *.sh: the capture tooling lives outside the repo, so a stranger cannot take a new capture from a clone. |
-| 7 | teardowns/INDEX.md points its first row at ../ref/TEARDOWN.md, which does not exist; the only written teardown is ref/TEARDOWN-fCuHLv8N8LM.md. |
-| 8 | Four agent prompts load skills/ar-ai-tells/SKILL.md or skills/brand-context/SKILL.md. Neither path exists: those are reference files, not skills. |
-| 9 | docs/infographic.* and docs/infographic-labels.md say they are generated by the script that draws the picture. No such script is in the repo, so the picture cannot be regenerated or corrected from a clone. |
-| 10 | film1-6 write to /downloads/studio/out/, which is outside the repo. film7 resolves out/ inside the repo and is the reference for a new film. |
-| 11 | build/plans/film9.plan.json exists with no build/film9.py, and there is no film8 at all. A plan without a build is an unfinished film, not a gap in the engine. |
-| 12 | The library is twenty-one skills. skills/MANIFEST.md counts twenty-two rows because it lists references/ as a row; the infographic's label log explains the difference. |
-| 13 | There is no LICENSE file at the root, so all rights are reserved by default. LICENCES.md says the licence is being settled. |
+| # | gap | status |
+| --- | --- | --- |
+| 1 | Two gate numbering systems share the letters G1-G5 and G0-G8. studio-standard's G4 is Craft; GATES.md's G4 is motion QA. Read the file name, never the letter alone. Proposal: rename one set to S1-S5 for the bar. | open |
+| 2 | README says seven stages (its numbered list has eight steps because it splits spec authoring from spec checking); PIPELINE.md says fourteen stages; the infographic draws seven. The seven are the render stages; the fourteen include the crew and the packaging around them. | open |
+| 3 | Sixteen reference files were duplicated byte-for-byte between skills/references/ and the owning skill. Decided 11 Dec: the owning skill keeps the file, skills/references/ is now a pointer table, and the two files that shared the name motion-escalation.md while holding different content are dead-air.md (edit-and-rhythm, 68 lines) and motion-levers.md (movement-and-animation, 23 lines). The one file that lived only in the hub, shorts-algorithm-2026-12.md, moved to virality-and-algorithm. | resolved |
+| 4 | skills/ar-ai-tells.md (13 lines) and skills/brand-context.md (6 lines) are older, shorter versions of files that exist in full under skills/references/, and about forty files cite the stubs. They now hold a pointer to the full file instead of a second copy. | open |
+| 5 | skills/references/brand-context.md, studio-standard and virality-and-algorithm cite mindframe/SALES_LANE.md and mindframe/RETRO_LOG.md. There is no mindframe/ directory in this repo. Those numbers and that retro log are not here. | open |
+| 6 | teardowns/PROCESS.md and the CHANGELOG describe teardowns/cap2.js, res.js, fn.sh and analyze.py. The repo has no teardowns/*.js or *.sh: the capture tooling lives outside the repo, so a stranger cannot take a new capture from a clone. | open |
+| 7 | teardowns/INDEX.md pointed its first row at ref/TEARDOWN.md, which never existed. The row now names what is actually of record for that video: workflows/counter-comparison-30m/WORKFLOW.md and profiles/jpj3u8o8pv0.json. | resolved |
+| 8 | Four paths in three agent prompts loaded skills/ar-ai-tells/SKILL.md and skills/brand-context/SKILL.md, which are reference files, not skills. They now point at creative-script/references/ar-ai-tells.md and studio-standard/references/brand-context.md. | resolved |
+| 9 | docs/infographic.* and docs/infographic-labels.md say they are generated by the script that draws the picture. No such script is in the repo, so the picture cannot be regenerated or corrected from a clone. | open |
+| 10 | film1-6 write to /downloads/studio/out/, which is outside the repo. film7 resolves out/ inside the repo and is the reference for a new film. | open |
+| 11 | build/plans/film9.plan.json exists with no build/film9.py, and there is no film8 at all. A plan without a build is an unfinished film, not a gap in the engine. | open |
+| 12 | The library is twenty-one skills. skills/MANIFEST.md counts twenty-two rows because it lists references/ as a row; the infographic's label log explains the difference. | open |
+| 13 | There is no LICENSE file at the root, so all rights are reserved by default. LICENCES.md says the licence is being settled. | open |
 
 ## How this file stays true
 

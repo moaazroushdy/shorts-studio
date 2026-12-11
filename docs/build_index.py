@@ -105,12 +105,12 @@ def render_en(idx):
     if idx.get("gaps"):
         A("## Known gaps")
         A("")
-        A("Things the map found that are wrong in the repo today. None of them are fixed by the map.")
+        A("What the map found wrong, and what happened to it. `open` means it is still wrong in the repo.")
         A("")
-        A("| # | gap |")
-        A("| --- | --- |")
+        A("| # | gap | status |")
+        A("| --- | --- | --- |")
         for i, g in enumerate(idx["gaps"], 1):
-            A(f"| {i} | {cell(g['en'])} |")
+            A(f"| {i} | {cell(g['en'])} | {g.get('status', 'open')} |")
         A("")
     A("## How this file stays true")
     A("")
@@ -183,12 +183,12 @@ def render_ar(idx):
     if idx.get("gaps"):
         A("## ثغرات معروفة")
         A("")
-        A("حاجات الخريطة لقيتها غلط فى الريبو دلوقتى. الخريطة بتسمّيها ومش بتصلّحها.")
+        A("اللى الخريطة لقيته غلط، واللى حصل فيه. `مفتوحة` يعنى لسه غلط فى الريبو.")
         A("")
-        A("| # | الثغرة |")
-        A("| --- | --- |")
+        A("| # | الثغرة | الحالة |")
+        A("| --- | --- | --- |")
         for i, g in enumerate(idx["gaps"], 1):
-            A(f"| {i} | {cell(g['ar'])} |")
+            A(f"| {i} | {cell(g['ar'])} | {'اتقفلت' if g.get('status')=='resolved' else 'مفتوحة'} |")
         A("")
     A("## الملف ده بيفضل صح إزاى")
     A("")

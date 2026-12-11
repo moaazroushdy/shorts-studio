@@ -70,7 +70,8 @@
    "ar": {
     "what": "الباب الرئيسي: الاستوديو بيعمل إيه، الأمرين، الأرقام المنشورة، الفحوصات، واللى مش بيعمله.",
     "when": "أول حاجة يقرأها الإنسان"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "index",
@@ -88,7 +89,8 @@
    "ar": {
     "what": "الخريطة دي: كل مهارة ووركفلو وسكربت ومستند، سطر لكل واحد، مرتبة بترتيب الشغل، ومين بيكسب لما اتنين يتقاطعوا.",
     "when": "لما تكون جديد أو بتدور على الملف المسؤول عن حاجة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "index-json",
@@ -106,7 +108,8 @@
    "ar": {
     "what": "الفهرس المقروء للآلة: مدخل لكل مهارة ووركفلو وسكربت ومستند. ملفى INDEX بيتولّدوا منه.",
     "when": "لما موديل يقرأ الريبو"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "agents-md",
@@ -124,7 +127,8 @@
    "ar": {
     "what": "مدخل مكتوب للموديل: الترتيب، الافتراضات الإلزامية، مين بيملك كل مرحلة، الأوامر، واللى أى تعديل ممنوع يكسره.",
     "when": "لما موديل يفتح الريبو"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "agent-playbook",
@@ -142,7 +146,8 @@
    "ar": {
     "what": "ذاكرة هندسية دائمة: قانون القياس أولًا، السبع مراحل، وقواعد منع الفشل، والفحص الذاتى قبل وبعد الرندر.",
     "when": "قبل بناء أو تدقيق أى فيلم"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "licences",
@@ -160,7 +165,8 @@
    "ar": {
     "what": "إيه المرخّص وإيه لأ: الأوديو CC0، الخطوط SIL وBitstream، ومفيش ترخيص كود لسه.",
     "when": "قبل أى إعادة توزيع"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "studio-standard",
@@ -205,7 +211,8 @@
    "ar": {
     "what": "الكاتب والمخرج الأول: الفكرة فى سطر، الخطّاف فى أول ثانية، البيت شيت، وقواعد الكابشن.",
     "when": "قبل أى أصل"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "creative-script",
@@ -250,43 +257,46 @@
    "ar": {
     "what": "مواصفة اللقطة: JSON لكل لقطة بأرقام بالإطارات وإحداثيات، بتتكتب قبل كود البناء.",
     "when": "بعد الخطة وقبل الرندر"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "brand-context",
    "stage": "idea",
    "kind": "reference",
    "status": "mandatory",
-   "file": "skills/references/brand-context.md",
+   "file": "skills/studio-standard/references/brand-context.md",
    "en": {
-    "what": "The standing brief: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice.",
+    "what": "The standing brief, owned by studio-standard: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice.",
     "inputs": "none",
     "outputs": "a brief a film can contradict or obey",
     "when": "before writing a line or choosing a frame",
     "not": "for the Arabic tells list, which is separate"
    },
    "ar": {
-    "what": "البريف الدائم: المسارين، سقفه بكلامه، اللى بيحتفظ بيه واللى عمره ما بياخده، والصوت.",
+    "what": "البريف الدائم، ملك studio-standard: المسارين، سقفه بكلامه، اللى بيحتفظ بيه واللى عمره ما بياخده، والصوت.",
     "when": "قبل أى سطر أو أى فريم"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "ar-ai-tells",
    "stage": "idea",
    "kind": "reference",
    "status": "mandatory",
-   "file": "skills/references/ar-ai-tells.md",
+   "file": "skills/creative-script/references/ar-ai-tells.md",
    "en": {
-    "what": "The Egyptian Arabic AI-tell blacklist, and the machine copy the gate reads: house craft, not teardown evidence, so it is never cited as a numbered lesson.",
+    "what": "The Egyptian Arabic AI-tell blacklist, owned by creative-script, and the machine copy the gate reads (creative-script/references/ar-ai-tells.src.json, named by gate.ar_ai_tells_file). House craft, not teardown evidence, so it is never cited as a numbered lesson.",
     "inputs": "an Arabic line",
     "outputs": "a rewrite or a pass",
     "when": "every caption, title and on-screen line",
     "not": "as evidence with a view count"
    },
    "ar": {
-    "what": "بلاك ليست علامات الذكاء الاصطناعى فى المصرى، والنسخة اللى البوابة بتقراها.",
+    "what": "بلاك ليست علامات الذكاء الاصطناعى فى المصرى، ملك creative-script، والنسخة اللى البوابة بتقراها جوه نفس المجلد.",
     "when": "كل كابشن وعنوان وسطر على الشاشة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "drawing-and-colour",
@@ -304,7 +314,8 @@
    "ar": {
     "what": "الفريم المرسوم: طبقات الخلفية، شريط الأرض، ميزانية ألوان الطاقم، والأحجام اللى بتتشاف على موبايل مكتوم.",
     "when": "وقت رسم أو تجهيز لقطة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "character-design",
@@ -322,7 +333,8 @@
    "ar": {
     "what": "الطاقم: عيلة رسم واحدة، نسب تبان على الموبايل، سيلويت ووش وتعبيرات.",
     "when": "قبل تحريك أى شخصية"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "costume-and-wardrobe",
@@ -340,7 +352,8 @@
    "ar": {
     "what": "مين الشخص فى لمحة: فرق سيلويت واحد لكل شخصية، علامات الدور، واستمرارية اللبس.",
     "when": "فيلم فيه شخصيات متكررة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "production-design",
@@ -358,7 +371,8 @@
    "ar": {
     "what": "العالم: الديكور كحجة للميكانيزم، استعارة واحدة، حقيقة البروب، والمقاس، وترتيب العين.",
     "when": "بعد النص وقبل لستة اللقطات"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "cinematography",
@@ -376,7 +390,8 @@
    "ar": {
     "what": "الكاميرا فين: ست طبقات لكل لقطة، الحجم، الزاوية، العدسة، حركة واحدة مقفولة، والثبات فى الآخر.",
     "when": "وقت كتابة اللقطات"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "lighting",
@@ -394,7 +409,8 @@
    "ar": {
     "what": "مفتاح واحد لكل مشهد مكتوب: الاتجاه، الارتفاع، النعومة، واللى يفضل غامق.",
     "when": "فريم فلات أو الشخصية مش منفصلة عن الخلفية"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "colour-and-grade",
@@ -412,7 +428,8 @@
    "ar": {
     "what": "خمس ألوان كأدوار، قاعدة الأكسنت، تباين النص، وتدريج لكل فصل.",
     "when": "أول الفيلم أو الفريم طينى"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "movement-and-animation",
@@ -431,15 +448,7 @@
     "what": "حركة جسم يقدر يعملها: من وضع لوضع، تلامس، وزن، تباطؤ، واستباق.",
     "when": "أى حاجة بتتحرك"
    },
-   "overlaps": [
-    {
-     "with": "skills/edit-and-rhythm/references/motion-escalation.md",
-     "winner": "skills/references/motion-escalation.md (68 lines, same as edit-and-rhythm's)",
-     "why": "two files named motion-escalation.md hold different content: 68 lines in the hub and edit-and-rhythm, 23 lines in movement-and-animation",
-     "winner_ar": "skills/references/motion-escalation.md (٦٨ سطر، نفس نسخة edit-and-rhythm)",
-     "why_ar": "ملفين بنفس الاسم motion-escalation.md وفيهم محتوى مختلف: ٦٨ سطر فى الهَب وفى edit-and-rhythm، و٢٣ سطر فى movement-and-animation."
-    }
-   ]
+   "overlaps": []
   },
   {
    "id": "render-pipeline",
@@ -457,7 +466,8 @@
    "ar": {
     "what": "الطريق من التايم لاين للفيلم: فريمات حتمية، كابشن عربى صح، صوت، وترميز وتسليم.",
     "when": "كتابة أو إصلاح كود البناء"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "studio-cmd",
@@ -475,7 +485,8 @@
    "ar": {
     "what": "الأمرين اللى أى حد محتاجهم: doctor بيفحص الماكينة، demo بيرندر الفيلم المرفق ويحكم عليه.",
     "when": "أول تشغيل بعد الكلون"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-studio-py",
@@ -493,7 +504,8 @@
    "ar": {
     "what": "محرك الفريمات: الكانفس، الألوان، الخط، IK، الأشكال، وتسجيل التليمترى.",
     "when": "كتابة فيلم أو تعديل رسم الشكل"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-kit-py",
@@ -511,7 +523,8 @@
    "ar": {
     "what": "بروبات مشتركة للأفلام: صناديق، سير، أبواب، لمبات، عدادات.",
     "when": "فيلم محتاج جسم موجود قبل كده"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-cmplib-py",
@@ -529,7 +542,8 @@
    "ar": {
     "what": "طاقم ومسرح مسار المقارنة: الجسم المصمت الافتراضى، والتخانة ١.٣٥، وظل التلامس، والمسرح بتلات مستويات.",
     "when": "بناء فيلم مقارنة بلوحتين"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-motion-py",
@@ -547,7 +561,8 @@
    "ar": {
     "what": "الريج مبنى على قواعد الحركة: أهداف مش زوايا، أقدام مزروعة، مفتاح كل ٣ فريمات.",
     "when": "الحركة طايرة أو بتزحلق"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-audio-py",
@@ -565,7 +580,8 @@
    "ar": {
     "what": "ميكسر الصوت: بيد واحد، فولى، صمت مقصود، و-١٤ LUFS.",
     "when": "فيلم فيه صوت"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-layout-log-py",
@@ -583,7 +599,8 @@
    "ar": {
     "what": "بيسجّل كل ليبل وبروب ومفصل وقت الرندر، عشان البوابة تقيس بدون OCR.",
     "when": "دايمًا مع الرندر"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-plan-py",
@@ -601,7 +618,8 @@
    "ar": {
     "what": "خطوة الخطة: بتكتب بلان الفيلم من الفكرة والخطّاف ومصدر مقاس، وبترفض مصدر المكتبة ما قاستهوش.",
     "when": "قبل المواصفة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-deconstruct-py",
@@ -619,7 +637,8 @@
    "ar": {
     "what": "بيحوّل فيديو مرجعى لبروفايل مقاس: الطول، القطعات، طاقة الحركة، مكان الـpayoff، وأول فريم.",
     "when": "مصدر جديد بيدخل المكتبة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-spec-check-py",
@@ -637,7 +656,8 @@
    "ar": {
     "what": "بوابة قبل الرندر: فحص الكود والمواصفة، تزامن العداد، حدود الكابشن، والوقت الميت.",
     "when": "بعد المواصفة وقبل الرندر"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-film-py",
@@ -655,7 +675,8 @@
    "ar": {
     "what": "ملف لكل فيلم، مكتوب على مواصفته. film7 هو المرجع لفيلم جديد.",
     "when": "بعد ما المواصفة تعدى"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "specs-plans",
@@ -673,7 +694,8 @@
    "ar": {
     "what": "مواصفة اللقطات وخطة كل فيلم، ونسخها المفحوصة اللى البوابة بتقارن بيها.",
     "when": "دايمًا قبل الرندر"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "audio-library",
@@ -691,7 +713,8 @@
    "ar": {
     "what": "٨ أصوات وبيد CC0، وaliases.json بيوصّل مسارات الإنتاج بيها عشان الكلون النضيف يرندر.",
     "when": "رندر بدون مكتبة إنتاج"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "fonts",
@@ -709,7 +732,8 @@
    "ar": {
     "what": "خطوط نوتو عربى وDejaVu بتراخيصها. تشكيل العربى محتاج libraqm ومعاهم.",
     "when": "دايمًا"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "edit-and-rhythm",
@@ -727,7 +751,8 @@
    "ar": {
     "what": "المونتاج: طول اللقطة، الثبات، معنى الانتقال، شبكة الإيقاع، وحجم الخط.",
     "when": "وقت ضم اللقطات"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "sound-and-music",
@@ -745,7 +770,8 @@
    "ar": {
     "what": "تلات طبقات (بيد، فولى، نقطة)، خريطة الكيو من توقيتات الحركة، والصمت كأداة، و-١٤ LUFS.",
     "when": "أى فيلم فيه صوت"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "qa-gate",
@@ -763,7 +789,8 @@
    "ar": {
     "what": "آخر بوابة قبل التسليم: بتشغّل الفحوصات المقاسة على الملف المرمّز وبترفض توقّع بوابة ما اتفحصتش.",
     "when": "قبل كل تسليم وبعد أى تعديل"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "gate-py",
@@ -781,7 +808,8 @@
    "ar": {
     "what": "قاضى الفيلم: ٣١ فحص مقاس على الملف المرمّز. بيطلع REFUSED وكود فشل.",
     "when": "بعد الرندر وتدقيق الحركة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "measure-py",
@@ -799,7 +827,8 @@
    "ar": {
     "what": "قياس مستقل للملف المرمّز، مكتوب من الأول عشان مايشاركش كود البناء.",
     "when": "لما ماتثقش فى أرقام البانى"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-motion-qa-py",
@@ -817,7 +846,8 @@
    "ar": {
     "what": "تدقيق الحركة: خلوص الركبة، زحلقة القدم، نوافذ الدوران، تماثل ٩٠°، وسترب فريمات لازم حد يبص عليه.",
     "when": "بعد كل رندر"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-density-check-py",
@@ -835,7 +865,8 @@
    "ar": {
     "what": "بوابة الكثافة: كثافة الحواف، ألوان، الخط المضيء فى الجسم، ومقاس الشخصية مقابل الأصل.",
     "when": "قبل التغليف على كل فيلم"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-score-py",
@@ -853,7 +884,8 @@
    "ar": {
     "what": "بيقارن الفيلم ببروفايل أصله ويطبع كارت نتيجة.",
     "when": "بعد البوابة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-pose-audit-py",
@@ -871,7 +903,8 @@
    "ar": {
     "what": "تدقيق هندسة الريج من لوج الحركيات: ركب، حوض، رجل خلفية، خطوة، دوران.",
     "when": "وضعية شكلها غلط"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-silhouette-py",
@@ -889,7 +922,8 @@
    "ar": {
     "what": "شكل جسم الأصل كهدف: تقاطع السيلويت بينه وبين بتاعنا فى نفس اللحظة.",
     "when": "الشكل بيبان غلط وعايز تعرف قد إيه"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "build-fidelity-py",
@@ -907,7 +941,8 @@
    "ar": {
     "what": "فحصين العين بتعملهم، بالأرقام، اتضافوا بعد ما فيلم البوابة قالت عليه CLEAN واترفض.",
     "when": "بعد رفض البوابة ماشافتهوش"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "qa-gate-check-py",
@@ -925,7 +960,8 @@
    "ar": {
     "what": "بوابة الإيقاع والخطّاف بالأرقام: طاقة الفريم، أول كابشن، عدد الكابشنات.",
     "when": "عايز أرقام الإيقاع بدون البوابة الكاملة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "success-factors",
@@ -943,7 +979,8 @@
    "ar": {
     "what": "مية عامل بينجحوا الشورت، كل واحد قاعدة وفحص، وتقييم بالمجموعات.",
     "when": "وقت التخطيط وقبل التسليم"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "virality-and-algorithm",
@@ -961,7 +998,8 @@
    "ar": {
     "what": "الناقد: بيقرأ الفيلم النهائى على أنماط مقاسة من فيديوهات فوق ١٣ مليون، ويقدر يرفضه.",
     "when": "بعد البوابة الفنية وقبل التغليف"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "marketing-and-distribution",
@@ -979,7 +1017,8 @@
    "ar": {
     "what": "التغليف: العنوان، فريم الثمبنيل، الوصف، الهاشتاج. كل قاعدة مستندة على تيرداون بالـid.",
     "when": "بعد المونتاج وقبل أى رفع"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "shorts-systems-2026",
@@ -997,7 +1036,8 @@
    "ar": {
     "what": "اللى بيحصل للشورت بعد الرندر: ست أنظمة، كل واحدة متوسمة إما مؤكدة بمصدر أو كلام بتاعنا، وتلات موديولات مرفوضة فى الآخر.",
     "when": "وقت تخطيط التوزيع"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "titan-business-growth",
@@ -1015,7 +1055,8 @@
    "ar": {
     "what": "بريف بيزنس بيتحوّل لخطة تسويق وخطة فيلم: سوق، عرض، سعر، اعتراضات، سرد، خطّافات، صفحة هبوط.",
     "when": "بيزنس محتاج تمركز وعروض مسعّرة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "titan-generate",
@@ -1033,7 +1074,8 @@
    "ar": {
     "what": "بيولّد خطة التسويق من البريف، والـCI بيشغّله بـ--check عشان أى انحراف يفشّل البيلد.",
     "when": "البريف اتغيّر"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "titan-handoff",
@@ -1051,7 +1093,8 @@
    "ar": {
     "what": "الملف الوحيد فى المهارة اللى يعرف إن فيه خط أفلام: بيحوّل الخطة لبريف فيلم.",
     "when": "خطة تسويق لازم تغذّى فيلم"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "agents-roster",
@@ -1069,7 +1112,8 @@
    "ar": {
     "what": "الطاقم: ٣٨ دور فى ١٣ قسم، لكل دور PROMPT.md وSKILL.md وفحص. دور بلا فحص مش دور.",
     "when": "فيلم كبير يتقسم، أو عايز تعرف مين مسؤول عن إيه"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "agent-design",
@@ -1087,7 +1131,8 @@
    "ar": {
     "what": "ترتيب الشغل وعقود التسليم: أصل واحد، مالك واحد، فورمات واحد، وفحص عند كل وصلة.",
     "when": "تجهيز خط أو سلسلة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "studio-pipeline",
@@ -1105,7 +1150,8 @@
    "ar": {
     "what": "خط الإنتاج: ١٤ مرحلة، ٣ أفلام يوميًا الساعة ١٢ و٤ و٨ القاهرة، ومالك واحد لكل مرحلة.",
     "when": "تشغيل الاستوديو كاستوديو مش فيلم واحد"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "gates-md",
@@ -1123,7 +1169,8 @@
    "ar": {
     "what": "التسع بوابات التنفيذية G0-G8: كل واحدة بتقيس إيه، مالكها، أمرها، وشرط عدّها.",
     "when": "عايز أمر البوابة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "check-pipeline-py",
@@ -1141,7 +1188,8 @@
    "ar": {
     "what": "فحوصات الخط نفسها: الخطة، التغليف، وجدول اليوم.",
     "when": "تشغيل الخط"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "counter-comparison",
@@ -1159,7 +1207,8 @@
    "ar": {
     "what": "وصفة مسار واحد: تصوير بصوت، الريج، حدود الركبة بالبكسل، وشكل مقارنة العداد.",
     "when": "البناء فى مسار مقارنة العداد"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "manifest",
@@ -1177,7 +1226,8 @@
    "ar": {
     "what": "هوية المكتبة: هاش لكل ملف وديجست واحد البوابة بتستشهد بيه.",
     "when": "بعد أى تعديل جوه skills/"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "rules-json",
@@ -1195,7 +1245,8 @@
    "ar": {
     "what": "القواعد المقروءة للآلة: الحدود المكتوبة بسببها، وكل درس متحوّل من ملفات المهارات.",
     "when": "بعد إضافة حد أو درس"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "changelog",
@@ -1213,7 +1264,8 @@
    "ar": {
     "what": "اللى اتغيّر فى المكتبة نسخة بنسخة، بالأرقام.",
     "when": "بعد أى تغيير وقبل ما تثق فى رقم"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "merge-record",
@@ -1231,7 +1283,8 @@
    "ar": {
     "what": "سجل دمج باك ٤٣ تخصص فى المكتبة، وليه النتيجة صفر مهارات جديدة.",
     "when": "حد اقترح استيراد باك مهارات تانى"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "teardowns",
@@ -1249,7 +1302,8 @@
    "ar": {
     "what": "كل فيديو مرجعى اتشرّح: الـid، المشاهدات وقت القراءة، الطول، والمهارات اللى اتغيرت.",
     "when": "مصدر جديد بيدخل المكتبة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "profiles",
@@ -1267,7 +1321,8 @@
    "ar": {
     "what": "بروفايل مقاس لكل مصدر: الطول، القطعات، الحركة، الـpayoff، التخطيط.",
     "when": "فيلم مبنى على المصدر ده"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "ref",
@@ -1285,7 +1340,8 @@
    "ar": {
     "what": "فريمات المرجع والتيرداون المكتوب، وشيتات المقارنة بين الأصل وبتاعنا.",
     "when": "عايز تشوف القياس اتصوّر على إيه"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "gap-study",
@@ -1303,7 +1359,8 @@
    "ar": {
     "what": "الإجابة المقاسة على سؤال ليه الأصل أحلى: ٣ توقيتات لكل فيلم، و٨ حاجات الأصل بيعملها وإحنا لأ.",
     "when": "عايز تعرف الرقم جايى منين"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "docs-infographic",
@@ -1321,7 +1378,8 @@
    "ar": {
     "what": "صورة واحدة للسبع مراحل والحادية والعشرين مهارة، مع سجل بيسمّى الملف اللى يثبت كل نص.",
     "when": "عايز الشكل كله فى نظرة"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "site",
@@ -1339,7 +1397,8 @@
    "ar": {
     "what": "موقع الـPages: صفحة الهبوط فى الروت، صفحة الأنظمة جانب الوركفلو، والأرقام اللى الـCI بيولّدها.",
     "when": "بتنشر الريبو مش فيلم"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "make-stats-py",
@@ -1357,7 +1416,8 @@
    "ar": {
     "what": "المكان الوحيد اللى الأرقام المنشورة بتيجى منه: بيكتب stats.json وبلوك الـREADME، و--check بيفشّل الـCI عند أى انحراف.",
     "when": "أى حاجة غيّرت عدد"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "check-package-py",
@@ -1375,7 +1435,8 @@
    "ar": {
     "what": "بيتأكد إن الباكدج يقدر يعيد إنتاج حكمه: كل import وكل ملف البوابة بتحمّله موجود جواه.",
     "when": "قبل شحن الريبو كباكدج"
-   }
+   },
+   "overlaps": []
   },
   {
    "id": "package-contents",
@@ -1393,6 +1454,25 @@
    "ar": {
     "what": "لقطة لمحتوى الباكدج يوم ١١ ديسمبر ١٧:٠٨. محفوظة كسجل تسليم مش كوصف للريبو.",
     "when": "محتاج تعرف اللى اتشحن يومها"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "references-hub",
+   "stage": "records",
+   "kind": "doc",
+   "status": "optional",
+   "file": "skills/references/README.md",
+   "en": {
+    "what": "A pointer, not a library: the table of where each shared reference file lives now, one owner per rule. It holds no rules itself.",
+    "inputs": "none",
+    "outputs": "the path of any shared reference",
+    "when": "you remember a reference file by name but not which skill owns it",
+    "not": "to read a rule: follow the path"
+   },
+   "ar": {
+    "what": "إشارة مش مكتبة: جدول ببيّن كل ملف مرجعى مشترك مكانه فين دلوقتى، ومالك واحد لكل قاعدة.",
+    "when": "فاكر اسم ملف مرجعى ومش فاكر مين مالكه"
    }
   }
  ],
@@ -1400,67 +1480,80 @@
   {
    "id": "gate-letter-collision",
    "en": "Two gate numbering systems share the letters G1-G5 and G0-G8. studio-standard's G4 is Craft; GATES.md's G4 is motion QA. Read the file name, never the letter alone. Proposal: rename one set to S1-S5 for the bar.",
-   "ar": "نظامين ترقيم للبوابات بيتشاركوا حروف G. G4 فى studio-standard يعنى الحرفة، وفى GATES.md يعنى تدقيق الحركة. اقرأ اسم الملف مش الحرف. المقترح: تسمية مجموعة السقف S1-S5."
+   "ar": "نظامين ترقيم للبوابات بيتشاركوا حروف G. G4 فى studio-standard يعنى الحرفة، وفى GATES.md يعنى تدقيق الحركة. اقرأ اسم الملف مش الحرف. المقترح: تسمية مجموعة السقف S1-S5.",
+   "status": "open"
   },
   {
    "id": "stage-counts",
    "en": "README says seven stages (its numbered list has eight steps because it splits spec authoring from spec checking); PIPELINE.md says fourteen stages; the infographic draws seven. The seven are the render stages; the fourteen include the crew and the packaging around them.",
-   "ar": "README بيقول سبع مراحل (وقائمته المرقّمة ثمانية لأنها بتفصل كتابة المواصفة عن فحصها)، وPIPELINE.md بيقول أربعتاشر، والصورة بترسم سبع. السبع هى مراحل الرندر، والأربعتاشر بتحيطها بالطاقم والتغليف."
+   "ar": "README بيقول سبع مراحل (وقائمته المرقّمة ثمانية لأنها بتفصل كتابة المواصفة عن فحصها)، وPIPELINE.md بيقول أربعتاشر، والصورة بترسم سبع. السبع هى مراحل الرندر، والأربعتاشر بتحيطها بالطاقم والتغليف.",
+   "status": "open"
   },
   {
    "id": "reference-duplication",
-   "en": "Sixteen reference files exist twice, byte-identical: once in skills/references/ and once in the owning skill's references/. One name, motion-escalation.md, holds two different files (68 lines in edit-and-rhythm and the hub, 23 in movement-and-animation). Proposal: keep one copy per file, and keep the path that gate_rules.src.json names (gate.ar_ai_tells_file points at creative-script/references/ar-ai-tells.src.json, so that one cannot move without a rules change). Not done here because it changes the library digest while another change is in flight.",
-   "ar": "ستاشر ملف مرجعى موجود مرتين بنفس البايتات: فى skills/references/ وفى مجلد المهارة المالكة. وملف اسمه motion-escalation.md له نسختين مختلفتين. المقترح: نسخة واحدة لكل ملف، ونفضل محتفظين بالمسار اللى gate_rules.src.json بيسمّيه. ماتعملش هنا لأنه بيغيّر ديجست المكتبة وفيه تعديل تانى شغّال."
+   "en": "Sixteen reference files were duplicated byte-for-byte between skills/references/ and the owning skill. Decided 11 Dec: the owning skill keeps the file, skills/references/ is now a pointer table, and the two files that shared the name motion-escalation.md while holding different content are dead-air.md (edit-and-rhythm, 68 lines) and motion-levers.md (movement-and-animation, 23 lines). The one file that lived only in the hub, shorts-algorithm-2026-12.md, moved to virality-and-algorithm.",
+   "ar": "ستاشر ملف مرجعى كانوا مكررين بنفس البايتات بين skills/references/ والمهارة المالكة. اتقرر يوم ١١ ديسمبر: المهارة المالكة تحتفظ بالملف، وskills/references/ بقى جدول إشارة، والملفين اللى كانوا بنفس الاسم motion-escalation.md وفيهم محتوى مختلف بقوا dead-air.md وmotion-levers.md.",
+   "status": "resolved"
   },
   {
    "id": "stale-stubs",
    "en": "skills/ar-ai-tells.md (13 lines) and skills/brand-context.md (6 lines) are older, shorter versions of files that exist in full under skills/references/, and about forty files cite the stubs. They now hold a pointer to the full file instead of a second copy.",
-   "ar": "skills/ar-ai-tells.md وskills/brand-context.md نسخ أقدم وأقصر من الملفات الكاملة فى skills/references/، وحوالى أربعين ملف بيشاوروا على النسخ القديمة. بقوا دلوقتى إشارة للملف الكامل بدل نسخة تانية."
+   "ar": "skills/ar-ai-tells.md وskills/brand-context.md نسخ أقدم وأقصر من الملفات الكاملة فى skills/references/، وحوالى أربعين ملف بيشاوروا على النسخ القديمة. بقوا دلوقتى إشارة للملف الكامل بدل نسخة تانية.",
+   "status": "open"
   },
   {
    "id": "missing-mindframe",
    "en": "skills/references/brand-context.md, studio-standard and virality-and-algorithm cite mindframe/SALES_LANE.md and mindframe/RETRO_LOG.md. There is no mindframe/ directory in this repo. Those numbers and that retro log are not here.",
-   "ar": "تلات مهارات بيشاوروا على mindframe/SALES_LANE.md وRETRO_LOG.md. مفيش مجلد اسمه mindframe فى الريبو. الأرقام والسجل مش موجودين هنا."
+   "ar": "تلات مهارات بيشاوروا على mindframe/SALES_LANE.md وRETRO_LOG.md. مفيش مجلد اسمه mindframe فى الريبو. الأرقام والسجل مش موجودين هنا.",
+   "status": "open"
   },
   {
    "id": "missing-capture-tools",
    "en": "teardowns/PROCESS.md and the CHANGELOG describe teardowns/cap2.js, res.js, fn.sh and analyze.py. The repo has no teardowns/*.js or *.sh: the capture tooling lives outside the repo, so a stranger cannot take a new capture from a clone.",
-   "ar": "PROCESS.md والـCHANGELOG بيوصفوا أدوات التصوير جوه teardowns/. الريبو مفيهوش أى .js أو .sh هناك، فحد جديد مايقدرش ياخد كابتشر من كلون."
+   "ar": "PROCESS.md والـCHANGELOG بيوصفوا أدوات التصوير جوه teardowns/. الريبو مفيهوش أى .js أو .sh هناك، فحد جديد مايقدرش ياخد كابتشر من كلون.",
+   "status": "open"
   },
   {
    "id": "broken-teardown-link",
-   "en": "teardowns/INDEX.md points its first row at ../ref/TEARDOWN.md, which does not exist; the only written teardown is ref/TEARDOWN-fCuHLv8N8LM.md.",
-   "ar": "أول سطر فى teardowns/INDEX.md بيشاور على ref/TEARDOWN.md اللى مش موجود. التيرداون الوحيد المكتوب هو ref/TEARDOWN-fCuHLv8N8LM.md."
+   "en": "teardowns/INDEX.md pointed its first row at ref/TEARDOWN.md, which never existed. The row now names what is actually of record for that video: workflows/counter-comparison-30m/WORKFLOW.md and profiles/jpj3u8o8pv0.json.",
+   "ar": "أول سطر فى teardowns/INDEX.md كان بيشاور على ref/TEARDOWN.md اللى عمره ما كان موجود. السطر بقى بيسمّى اللى موجود فعلًا: وركفلو مسار المقارنة والبروفايل.",
+   "status": "resolved"
   },
   {
    "id": "nonexistent-skill-paths",
-   "en": "Four agent prompts load skills/ar-ai-tells/SKILL.md or skills/brand-context/SKILL.md. Neither path exists: those are reference files, not skills.",
-   "ar": "أربع برومبتات للطاقم بتحمّل skills/ar-ai-tells/SKILL.md أو skills/brand-context/SKILL.md. المسارين مش موجودين: دول ملفات مرجعية مش مهارات."
+   "en": "Four paths in three agent prompts loaded skills/ar-ai-tells/SKILL.md and skills/brand-context/SKILL.md, which are reference files, not skills. They now point at creative-script/references/ar-ai-tells.md and studio-standard/references/brand-context.md.",
+   "ar": "أربع مسارات فى تلات برومبتات كانت بتحمّل skills/ar-ai-tells/SKILL.md وskills/brand-context/SKILL.md، وهما ملفات مرجعية مش مهارات. بقوا بيشاوروا على المسار الصح.",
+   "status": "resolved"
   },
   {
    "id": "infographic-generator",
    "en": "docs/infographic.* and docs/infographic-labels.md say they are generated by the script that draws the picture. No such script is in the repo, so the picture cannot be regenerated or corrected from a clone.",
-   "ar": "ملفات الإنفوجرافيك بتقول إنها متولّدة من سكربت بيرسم الصورة. السكربت مش فى الريبو، فالصورة مش قابلة لإعادة التوليد من كلون."
+   "ar": "ملفات الإنفوجرافيك بتقول إنها متولّدة من سكربت بيرسم الصورة. السكربت مش فى الريبو، فالصورة مش قابلة لإعادة التوليد من كلون.",
+   "status": "open"
   },
   {
    "id": "film-path-drift",
    "en": "film1-6 write to /downloads/studio/out/, which is outside the repo. film7 resolves out/ inside the repo and is the reference for a new film.",
-   "ar": "أفلام ١-٦ بتكتب فى /downloads/studio/out بره الريبو. film7 بيكتب جوه الريبو وهو المرجع لفيلم جديد."
+   "ar": "أفلام ١-٦ بتكتب فى /downloads/studio/out بره الريبو. film7 بيكتب جوه الريبو وهو المرجع لفيلم جديد.",
+   "status": "open"
   },
   {
    "id": "missing-films",
    "en": "build/plans/film9.plan.json exists with no build/film9.py, and there is no film8 at all. A plan without a build is an unfinished film, not a gap in the engine.",
-   "ar": "فيه خطة film9 من غير build/film9.py، ومفيش film8 خالص. خطة بلا بناء فيلم مش مكتمل."
+   "ar": "فيه خطة film9 من غير build/film9.py، ومفيش film8 خالص. خطة بلا بناء فيلم مش مكتمل.",
+   "status": "open"
   },
   {
    "id": "skill-count",
    "en": "The library is twenty-one skills. skills/MANIFEST.md counts twenty-two rows because it lists references/ as a row; the infographic's label log explains the difference.",
-   "ar": "المكتبة ٢١ مهارة. MANIFEST بيعد ٢٢ صف لأنه بيحسب references/ صف. سجل الإنفوجرافيك بيشرح الفرق."
+   "ar": "المكتبة ٢١ مهارة. MANIFEST بيعد ٢٢ صف لأنه بيحسب references/ صف. سجل الإنفوجرافيك بيشرح الفرق.",
+   "status": "open"
   },
   {
    "id": "no-code-licence",
    "en": "There is no LICENSE file at the root, so all rights are reserved by default. LICENCES.md says the licence is being settled.",
-   "ar": "مفيش ملف LICENSE فى الروت، فكل الحقوق محفوظة افتراضيًا. LICENCES.md بيقول الترخيص بيتظبط."
+   "ar": "مفيش ملف LICENSE فى الروت، فكل الحقوق محفوظة افتراضيًا. LICENCES.md بيقول الترخيص بيتظبط.",
+   "status": "open"
   }
  ]
 }

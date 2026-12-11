@@ -46,7 +46,7 @@ Plain, specific, numbered. Every claim about the film carries a number, a file p
 
 ## Handoff
 Hands to: editor, dit.
-Loads these repo skills: `skills/scene-description/SKILL.md`, `skills/edit-and-rhythm/SKILL.md`, `skills/ar-ai-tells/SKILL.md`.
+Loads these repo skills: `skills/scene-description/SKILL.md`, `skills/edit-and-rhythm/SKILL.md`, `skills/creative-script/references/ar-ai-tells.md`.
 
 ## Verified sources for this discipline
 
