@@ -39,10 +39,11 @@ names a file that is in this repo; every skill names a `skills/<name>/SKILL.md`.
 claim: [`docs/infographic-labels.md`](docs/infographic-labels.md) lists every string, where it sits,
 and the file that proves it.
 
-[![The seven stages of the pipeline and the twenty-one skills](docs/infographic.png)](docs/infographic.gif)
+[![The seven stages of the pipeline and the twenty-one skills](docs/infographic.gif)](docs/infographic.svg)
 
-The same picture at phone width: [`docs/infographic-narrow.svg`](docs/infographic-narrow.svg).
-GitHub shows these still; open one in a browser and it plays.
+The animation is 48 frames over six seconds and GitHub plays it in place. The vector original is
+[`docs/infographic.svg`](docs/infographic.svg), the still is [`docs/infographic.png`](docs/infographic.png),
+and the same picture at phone width is [`docs/infographic-narrow.svg`](docs/infographic-narrow.svg).
 
 <!-- INFOGRAPHIC:END -->
 ## See it
