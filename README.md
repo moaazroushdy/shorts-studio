@@ -10,6 +10,20 @@ own against that profile and refuses to release it until the film measures up to
 The point is not the animation. The point is the gate: a film either matches what you measured or it
 does not ship, and every number in the scorecard was read off the encoded file.
 
+## See it
+
+Seven stages a film has to clear, each one labelled with the failure it stops.
+
+![The pipeline: measure, plan, spec check, render, motion QA, gate, score](docs/architecture.gif)
+
+Six seconds of the cut that is live now: the stone turning, the day counter running, the board filling.
+
+![The film: the stone turning and the whiteboard filling](docs/film-preview.gif)
+
+The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.github.io/shorts-studio).
+
+![The landing page](docs/landing-page.png)
+
 ## What this is honest about
 
 The gate currently refuses the studio's own reference film. Run on the last English cut, it returns
