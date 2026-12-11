@@ -94,6 +94,25 @@ for _gy in (GROUND_T, GROUND_B):
         _c = (128, 96, 58) if _k % 3 else (86, 62, 38)
         _fd.ellipse([_x - _r, _y - _r, _x + _r, _y + _r], fill=_c)
 
+# colour pass (gap study 11 Dec): the source desert carries 543-603 palette bins against our 242-278,
+# because every surface has hue variation and not only brightness variation. Warm and cool patches,
+# a cooler sky band and varied coin tones give the same surface the same range without touching layout.
+_cd = S.ImageDraw.Draw(BASE, "RGBA")
+for _k in range(220):
+    _cx = S.h01("cp", _k) * W
+    _cy = S.h01("cq", _k) * H
+    _rx = 60 + 120 * S.h01("cr", _k)
+    _warm = S.h01("ct", _k)
+    _col = (int(120 + 70 * _warm), int(70 + 50 * _warm), int(30 + 26 * (1 - _warm)))
+    _cd.ellipse([_cx - _rx, _cy - _rx * 0.35, _cx + _rx, _cy + _rx * 0.35], fill=_col + (26,))
+for _k in range(60):
+    _cx = S.h01("cc", _k) * W
+    _cy = 60 + S.h01("cd", _k) * (GROUND_T - 60)
+    _rx = 80 + 150 * S.h01("ce", _k)
+    _cd.ellipse([_cx - _rx, _cy - _rx * 0.30, _cx + _rx, _cy + _rx * 0.30], fill=(40, 52, 74, 30))
+_cd.rectangle([0, 0, W, 140], fill=(58, 52, 66, 46))
+_cd.rectangle([0, 1060, W, 1150], fill=(54, 48, 62, 40))
+
 _seam_d = S.ImageDraw.Draw(BASE)
 _seam_d.rectangle([0, SEAM[0], W, SEAM[1]], fill=(7, 7, 9))
 _seam_d.line([(0, SEAM[0]), (W, SEAM[0])], fill=(150, 116, 66), width=3)

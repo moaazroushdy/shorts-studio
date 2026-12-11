@@ -1,3 +1,10 @@
+## v1.1.10 (2026-12-11, 22:41) - the colour pass on film11, and three films rebuilt on the heavier cast
+
+- film11 gets the colour pass the gap study asked for: 220 warm/cool patches across the sand, a cool band in the sky and over the lower panel, and varied coin tones. Palette bins 278 -> 334, char_scale 0.87 -> 0.9042 (now over the floor), gate 31/31. Still short of the desert source's 594 bins and its 0.2804 edge density: 334/594 and 0.1722/0.2804.
+- film12 rebuilt on the new `cmplib` default (bulk 1.35): 31/31.
+- film10 rebuilt with the heavier cast and the 1/6 s lag on the feet: 31/31.
+- All three films now inherit the gap study's rules without anyone remembering them: BULK in `stick()`, the three-plane set, type at 1/18 and 1/48 of the frame height, the warm key with a cool fill, secondary motion at the extremities.
+
 ## v1.1.9 (2026-12-11, 22:35) - the gap study, and the drawing made heavier
 
 - `skills/art-direction/GAP-STUDY.md`: three matched timestamps per film, the measured numbers beside each, and a diagnosis of eight things the sources do that we did not - figure weight, three-plane sets, type scale, warm key and cool fill, a continuous camera move, secondary motion on the extremities, and the 0-cut rhythm we already had. Every claim carries a number measured on the frames in `ref/` and `out/gap/`.
