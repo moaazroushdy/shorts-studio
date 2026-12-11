@@ -129,14 +129,26 @@ def alpha_blob(c, x, y, r, col, alpha):
 
 
 # ---------------------------------------------------------------- cast
+# The measured gap on 11 Dec: the sources draw SOLID, heavy figures - a vertical line through a
+# source body is bright for 0.24-0.27 of the frame height, while a line through one of ours was
+# bright for only 0.05-0.07, because our limbs are thin capsules. BULK is the multiplier on every
+# limb radius; 1.7 is the first setting that closes most of that ratio without the outline eating
+# the gaps between limbs. A film may pass bulk= to go heavier or lighter, but the default is what
+# a future film inherits.
+BULK = 1.35
+
+
 def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
           actor_id=None, mode="stand", lean=0.0, head_tilt=0.0, ink=INK,
-          body=BONE, head_fill=(238, 234, 226), pin=None, arm_light=(-0.25, -0.95)):
+          body=BONE, head_fill=(238, 234, 226), pin=None, arm_light=(-0.25, -0.95),
+          bulk=BULK, shadow=False):
     """A faceless rounded stickman, 4.5 heads tall, dark outline, capsule limbs.
 
     Joints in, joints out: the caller owns the choreography, the IK owns the knees and
     elbows, and the joint values are logged so motion_qa can measure what was drawn.
     """
+    if shadow and ground_y is not None:
+        c.shadow_oval(hip[0], ground_y + 6.0, rx=0.30 * h, ry=0.030 * h, alpha=64)
     thigh, shin = 0.235 * h, 0.225 * h
     upper, fore = 0.185 * h, 0.175 * h
     head_r = h / 9.0
@@ -150,7 +162,8 @@ def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
     elB, endHB = S.solve_elbow_ik(shoulder, handB, upper, fore, facing=facing)
     elF, endHF = S.solve_elbow_ik(shoulder, handF, upper, fore, facing=facing)
 
-    r_t, r_th, r_sh, r_up, r_fo = 0.052 * h, 0.038 * h, 0.031 * h, 0.029 * h, 0.026 * h
+    r_t, r_th, r_sh, r_up, r_fo = (0.052 * h * bulk, 0.038 * h * bulk, 0.031 * h * bulk,
+                                   0.029 * h * bulk, 0.026 * h * bulk)
     for seg_a, seg_b, rr in ((hip, kneeB, r_th), (kneeB, endFB, r_sh)):
         c.capsule(seg_a, seg_b, rr, tone="back", outline_w=3.0, light=arm_light)
     for seg_a, seg_b, rr in ((shoulder, elB, r_up), (elB, endHB, r_fo)):

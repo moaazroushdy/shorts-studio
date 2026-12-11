@@ -197,7 +197,7 @@ def quitter(t):
                     mode="react")
     if t < 14.6:
         u = ease_io(seg(t, 9.0, 14.6))
-        x = lerp(250.0, 930.0, u)
+        x = lerp(250.0, 960.0, u)
         travel = x - 250.0
         fF, fB = C.gait(travel / 150.0, stride=142.0, lift=30.0)
         bob = -7.0 * abs(math.sin(math.pi * travel / 150.0))
@@ -209,7 +209,7 @@ def quitter(t):
                     mode="walk")
     # sitting against the fence, head down, still breathing: he is not coming back up
     br = 4.2 * math.sin(t * 2.0) + 1.6 * math.sin(t * 3.3)
-    x = 930.0 + 3.0 * math.sin(t * 1.3)
+    x = 960.0 + 3.0 * math.sin(t * 1.3)
     hip = (x, GROUND - 104.0 + br * 0.4)
     return dict(x=x, hip=hip, handF=(x + 80.0, GROUND - 138.0), handB=(x + 52.0, GROUND - 128.0),
                 footF=(x + 102.0, GROUND - 6.0), footB=(x + 70.0, GROUND - 4.0), mode="react")
@@ -219,8 +219,16 @@ def draw_figure(c, t, i):
     p = quitter(t) if i == 0 else _hang(t, i)
     body = (WHITE, PALE, (214, 206, 196))[i]
     lean = math.radians((1.5, -1.0, 2.5)[i] * math.sin(t * 1.4 + i))
-    C.stick(c, p["hip"], p["footF"], p["footB"], p["handF"], p["handB"], h=H, facing=1,
-            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean,
+    # secondary motion: the feet lag the hip by a sixth of a second, so a pull is a chain and not a
+    # body moving as one block
+    lag = 1.0 / 6.0
+    q = quitter(t - lag) if i == 0 else _hang(t - lag, i)
+    footF = (p["footF"][0] + 0.35 * (q["footF"][0] - p["footF"][0]),
+             p["footF"][1] + 0.35 * (q["footF"][1] - p["footF"][1]))
+    footB = (p["footB"][0] + 0.35 * (q["footB"][0] - p["footB"][0]),
+             p["footB"][1] + 0.35 * (q["footB"][1] - p["footB"][1]))
+    C.stick(c, p["hip"], footF, footB, p["handF"], p["handB"], h=H, facing=1,
+            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean, shadow=False,
             head_tilt=(-0.06, 0.04, -0.10)[i] * (1.0 + 0.4 * math.sin(t * 1.9 + i)),
             body=body, head_fill=(234, 230, 222))
     # the breath is visible: a small chest line that moves with the pull
@@ -235,7 +243,7 @@ def draw_bar(c, t):
         c.rect(px - 9.0, 120.0, 18.0, by - 120.0, fill=(84, 78, 68), outline=C.INK, width=3, r=6)
 
 
-def drift_sheet(c, t, speed=470.0, n=190, col=(78, 70, 60)):
+def drift_sheet(c, t, speed=470.0, n=155, col=(78, 70, 60)):
     """Dust moving across the whole frame at a constant rate: the baseline motion of the alley."""
     for k in range(n):
         y = 150.0 + S.h01("dy", k) * (GROUND - 180.0)

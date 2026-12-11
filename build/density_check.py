@@ -98,11 +98,23 @@ def text_metrics(log_path, duration_s):
     if not log_path or not Path(log_path).exists():
         return None, None
     data = json.loads(Path(log_path).read_text(encoding="utf-8"))
-    frames = data.get("frames", data if isinstance(data, list) else [])
+    if isinstance(data, dict):
+        frames = data.get("frames") or []
+    else:
+        frames = data if isinstance(data, list) else []
+    # The draw log build/layout_log.py writes is a list of frames, each with "items": every text
+    # item carries its box in pixels and its string. The old code read a "labels" key with an "h"
+    # field that this log never had, so label_scale was always None and the metric never ran.
     heights, chars = [], 0
     for fr in frames:
-        for lab in fr.get("labels", []):
+        items = fr.get("labels") or fr.get("items") or []
+        for lab in items:
+            box = lab.get("box")
+            if lab.get("kind") and lab.get("kind") != "text":
+                continue
             h = lab.get("h") or lab.get("height")
+            if not h and box and len(box) == 4:
+                h = float(box[3]) - float(box[1])
             if h:
                 heights.append(float(h))
             txt = lab.get("text") or ""

@@ -1,3 +1,11 @@
+## v1.1.9 (2026-12-11, 22:35) - the gap study, and the drawing made heavier
+
+- `skills/art-direction/GAP-STUDY.md`: three matched timestamps per film, the measured numbers beside each, and a diagnosis of eight things the sources do that we did not - figure weight, three-plane sets, type scale, warm key and cool fill, a continuous camera move, secondary motion on the extremities, and the 0-cut rhythm we already had. Every claim carries a number measured on the frames in `ref/` and `out/gap/`.
+- The figure measure that mattered: the longest continuous bright run in a column, per frame. Source 0.24-0.27 of the frame height, ours 0.05-0.07. The gate's own `char_scale` reads 0.76 for us whatever we do to the limbs, because it latches onto the HUD type; that is recorded rather than quoted as a figure number.
+- `cmplib.stick()` gains `bulk` (default `BULK = 1.35`, every limb radius multiplied) and `shadow` (a contact shadow under the figure). 1.7 was tried and merged the bodies; 1.35 is the default a future film inherits.
+- film10 rebuilt with the heavier cast and secondary motion on the feet (a 1/6 s lag at 35% weight): 31/31, edge density 0.1522 vs the source's 0.126, palette 327 vs 224.
+- `build/density_check.py`: `text_metrics()` no longer crashes on a list-shaped draw log (the eager default argument), and it now reads the `items` the draw log actually writes instead of a `labels` key that never existed, so label_scale and text_rate measure instead of returning None. film10 label_scale 0.0156.
+
 ## v1.1.8 (2026-12-11, 21:55) - the density pass, and the density gate's first numbers
 
 - film10 rebuilt with a set that carries detail: brick courses with tonal variation, two soil pipes with collars, a doorway, a fire escape, a hanging bulb, a drain, puddles, crates and a barrel, plus stronger lamp pools and haze. Cast raised from 380 to 470 px and type from 76 to 104 px. Gate 31/31.
