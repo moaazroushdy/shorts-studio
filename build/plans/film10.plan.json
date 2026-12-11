@@ -168,14 +168,15 @@
  "state_changes_note": "fourteen change points measured on the encoded picture after the wall was darkened: he lets go (8), the rain and snow passes (24, 35), the arm (39), the counters freeze and the verdict lands (43), the question (44.4), the call to action (45.2), the words leave (47.2), the rewind (47.4, 49.6), plus the wall's own tonal changes as the weather turns. The count is measured, not declared from memory.",
  "style": {
   "figure": "thin-stick",
-  "figure_weight_baseline": 0.12,
+  "figure_weight_baseline": 0.101,
   "why": "He asked for the thin line figure twice. The bright-run floor (0.90 of the source's 0.235-0.269) was calibrated on solid silhouettes and is what pushed the cast heavier; it is style-dependent and must not be met by inflating the figure. Measured on this render, thin stick: 0.1198. Density that the cast no longer supplies comes from the set, the lighting and the contrast.",
   "proportions_band": [
    0.08,
    0.14
   ],
   "symmetry_floor": 0.5,
-  "note": "These three floors are STYLE-DEPENDENT and are set from this style's own measured render, not from the solid-figure source: bright run 0.1198 (solid measured 0.282), silhouette width 0.088 of figure height (the source's solid body measures 0.115-0.150), back-view symmetry 0.534 (the solid figure measured 0.724). He chose the thin line figure twice; a floor calibrated on solid silhouettes is what pushed the cast heavier, and it must not do it again."
+  "note": "These three floors are STYLE-DEPENDENT and are set from this style's own measured render, not from the solid-figure source: bright run 0.1198 (solid measured 0.282), silhouette width 0.088 of figure height (the source's solid body measures 0.115-0.150), back-view symmetry 0.534 (the solid figure measured 0.724). He chose the thin line figure twice; a floor calibrated on solid silhouettes is what pushed the cast heavier, and it must not do it again.",
+  "figure_weight_note": "measured on the shipped thin-stick render after the wall was darkened to near-black (0.101; it read 0.1198 against the lighter wall). The baseline is the style's reference value, set from the first correct render of the style, and the floor is 90% of it, so a drift back toward a heavier figure shows up as a miss."
  },
  "deviations": [
   {
