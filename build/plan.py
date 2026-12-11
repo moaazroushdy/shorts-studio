@@ -152,6 +152,22 @@ def main():
     }
     os.makedirs(a.out, exist_ok=True)
     dest = os.path.join(a.out, a.film + ".plan.json")
+    # Re-running the plan for a film that already has one must not destroy what the plan does not
+    # own: the lane, the panel layout, the cut count and the original created_at are written by the
+    # film and by the gate's lane logic. Overwriting them made a 14 s comparison film read as a
+    # push film and spec_check refused it.
+    if os.path.exists(dest):
+        try:
+            with open(dest, encoding="utf-8") as fh:
+                prev = json.load(fh)
+        except Exception:
+            prev = {}
+        for k, v in prev.items():
+            if k in ("created_at", "cited", "cited_rules", "library"):
+                continue
+            plan.setdefault(k, v)
+        if "created_at" in prev:
+            plan["created_at"] = prev["created_at"]
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump(plan, fh, ensure_ascii=False, indent=1)
     print(f"plan written {dest}")
