@@ -155,13 +155,18 @@ def _non_slip_stride(hip_x, ground_y, dist, stride_len=148.0, lift=34.0):
 
 def _draw_dust_motes(c, t, y_top, y_bot, seed_tag):
     """Subtle drifting illuminated dust particles inside spotlight cones (alive frame-to-frame even during verdict holds)."""
-    for k in range(22):
-        bx = 160.0 + h01("mx", seed_tag, k) * 760.0
-        by = y_top + 60.0 + h01("my", seed_tag, k) * (y_bot - y_top - 120.0)
-        mx = bx + 26.0 * math.sin(t * (0.65 + 0.25 * h01("mf", seed_tag, k)) + k)
-        my = by - ((t * 14.0 + k * 23.0) % 70.0)
-        r = 2.0 + 1.8 * h01("mr", seed_tag, k)
-        c.circle(mx, my, r, fill=(195, 175, 140), outline=None)
+    # Dust in the beams: the sources this studio copies keep every hold alive with small continuous
+    # change that is not the subject moving - rain, snow, spray, ripples, a swaying bar. Dust in a
+    # spotlight is the equivalent here, and 22 motes of two pixels was not enough of it to keep a
+    # frame from going dead. 70 of them, larger, drifting faster, and each on its own slow sway.
+    for k in range(70):
+        bx = 120.0 + h01("mx", seed_tag, k) * 840.0
+        by = y_top + 40.0 + h01("my", seed_tag, k) * (y_bot - y_top - 80.0)
+        spd = 9.0 + 11.0 * h01("ms", seed_tag, k)
+        mx = bx + (26.0 + 20.0 * h01("mw", seed_tag, k)) * math.sin(t * (0.45 + 0.35 * h01("mf", seed_tag, k)) + k)
+        my = by - ((t * spd + k * 17.0) % (y_bot - y_top))
+        r = 2.2 + 3.0 * h01("mr", seed_tag, k)
+        c.circle(mx, my, r, fill=(200, 182, 148), outline=None)
 
 
 def _lean_base(u):
@@ -345,6 +350,12 @@ def draw_doer_panel(c, t, txt):
             gy = GROUND_T - 6.0 - 16.0 * h01("fd", j) - 22.0 * math.sin(math.pi * gp)
             c.circle(gx, gy, 4.0 * (1.0 - 0.5 * gp), fill=(206, 196, 178), outline=None)
 
+    # A stone that size never sits perfectly still under a man leaning on it: it settles a pixel and
+    # rocks a degree, continuously. Small, real, and it keeps the whole disc alive between beats.
+    settle_x = 1.3 * math.sin(t * 1.7) + 0.6 * math.sin(t * 3.9)
+    settle_rot = 0.9 * math.sin(t * 1.9 + 0.7)
+    stone_cx += settle_x
+    stone_rot += settle_rot
     c.shadow_oval(stone_cx, GROUND_T + 3, stone_sz * 0.48, ry=11, alpha=165)
     c.morph_stone(stone_cx, GROUND_T, stone_sz, stone_round, rot_deg=stone_rot,
                   seed="doer", tag="doer_stone", motion=stone_motion)
