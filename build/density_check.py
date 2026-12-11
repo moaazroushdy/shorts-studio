@@ -211,7 +211,13 @@ def main(argv=None):
         ap.error("--film and --source are required (or use --write-baseline)")
 
     base = load_baseline(a.baseline).get("sources", {}).get(a.source)
-    film = measure(a.film, a.log, a.duration)
+    # the draw log sits beside the render: a stranger should not have to know its name to get
+    # label_scale and text_rate measured instead of reported as None
+    log = a.log
+    if not log:
+        guess = str(Path(a.film).with_suffix("")) + ".labels.json"
+        log = guess if Path(guess).exists() else None
+    film = measure(a.film, log, a.duration)
     out = {"film": a.film, "source": a.source, "measured": film, "baseline": None, "checks": [], "verdict": ""}
 
     if not base:

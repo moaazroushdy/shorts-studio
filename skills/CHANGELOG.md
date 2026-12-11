@@ -1,3 +1,12 @@
+## v1.1.12 (2026-12-11, 23:08) - all three films on the solid body, and the floors moved into the tools
+
+- film12 moved to the solid body too: three films on one drawing engine. All three gate 31/31.
+- Contrast, measured not asserted: the bodies went up (film10 (251,249,246) and (229,225,217), film11 crew (228,224,216), film12 heads (250,252,254)) and a soft dark plate is composited behind each figure (`cmplib.scrim_behind`, cached per figure height) instead of washing the whole set. film11's cast is also 34% larger in frame (h 336 -> 450, boss 322 -> 418), which is what its short bright-run needed.
+- bright-run on the encoded films, panel-normalised: film10 0.3085, film11 0.2847, film12 0.3250, all above the 0.24 floor. As a share of the whole frame: 0.283, 0.142, 0.163.
+- The figure floor is now enforced rather than described: `density_check.BRIGHT_FLOOR = 0.24` on `bright_run_panel`, refused in `density_check` like the other density floors, and written into `skills/drawing-and-colour/SKILL.md` as a default a new film inherits.
+- Two stranger bugs found by running the pipeline from a fresh clone: `plan.py` rewrote a committed plan and dropped the `lane` it does not own, so a 14 s comparison film was then refused by the push floor; and `spec_check.py` had no lane fallback to the plan. Both fixed. `density_check` also finds the draw log beside the render now instead of reporting label_scale as None.
+- `skills/studio-standard/SKILL.md` renamed its five gates C1-C5, because the pipeline's `workflows/studio-pipeline/GATES.md` already uses G1-G4 for a different list.
+
 ## v1.1.11 (2026-12-11, 22:56) - the figure is a filled shape, and it now reads as long as the source
 
 - `cmplib.solid_figure()` replaces the capsule stack as the default body: a filled torso polygon, tapered limbs, a head circle, one outline drawn around the whole mass (all ink first, then all fills), the far side a shade darker, the arms keeping their own edge so a limb still reads against the mass, and a contact shadow under the feet. `stick(..., solid=True)` is the switch; `BULK` stays at 1.35 and is not the lever any more - a thicker capsule is still a capsule.
