@@ -21,9 +21,9 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | --- | --- |
 | ابدأ من هنا | 6 |
 | ١. الفكرة والنص | 6 |
-| ٢. الشكل | 7 |
+| ٢. الشكل | 10 |
 | ٣. الحركة | 1 |
-| ٤. البناء | 15 |
+| ٤. البناء | 16 |
 | ٥. المونتاج والصوت | 2 |
 | ٦. الحكم | 12 |
 | ٧. بعد الفيلم | 5 |
@@ -63,6 +63,9 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/cinematography/SKILL.md`](skills/cinematography/SKILL.md) | الكاميرا فين: ست طبقات لكل لقطة، الحجم، الزاوية، العدسة، حركة واحدة مقفولة، والثبات فى الآخر. |  | وقت كتابة اللقطات | **إلزامي** |
 | [`skills/lighting/SKILL.md`](skills/lighting/SKILL.md) | مفتاح واحد لكل مشهد مكتوب: الاتجاه، الارتفاع، النعومة، واللى يفضل غامق. |  | فريم فلات أو الشخصية مش منفصلة عن الخلفية | اختياري |
 | [`skills/colour-and-grade/SKILL.md`](skills/colour-and-grade/SKILL.md) | خمس ألوان كأدوار، قاعدة الأكسنت، تباين النص، وتدريج لكل فصل. |  | أول الفيلم أو الفريم طينى | اختياري |
+| [`skills/camera-angles/SKILL.md`](skills/camera-angles/SKILL.md) | اقرا زاوية الكاميرا من المصدر، اكتبها فى الخطة كأرقام، وارفض أى لقطة مش مطابقة. |  | قبل تخطيط اللقطة، أو لما الشكل يبقى غلط وهو أصله كاميرا | **إلزامي** |
+| [`skills/frame-layout/SKILL.md`](skills/frame-layout/SKILL.md) | حط العدادات والعناوين والحكم والنداء على قواعد مقاسة: نطاقات، مسافات، ومقاس يتظبط على العمود. |  | لما الخط يبقى صغير أو حاجتين يتلخبطوا | **إلزامي** |
+| [`build/frame_layout.py`](build/frame_layout.py) | حلّال التوزيع: أعمدة أو صفوف، ومقاسات تتظبط على العمود، وقياس التلخبط. |  | أى فيلم فيه كلام على الشاشة | **إلزامي** |
 
 ## ٣. الحركة
 
@@ -89,6 +92,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`build/specs/, build/plans/`](build/specs/) | مواصفة اللقطات وخطة كل فيلم، ونسخها المفحوصة اللى البوابة بتقارن بيها. |  | دايمًا قبل الرندر | **إلزامي** |
 | [`audio-library/`](audio-library/) | ٨ أصوات وبيد CC0، وaliases.json بيوصّل مسارات الإنتاج بيها عشان الكلون النضيف يرندر. |  | رندر بدون مكتبة إنتاج | اختياري |
 | [`fonts/`](fonts/) | خطوط نوتو عربى وDejaVu بتراخيصها. تشكيل العربى محتاج libraqm ومعاهم. |  | دايمًا | اختياري |
+| [`build/camera.py`](build/camera.py) | موديل الكاميرا الواحد: يقرا اللقطة من الخطة ويرجّع الصفوف، ويقيس نفس الحاجات من الفريم. |  | أى فيلم له بلوك كاميرا | **إلزامي** |
 
 ## ٥. المونتاج والصوت
 
@@ -160,6 +164,8 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | --- | --- | --- | --- |
 | `skills/studio-standard/SKILL.md` | workflows/studio-pipeline/GATES.md | كل واحد بيملك ليسته: studio-standard للسقف (C1-C5)، وGATES.md لللى بيتنفّذ (G0-G8) | كانوا بيتشاركوا حروف G، والـG4 كان يعنى الحرفة فى ملف وتدقيق الحركة فى التانى. studio-standard بقى بيرقّم معاييره C1-C5 وبيقولها، فالحرف بقى معناه واحد. |
 | `skills/creative-script/SKILL.md` | story-and-hook | creative-script للفكرة وصياغتها، وstory-and-hook للبنية والتوقيت | الاتنين بيوصفوا الفكرة فى سطر؛ creative-script شايلة قانون المصدر اللى الخطة والبوابة بيفرضوه، وstory-and-hook شايلة الإيقاع والبيتات. |
+| `skills/camera-angles/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses the angle and the move; camera-angles reads the source's angle, writes it as numbers and holds the render to them | a shot can be well chosen and still be drawn from the wrong side, which is what happened to film10 for three runs |
+| `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
 
 ## ثغرات معروفة
 

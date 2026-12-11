@@ -1,3 +1,39 @@
+## 2026-12-11 - the camera becomes a measurement, and the layout a solver
+
+**What changed and why.** film10 was side-on where its source is behind, drew its cast at 0.28 of
+frame height where the source's cast block is 0.42, and had three HUD columns that could not hold
+the label floor without colliding. The plan carried a framing number read off a cropped page
+screenshot, which inflated every vertical share by 1.265 and conflated the cast block with one
+figure; the next run was briefed to double a figure that was already the right size.
+
+- `build/camera.py` is now the one camera model. A plan's `camera.shots[]` block is read into rows
+  (bar, wall base, cast bottom, figure height, horizon) and a depth scale per lens, and the same
+  cues are measured back out of a finished frame. The renderer holds no camera numbers of its own.
+- `skills/camera-angles` carries the read-off method and the refusal: `evaluate.py` axis
+  `camera_angle` compares the measured cast top, cast bottom, figure height and back-view symmetry
+  against the plan and refuses a shot that does not match.
+- `skills/frame-layout` carries the placement rules and `build/frame_layout.py` the solver. The
+  three counter columns became a stacked leaderboard, because MOTIVATION at the 52 px label floor
+  measures 366 px and three of them are 1098 px across a 1080 px frame. Labels rose from a 30 px
+  glyph to 40 px (the 1/48 floor) and the numerals settled at 107 px, and `evaluate.py` axis
+  `layout_collision` now reads the draw log frame by frame and refuses text drawn over text.
+- `evaluate.py` axis `proportions` measures the body's silhouette width against the source's
+  (0.09-0.22 of figure height), so no bulk number can push the look heavier or thinner again.
+- `evaluate.py` axis `loop_closure` measures the last frame against the first. film10 now rewinds
+  over its last 2.2 s and lands exactly on frame 0: measured difference 0.0008, against a 0.020
+  tolerance. The call to action rides over the payoff in the film's own language and leaves before
+  the rewind, so the loop survives it.
+
+**film10_en, all ten axes clean**: figure_weight 0.282, set_density 0.117, palette 351,
+type_scale 0.0214, cut_rhythm 0, motion_energy 0.543, camera_angle (cast_top 0.425 = the plan's
+bar row, cast_bottom 0.827 against 0.825, figure 0.292 against 0.28, symmetry 0.724),
+proportions 0.108, loop_closure 0.0008, layout_collision 0.
+
+**Still short, said plainly.** The figures are the right size and the right angle now, but they
+are still drawn as outlined mannequins against a lit brick wall, where the source draws soft
+glowing silhouettes against near-black. The camera and the layout are measured; the look is not
+there yet.
+
 ## v1.1.12 (2026-12-11, 23:08) - all three films on the solid body, and the floors moved into the tools
 
 - film12 moved to the solid body too: three films on one drawing engine. All three gate 31/31.

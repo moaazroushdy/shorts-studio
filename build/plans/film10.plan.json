@@ -82,29 +82,87 @@
   "final_image": "Two men still hanging in the snow, one gone, and the counters saying which is which"
  },
  "camera": {
-  "read_from": "out/gap/MBghiGJ6Gso_t008.0.png, t020.0.png, t043.0.png (live watch page, 11 Dec)",
+  "read_from": "the source video's own pixels: the video element drawn to a canvas at 8.0, 20.0 and 43.0 s on 11 Dec 2026 (360x640), bright-pixel row profile; frames kept in out/gap/",
+  "correction_11_dec": {
+   "what_was_wrong": "the previous camera read carried figure_height_of_frame [0.538, 0.518, 0.590] against ours_now 0.28, and the next run was briefed to double the cast's size",
+   "why": "those numbers were read off a page screenshot cropped to 336x506 out of a 640-row frame, which inflates every vertical share by 640/506 = 1.265, and the share measured was the whole cast block, not one figure. 0.42 x 1.265 = 0.53.",
+   "re_measured": "cast block (hands on the bar to the lowest figure) 0.420; one hanging figure 0.280 at 43 s; bar row 0.425; wall base 0.716; lowest figure 0.825",
+   "what_this_changed": "our single hanging figure was already 0.28 of frame height, so the figure never needed to grow. What was wrong was where the bar sat (ours 0.344 of frame, source 0.425), that our cast stopped at the wall base instead of reaching into the foreground, and that the figure was drawn from a three-quarter view."
+  },
   "shots": [
    {
     "t": 0.0,
     "t_end": 50.0,
     "shots": 1,
     "azimuth": "behind",
-    "azimuth_evidence": "no facial features on any frame; the bar crosses in front of the torso, so the body is between camera and bar",
+    "azimuth_evidence": "the source's figures carry no facial features and no near-side highlight on any frame, and both hanging bodies are left-right symmetric about their own axis (measured mirror overlap 0.94 on the 43 s frame); a three-quarter view is not",
     "elevation": "eye",
-    "elevation_evidence": "the head reads round, not foreshortened, and the ground line sits at the figure's feet, not above or below the shoulders",
+    "elevation_evidence": "the ground line sits at the figure's feet and the head reads round, not foreshortened: a level camera, no tilt",
     "lens": "long",
-    "lens_evidence": "the bar and the figure compress with no visible convergence across a 0.52-0.59 frame-height subject",
+    "lens_evidence": "the wall's verticals do not converge across the frame and the foreground figure is only a little larger than the one on the bar; a wide lens would spread them",
     "camera_height": "hip height, static",
+    "camera_height_evidence": "the horizon the floor lines run to sits on the hanging figure's hip row",
     "framing": {
-     "figure_height_of_frame": [
-      0.538,
-      0.518,
-      0.59
-     ],
-     "ours_now": 0.28
+     "bar_row_of_frame": 0.425,
+     "ground_row_of_frame": 0.716,
+     "cast_bottom_row_of_frame": 0.825,
+     "figure_height_of_frame": 0.28,
+     "cast_height_of_frame": 0.4
     },
-    "note": "our render is side-on and draws the cast at 0.28 of frame height, half the source's; both are part of the angle fix"
+    "note": "the renderer reads this block through build/camera.py: the bar, the wall base, the cast bottom and the figure height are derived from it, and build/evaluate.py measures the same rows back out of the finished frames and refuses a shot that does not match"
    }
   ]
+ },
+ "beats": [
+  {
+   "t": 0.0,
+   "beat": "frame zero is already in motion: three bodies on the bar, three counters climbing, the bar dipping",
+   "kind": "hook"
+  },
+  {
+   "t": 8.0,
+   "beat": "the first lets go and walks out of the light into the foreground",
+   "kind": "turn"
+  },
+  {
+   "t": 24.0,
+   "beat": "the rain turns on and the two still hanging do not stop",
+   "kind": "escalation"
+  },
+  {
+   "t": 39.0,
+   "beat": "the third loses an arm and keeps pulling",
+   "kind": "escalation"
+  },
+  {
+   "t": 43.0,
+   "beat": "payoff: the counters freeze, two are still hanging, one went home at 8",
+   "kind": "payoff"
+  },
+  {
+   "t": 44.4,
+   "beat": "the question lands over the payoff",
+   "kind": "question"
+  },
+  {
+   "t": 45.2,
+   "beat": "call to action in the film's own language, riding over the payoff, never after it",
+   "kind": "cta"
+  },
+  {
+   "t": 47.2,
+   "beat": "every word leaves the frame",
+   "kind": "clear"
+  },
+  {
+   "t": 47.4,
+   "beat": "the film rewinds and lands exactly on frame 0, so a replay is continuous",
+   "kind": "loop"
+  }
+ ],
+ "loop": {
+  "closes_on": "frame 0",
+  "method": "tau_of(t): the scene is drawn on a story clock that rewinds from 47.4 s to 49.6 s and holds at 0.0 for the last 0.4 s, so the last frame is the first frame",
+  "measured_by": "build/evaluate.py axis loop_closure: mean absolute difference between the first and last frame, and between the first and last half second"
  }
 }

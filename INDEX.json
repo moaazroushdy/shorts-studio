@@ -1474,6 +1474,94 @@
     "what": "إشارة مش مكتبة: جدول ببيّن كل ملف مرجعى مشترك مكانه فين دلوقتى، ومالك واحد لكل قاعدة.",
     "when": "فاكر اسم ملف مرجعى ومش فاكر مين مالكه"
    }
+  },
+  {
+   "id": "camera-angles",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/camera-angles/SKILL.md",
+   "en": {
+    "what": "Read the camera angle off a source, write it into the plan as azimuth, elevation, lens, height and framing, and refuse a shot whose rendered frame does not match it.",
+    "inputs": "the source film's frames",
+    "outputs": "a camera block in the plan, and a measured camera_angle verdict",
+    "when": "before a shot is planned, or when the figures look wrong in a way that is really the camera",
+    "not": "for the story, the look, or the lens language"
+   },
+   "ar": {
+    "what": "اقرا زاوية الكاميرا من المصدر، اكتبها فى الخطة كأرقام، وارفض أى لقطة مش مطابقة.",
+    "when": "قبل تخطيط اللقطة، أو لما الشكل يبقى غلط وهو أصله كاميرا"
+   },
+   "overlaps": [
+    {
+     "with": "skills/cinematography/SKILL.md",
+     "winner": "cinematography chooses the angle and the move; camera-angles reads the source's angle, writes it as numbers and holds the render to them",
+     "why": "a shot can be well chosen and still be drawn from the wrong side, which is what happened to film10 for three runs"
+    }
+   ]
+  },
+  {
+   "id": "frame-layout",
+   "stage": "look",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/frame-layout/SKILL.md",
+   "en": {
+    "what": "Place the counters, labels, verdict and call to action on measured rules: bands, gutters, fit-to-column, and a collision check on the draw log.",
+    "inputs": "the film's words and the camera's bands",
+    "outputs": "a layout that cannot overlap, and a layout_collision verdict",
+    "when": "when type is small, two texts collide, or a call to action is being added",
+    "not": "for the words themselves or the typeface"
+   },
+   "ar": {
+    "what": "حط العدادات والعناوين والحكم والنداء على قواعد مقاسة: نطاقات، مسافات، ومقاس يتظبط على العمود.",
+    "when": "لما الخط يبقى صغير أو حاجتين يتلخبطوا"
+   },
+   "overlaps": [
+    {
+     "with": "skills/drawing-and-colour/SKILL.md",
+     "winner": "drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get",
+     "why": "type scale and body weight were being traded against each other with no rule to arbitrate"
+    }
+   ]
+  },
+  {
+   "id": "build-camera-py",
+   "stage": "build",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/camera.py",
+   "en": {
+    "what": "The one camera model: reads the plan's shot and returns the rows the renderer draws from, and measures the same cues back out of a finished frame.",
+    "inputs": "the plan's camera block, a frame",
+    "outputs": "bar/ground/cast rows, figure height, depth scale; measured cues",
+    "when": "every film with a camera block, and every check that measures one",
+    "not": "for choosing the angle"
+   },
+   "ar": {
+    "what": "موديل الكاميرا الواحد: يقرا اللقطة من الخطة ويرجّع الصفوف، ويقيس نفس الحاجات من الفريم.",
+    "when": "أى فيلم له بلوك كاميرا"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "build-frame-layout-py",
+   "stage": "look",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/frame_layout.py",
+   "en": {
+    "what": "The layout solver: equal columns or a stacked leaderboard, text fitted to its column above the type floors, and the box-collision measure the check uses.",
+    "inputs": "the texts, the band, the floors",
+    "outputs": "boxes and sizes that cannot collide",
+    "when": "any film with on-screen type",
+    "not": "for the words"
+   },
+   "ar": {
+    "what": "حلّال التوزيع: أعمدة أو صفوف، ومقاسات تتظبط على العمود، وقياس التلخبط.",
+    "when": "أى فيلم فيه كلام على الشاشة"
+   },
+   "overlaps": []
   }
  ],
  "gaps": [

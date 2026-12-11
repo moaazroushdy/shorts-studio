@@ -21,9 +21,9 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | --- | --- |
 | Start here | 6 |
 | 1. The idea and the script | 6 |
-| 2. The look | 7 |
+| 2. The look | 10 |
 | 3. The motion | 1 |
-| 4. The build | 15 |
+| 4. The build | 16 |
 | 5. The cut and the sound | 2 |
 | 6. The verdict | 12 |
 | 7. After the film | 5 |
@@ -63,6 +63,9 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/cinematography/SKILL.md`](skills/cinematography/SKILL.md) | Where the camera stands: the six layers of a shot, size, angle, lens feel, one sealed move, and the hold at the end. | the beats → a shot list with a start and end frame per shot | writing a shot list, or a shot looks flat or confusing. **Not** for: the story or the look | **mandatory** |
 | [`skills/lighting/SKILL.md`](skills/lighting/SKILL.md) | One key per scene written down: direction, height, softness, what stays dark, the separation rule and the light change at the turn. | the set → a lighting note per scene | a frame is flat or the subject does not separate from the background. **Not** for: choosing colours (colour-and-grade) | optional |
 | [`skills/colour-and-grade/SKILL.md`](skills/colour-and-grade/SKILL.md) | Five colours as roles, the accent rule, text contrast, and the per-act grade. | the palette roles → a grade that reads on a phone | at the start of a film, or a frame is muddy or garish. **Not** for: what is lit (lighting) | optional |
+| [`skills/camera-angles/SKILL.md`](skills/camera-angles/SKILL.md) | Read the camera angle off a source, write it into the plan as azimuth, elevation, lens, height and framing, and refuse a shot whose rendered frame does not match it. | the source film's frames → a camera block in the plan, and a measured camera_angle verdict | before a shot is planned, or when the figures look wrong in a way that is really the camera. **Not** for: the story, the look, or the lens language | **mandatory** |
+| [`skills/frame-layout/SKILL.md`](skills/frame-layout/SKILL.md) | Place the counters, labels, verdict and call to action on measured rules: bands, gutters, fit-to-column, and a collision check on the draw log. | the film's words and the camera's bands → a layout that cannot overlap, and a layout_collision verdict | when type is small, two texts collide, or a call to action is being added. **Not** for: the words themselves or the typeface | **mandatory** |
+| [`build/frame_layout.py`](build/frame_layout.py) | The layout solver: equal columns or a stacked leaderboard, text fitted to its column above the type floors, and the box-collision measure the check uses. | the texts, the band, the floors → boxes and sizes that cannot collide | any film with on-screen type. **Not** for: the words | **mandatory** |
 
 ## 3. The motion
 
@@ -89,6 +92,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`build/specs/, build/plans/`](build/specs/) | The shot spec and the plan per film, plus the checked copies the gate compares against. | plan.py, spec authoring → the contract a render is held to | always, before a render. **Not** for: hand-edited after a render: re-run the step | **mandatory** |
 | [`audio-library/`](audio-library/) | Eight starter sounds and a bed, CC0, generated for this repo, plus aliases.json mapping production paths onto them so a fresh clone renders. | none → sound a new clone can use | rendering without a production library. **Not** for: the production mix: point STUDIO_AUDIO_LIB at the real library | optional |
 | [`fonts/`](fonts/) | Noto Sans Arabic Black/Bold/Regular and DejaVu Sans Bold, with their licence texts. Arabic shaping needs libraqm plus these. | none → type that shapes Arabic correctly | always. **Not** for: to add a fourth family: one family, two weights is the rule | optional |
+| [`build/camera.py`](build/camera.py) | The one camera model: reads the plan's shot and returns the rows the renderer draws from, and measures the same cues back out of a finished frame. | the plan's camera block, a frame → bar/ground/cast rows, figure height, depth scale; measured cues | every film with a camera block, and every check that measures one. **Not** for: choosing the angle | **mandatory** |
 
 ## 5. The cut and the sound
 
@@ -160,6 +164,8 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | --- | --- | --- | --- |
 | `skills/studio-standard/SKILL.md` | workflows/studio-pipeline/GATES.md | each owns its own list: studio-standard for the bar (C1-C5), GATES.md for what runs (G0-G8) | they used to share the letters G1-G5, and G4 meant Craft in one file and motion QA in the other. studio-standard now numbers its craft standards C1-C5 and says so, so a letter means one thing. |
 | `skills/creative-script/SKILL.md` | story-and-hook | creative-script for the premise and the wording, story-and-hook for structure and timing | both describe the one-line idea; creative-script carries the source law that the plan and the gate enforce, story-and-hook carries the beats |
+| `skills/camera-angles/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses the angle and the move; camera-angles reads the source's angle, writes it as numbers and holds the render to them | a shot can be well chosen and still be drawn from the wrong side, which is what happened to film10 for three runs |
+| `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
 
 ## Known gaps
 

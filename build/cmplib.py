@@ -28,6 +28,7 @@ WATER = (58, 108, 140)
 def _vgrad(size, top, bottom, y0, y1):
     """A vertical gradient block, returned as an RGB image of the full frame size."""
     w, h = size
+    y0, y1 = int(round(y0)), int(round(y1))     # a ground row can be a measured float
     img = Image.new("RGB", (w, h), top)
     d = ImageDraw.Draw(img)
     span = max(1, y1 - y0)
@@ -51,7 +52,7 @@ def stage(panels, sky, floor, lamps=(), haze=None, bg=(10, 10, 13)):
     base = _vgrad((W, H), sky[0], sky[1], 0, H)
     d = ImageDraw.Draw(base)
     for pan in panels:
-        fy0, fy1 = pan["ground_y"], pan["y1"]
+        fy0, fy1 = int(round(pan["ground_y"])), int(round(pan["y1"]))
         fl = _vgrad((W, H), floor[0], floor[1], fy0, fy1)
         base.paste(fl.crop((0, fy0, W, fy1)), (0, fy0))
         d = ImageDraw.Draw(base)
@@ -59,6 +60,7 @@ def stage(panels, sky, floor, lamps=(), haze=None, bg=(10, 10, 13)):
         d.line([(0, fy0 + 3), (W, fy0 + 3)], fill=pan.get("edge2", (46, 40, 32)), width=2)
     if haze:
         y0, y1, col, alpha = haze
+        y0, y1 = int(round(y0)), int(round(y1))
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(lay).rectangle([0, y0, W, y1], fill=col + (alpha,))
         lay = lay.filter(ImageFilter.GaussianBlur(26))
@@ -248,8 +250,30 @@ def scrim_behind(c, cx, cy, hpx):
     c.d = ImageDraw.Draw(c.img)
 
 
+def _arm_bow(root, hand, centre_x, bend=0.10):
+    """The elbow of a nearly straight arm, bowed a little away from the body.
+
+    A hanging arm is almost a straight line from the shoulder to the bar; the 2-bone IK's
+    law-of-cosines solution puts the elbow wherever the two lengths meet, which on a hang reads
+    as a right angle. A small bow outward is what the source frames show.
+    """
+    dx, dy = hand[0] - root[0], hand[1] - root[1]
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L, dx / L
+    if nx * (root[0] - centre_x) < 0:
+        nx, ny = -nx, -ny
+    return (0.5 * (root[0] + hand[0]) + nx * bend * L,
+            0.5 * (root[1] + hand[1]) + ny * bend * L)
+
+
+def _ellipse_pts(cx, cy, rx, ry, n=28):
+    return [(cx + rx * math.cos(2.0 * math.pi * i / n), cy + ry * math.sin(2.0 * math.pi * i / n))
+            for i in range(n)]
+
+
 def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, footB,
-                 kneeF, kneeB, h, body, ink, head_fill, light=(-0.25, -0.95), scrim=False):
+                 kneeF, kneeB, h, body, ink, head_fill, light=(-0.25, -0.95), scrim=False,
+                 view="three-quarter"):
     """The body as ONE filled mass.
 
     Drawn in three passes - every shape's ink, then every shape's fill, then the light - so the only
@@ -268,13 +292,18 @@ def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, fo
     # 400 px body), the torso 0.115 at the hip and 0.150 at the shoulder. The earlier 0.070/0.056
     # radii were 2.3x the source's width and read as fat bodies; the bright-run floor is vertical
     # continuity and does not need that width.
+    behind = str(view).lower() == "behind"
+    # the arms hang off the OUTER edge of the shoulder girdle on a back view. From the centre they
+    # cross over the head and the figure reads as a column with two handles.
+    rootF = (shoulder[0] + 0.105 * h, shoulder[1] + 0.014 * h) if behind else shoulder
+    rootB = (shoulder[0] - 0.105 * h, shoulder[1] + 0.014 * h) if behind else shoulder
     legs = ((hip, kneeB, 0.032 * h, 0.026 * h), (kneeB, footB, 0.026 * h, 0.019 * h),
             (hip, kneeF, 0.032 * h, 0.026 * h), (kneeF, footF, 0.026 * h, 0.019 * h))
-    arms = ((shoulder, elbowB, 0.026 * h, 0.021 * h), (elbowB, handB, 0.020 * h, 0.015 * h),
-            (shoulder, elbowF, 0.026 * h, 0.021 * h), (elbowF, handF, 0.020 * h, 0.015 * h))
+    arms = ((rootB, elbowB, 0.026 * h, 0.021 * h), (elbowB, handB, 0.020 * h, 0.015 * h),
+            (rootF, elbowF, 0.026 * h, 0.021 * h), (elbowF, handF, 0.020 * h, 0.015 * h))
     rx_h, rx_s = 0.058 * h, 0.075 * h
     neck = (lerp(shoulder[0], head[0], 0.55), lerp(shoulder[1], head[1], 0.55))
-    head_r = h / 9.0
+    head_r = h / 9.8
     ph = c.cam.p(*head)
     R = c.cam.l(head_r)
     ow = max(2.0, c.cam.l(3.4))
@@ -282,7 +311,12 @@ def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, fo
     for a, b, ra, rb in legs:
         _limb_ink(c, a, b, ra, rb, ink, 3.2)
     _torso_ink(c, hip, shoulder, rx_h, rx_s, ink, 3.2)
-    _limb_ink(c, shoulder, neck, 0.050 * h, 0.046 * h, ink, 3.0)
+    if behind:
+        # the girdle is what makes a back read as a back: shoulders wider than the hips, carrying
+        # the arms at their outer edge. Measured 0.21-0.28 of figure height on the source frames.
+        girdle = _ellipse_pts(shoulder[0], shoulder[1] - 0.012 * h, 0.132 * h, 0.056 * h)
+        c.poly(girdle, fill=ink)
+    _limb_ink(c, shoulder, neck, 0.056 * h, 0.050 * h, ink, 3.0)
     c.d.ellipse([ph[0] - R - ow, ph[1] - R - ow, ph[0] + R + ow, ph[1] + R + ow], fill=ink)
     # pass 2: the mass's fills, far leg a shade darker, no internal ink
     for a, b, ra, rb in legs[:2]:
@@ -290,7 +324,9 @@ def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, fo
     for a, b, ra, rb in legs[2:]:
         _limb_fill(c, a, b, ra, rb, body)
     _torso_fill(c, hip, shoulder, rx_h, rx_s, body)
-    _limb_fill(c, shoulder, neck, 0.050 * h, 0.046 * h, body)
+    if behind:
+        c.poly(_ellipse_pts(shoulder[0], shoulder[1] - 0.012 * h, 0.132 * h, 0.056 * h), fill=body)
+    _limb_fill(c, shoulder, neck, 0.056 * h, 0.050 * h, body)
     c.d.ellipse([ph[0] - R, ph[1] - R, ph[0] + R, ph[1] + R], fill=head_fill)
     # pass 3: arms keep their own edge so a limb still reads as a limb against the mass
     for a, b, ra, rb in arms[:2]:
@@ -301,10 +337,12 @@ def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, fo
         _limb_fill(c, a, b, ra, rb, tone_arm)
     # pass 3: one lit strip down the near side, and the head's highlight
     sx, sy = light[0] * rx_s * 0.40, light[1] * rx_s * 0.40
-    c.poly([(hip[0] + sx - 8, hip[1] + sy), (shoulder[0] + sx - 8, shoulder[1] + sy),
-            (shoulder[0] + sx + rx_s * 0.20 - 8, shoulder[1] + sy), (hip[0] + sx + rx_h * 0.20 - 8, hip[1] + sy)],
-           fill=tone_hi)
-    c.d.ellipse([ph[0] - R * 0.62 - R * 0.12, ph[1] - R * 0.74, ph[0] + R * 0.12, ph[1] - R * 0.22], fill=tone_hi)
+    off = 0.0 if behind else -8.0          # a back view has no near side to light from
+    c.poly([(hip[0] + sx + off, hip[1] + sy), (shoulder[0] + sx + off, shoulder[1] + sy),
+            (shoulder[0] + sx + rx_s * 0.20 + off, shoulder[1] + sy),
+            (hip[0] + sx + rx_h * 0.20 + off, hip[1] + sy)], fill=tone_hi)
+    c.d.ellipse([ph[0] - R * 0.62 - R * 0.12 + (0.0 if behind else 0.0), ph[1] - R * 0.74,
+                 ph[0] + R * 0.12, ph[1] - R * 0.22], fill=tone_hi)
 
 
 # ---------------------------------------------------------------- cast
@@ -320,7 +358,7 @@ BULK = 1.35
 def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
           actor_id=None, mode="stand", lean=0.0, head_tilt=0.0, ink=INK,
           body=BONE, head_fill=(238, 234, 226), pin=None, arm_light=(-0.25, -0.95),
-          bulk=BULK, shadow=False, solid=False, scrim=False):
+          bulk=BULK, shadow=False, solid=False, scrim=False, view="three-quarter"):
     """A faceless rounded stickman, 4.5 heads tall, dark outline, capsule limbs.
 
     Joints in, joints out: the caller owns the choreography, the IK owns the knees and
@@ -338,8 +376,16 @@ def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
 
     kneeB, endFB = S.solve_knee_ik(hip, footB, thigh, shin, facing=facing, ground_y=ground_y)
     kneeF, endFF = S.solve_knee_ik(hip, footF, thigh, shin, facing=facing, ground_y=ground_y)
-    elB, endHB = S.solve_elbow_ik(shoulder, handB, upper, fore, facing=facing)
-    elF, endHF = S.solve_elbow_ik(shoulder, handF, upper, fore, facing=facing)
+    _behind = str(view).lower() == "behind"
+    _rootB = (shoulder[0] - 0.105 * h, shoulder[1] + 0.014 * h) if _behind else shoulder
+    _rootF = (shoulder[0] + 0.105 * h, shoulder[1] + 0.014 * h) if _behind else shoulder
+    if _behind:
+        elB = _arm_bow(_rootB, handB, shoulder[0])
+        elF = _arm_bow(_rootF, handF, shoulder[0])
+        endHB, endHF = handB, handF
+    else:
+        elB, endHB = S.solve_elbow_ik(_rootB, handB, upper, fore, facing=facing)
+        elF, endHF = S.solve_elbow_ik(_rootF, handF, upper, fore, facing=facing)
 
     if solid:
         if shadow and ground_y is not None:
@@ -351,7 +397,7 @@ def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
                 c.img.paste(sp.resize((w, hgt), Image.LANCZOS), (int(pc[0] - w / 2), int(pc[1] - hgt / 2)), sp.resize((w, hgt), Image.LANCZOS))
                 c.d = ImageDraw.Draw(c.img)
         solid_figure(c, hip, shoulder, head, endHF, endHB, elF, elB, endFF, endFB,
-                     kneeF, kneeB, h, body, ink, head_fill, light=arm_light, scrim=scrim)
+                     kneeF, kneeB, h, body, ink, head_fill, light=arm_light, scrim=scrim, view=view)
         if actor_id and ground_y is not None and hasattr(c, "log_kinematics"):
             c.log_kinematics(actor_id, {
                 "ground_y": ground_y, "mode": mode, "max_leg": thigh + shin,

@@ -17,16 +17,36 @@ import re
 import subprocess
 import sys
 
+import json
 import studio as S
 import audio as A
 import motion_qa
 import cmplib as C
+import camera as CAM
+import frame_layout as FL
 from studio import W, H, lerp, seg, ease_io, ease_out, clamp, smooth
+
+FRAME_H = H
+
+# The shot is the plan's, not this file's: the camera block carries the angle read off the
+# source frames and the framing measured there, and build/camera.py turns it into rows. A film
+# that hardcodes where the bar sits is a film whose camera can drift without anyone noticing.
+PLAN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plans", "film10.plan.json")
+try:
+    with open(PLAN_PATH, "r", encoding="utf-8") as _fh:
+        SHOT = CAM.shot_for(json.load(_fh))
+except Exception:
+    SHOT = CAM.Shot({})
 
 DUR = 50.0
 FPS = 30
-GROUND = 1330
-BAR_Y = 660
+GROUND = SHOT.ground_y        # 1374.7 - the wall base, 0.716 of frame height (source: 0.716)
+BAR_Y = SHOT.bar_y            # 816.0 - the row the hands hold, 0.425 (source: 0.425)
+CAST_BOTTOM = SHOT.cast_bottom_y   # 1584.0 - the lowest figure, in the foreground (source: 0.825)
+HORIZON = SHOT.horizon_y      # 977 - a level camera at hip height puts the horizon on the hip row
+LOOP_START = 47.4             # the rewind begins: the film returns to frame 0 and starts again
+LOOP_END = 49.6               # ...and lands exactly on it, so the last frame IS frame 0
+LANG = "en"
 PAYOFF_T = 43.0          # 86.0% of the runtime
 COUNTER_END = 43.0       # the counters reach their last state at the payoff, then hold
 QUIT_T = 8.0             # the one who quits at 8
@@ -50,7 +70,7 @@ SND = dict(
 )
 
 BASE = C.stage(
-    panels=[dict(y0=0, y1=H, ground_y=GROUND, edge=(122, 96, 62), edge2=(58, 46, 30))],
+    panels=[dict(y0=0, y1=FRAME_H, ground_y=GROUND, edge=(122, 96, 62), edge2=(58, 46, 30))],
     sky=((9, 9, 13), (36, 31, 34)),
     floor=((46, 41, 38), (17, 15, 15)),
     haze=(GROUND - 300, GROUND + 30, (140, 108, 64), 46),
@@ -66,21 +86,21 @@ BASE = C.stage(
 # spill, a fire escape, a hanging bulb, a drain, puddles and props that sit still. The source's
 # stage is dense; a flat black wall behind the figures was the first thing the comparison showed.
 _bd = S.ImageDraw.Draw(BASE)
-for _y in range(40, GROUND, 76):
-    _bd.line([(0, _y), (W, _y)], fill=(30, 26, 27), width=3)
+for _y in range(40, int(GROUND), 76):
+    _bd.line([(0, _y), (W, _y)], fill=(22, 20, 20), width=2)
     _off = 38 if (_y // 76) % 2 else 0
     for _x in range(_off, W, 76):
-        _bd.line([(_x, _y), (_x, _y + 76)], fill=(28, 24, 25), width=3)
+        _bd.line([(_x, _y), (_x, _y + 76)], fill=(21, 19, 19), width=2)
         _t = S.h01("brick", _x, _y)
-        if _t > 0.62:
+        if _t > 0.74:
             _bd.rectangle([_x + 4, _y + 4, _x + 68, _y + 68],
-                          fill=(38 + int(10 * _t), 32 + int(8 * _t), 30 + int(6 * _t)))
+                          fill=(16 + int(5 * _t), 14 + int(4 * _t), 14 + int(3 * _t)))
 
 # two soil pipes running the full height, with collars
 for _px, _w in ((96.0, 26), (1004.0, 22)):
     _bd.rectangle([_px - _w // 2, 60, _px + _w // 2, GROUND], fill=(58, 54, 50))
     _bd.rectangle([_px - _w // 2, 60, _px + _w // 2, GROUND], outline=(24, 22, 22), width=3)
-    for _cy in range(140, GROUND - 40, 210):
+    for _cy in range(140, int(GROUND) - 40, 210):
         _bd.rectangle([_px - _w // 2 - 6, _cy, _px + _w // 2 + 6, _cy + 20], fill=(72, 68, 62),
                       outline=(26, 24, 24), width=2)
 
@@ -101,11 +121,20 @@ for _py in (470, 900):
 for _k in range(14):
     _bd.line([(1006, 486 + _k * 30), (1046, 486 + _k * 30)], fill=(70, 66, 60), width=4)
 
-# the floor: kerb, drain, puddles, loose stones
-_bd.rectangle([0, GROUND + 6, W, H], fill=(26, 24, 23))
-for _k in range(-40, W + 40, 38):
-    _bd.line([(_k, GROUND + 16), (_k + 120, H)], fill=(58, 58, 62), width=2)
-    _bd.line([(_k, H), (_k + 120, GROUND + 16)], fill=(58, 58, 62), width=2)
+# the floor: kerb, drain, puddles, loose stones. Every line that runs away from the camera meets
+# at the camera's own horizon (a level camera at hip height, HORIZON), and the cross lines crowd
+# towards the wall base as they recede. The old diamond grid was wallpaper: it had no vanishing
+# point, so the ground read as a pattern rather than as ground the figures stand on.
+_bd.rectangle([0, GROUND + 6, W, FRAME_H], fill=(26, 24, 23))
+_vt = (GROUND + 6 - HORIZON) / (FRAME_H - HORIZON)
+for _x in range(-900, W + 900, 110):
+    _x0 = W / 2 + _vt * (_x - W / 2)
+    _bd.line([(_x0, GROUND + 6), (_x, FRAME_H)], fill=(52, 52, 56), width=2)
+_y, _step = GROUND + 14.0, 7.0
+while _y < FRAME_H:
+    _bd.line([(0, _y), (W, _y)], fill=(44, 44, 48), width=2)
+    _step *= 1.24
+    _y += _step
 _bd.line([(0, GROUND + 6), (W, GROUND + 6)], fill=(108, 96, 76), width=5)
 _bd.line([(150, 60), (150, 560)], fill=(40, 38, 34), width=3)
 _bd.ellipse([128, 556, 172, 600], fill=(250, 226, 160), outline=(28, 26, 24), width=3)
@@ -113,12 +142,12 @@ _bd.ellipse([132, 560, 168, 592], fill=(255, 244, 208))
 _bd.rectangle([430, GROUND + 22, 640, GROUND + 62], fill=(40, 40, 42), outline=(84, 80, 72), width=3)
 for _k in range(6):
     _bd.line([(444 + _k * 32, GROUND + 26), (444 + _k * 32, GROUND + 58)], fill=(78, 76, 70), width=4)
-for _cx, _cy, _rx in ((250, GROUND + 120, 150), (700, GROUND + 250, 200), (960, GROUND + 400, 130)):
+for _cx, _cy, _rx in ((250, GROUND + 90, 150), (700, GROUND + 210, 200), (960, GROUND + 350, 130)):
     _bd.ellipse([_cx - _rx, _cy - _rx * 0.26, _cx + _rx, _cy + _rx * 0.26], fill=(30, 32, 35))
     _bd.ellipse([_cx - _rx * 0.6, _cy - _rx * 0.12, _cx + _rx * 0.2, _cy + _rx * 0.04], fill=(38, 42, 46))
 for _k in range(70):
     _sx = S.h01("st", _k) * W
-    _sy = GROUND + 24 + S.h01("sy", _k) * (H - GROUND - 60)
+    _sy = GROUND + 24 + S.h01("sy", _k) * (FRAME_H - GROUND - 60)
     _sr = 3 + 5 * S.h01("sr", _k)
     _bd.ellipse([_sx - _sr, _sy - _sr * 0.6, _sx + _sr, _sy + _sr * 0.6],
                 fill=(44, 42, 40) if _k % 3 else (34, 33, 32))
@@ -158,7 +187,8 @@ def reps_obs(t):
     return int(round(1 + 999 * (0.35 * u + 0.65 * u * u)))
 
 
-H = 528.0
+H = SHOT.figure_h            # 537.6 - one hanging figure, 0.28 of frame height (source: 0.28)
+ARM = 0.21 * H               # hands this far either side of the body: 0.42 h apart, the source's span
 
 
 def _hang(t, i):
@@ -172,18 +202,25 @@ def _hang(t, i):
     sway = 5.2 * math.sin(t * 1.6 + i * 2.0) + 1.8 * math.sin(t * 2.9 + i)
     hip = (x + sway, hip_y)
     hand_y = by + 5.0
-    handF = (x + 70.0, hand_y)
-    handB = (x - 70.0, hand_y)
+    handF = (x + ARM, hand_y)
+    handB = (x - ARM, hand_y)
     swing = 9.0 * math.sin(t * 2.3 + i * 1.7)
-    footF = (x + 7.0 + swing * 0.3, hip_y + 252.0 - 8.0 * up)
-    footB = (x - 7.0 + swing * 0.2, hip_y + 256.0 - 6.0 * up)
+    footF = (x + 0.085 * H + swing * 0.3, hip_y + 0.465 * H - 8.0 * up)
+    footB = (x - 0.085 * H + swing * 0.2, hip_y + 0.475 * H - 6.0 * up)
     if i == 2 and t >= ARM_T:
         handB = (x - 4.0, hip_y - 0.30 * H + 14.0)
     return dict(x=x, hip=hip, handF=handF, handB=handB, footF=footF, footB=footB, mode="react")
 
 
 def quitter(t):
-    """The one who quits at 8: he lets go, lands, walks away and sits down."""
+    """The one who quits at 8: he lets go, lands, walks out of the light into the foreground and
+    sits with his back to the bar.
+
+    He walks towards the camera, so the ground he walks on drops down the frame and the plan's
+    long lens makes him a little bigger as he comes - that is the depth cue the shot asks for,
+    and it is also the story: he leaves the group's plane, not just the group.
+    """
+    hs = H * SHOT.depth_scale(220.0 * clamp(seg(t, 9.0, 15.0)))
     if t < QUIT_T:
         return _hang(t, 0)
     if t < 9.0:
@@ -194,25 +231,31 @@ def quitter(t):
         return dict(x=232.0, hip=hip, handF=(hip[0] + 46.0, hip_y - 40.0 + 48.0 * u),
                     handB=(hip[0] - 46.0, hip_y - 40.0 + 48.0 * u),
                     footF=(hip[0] + 16.0, hip_y + 250.0), footB=(hip[0] - 16.0, hip_y + 254.0),
-                    mode="react")
-    if t < 14.6:
-        u = ease_io(seg(t, 9.0, 14.6))
-        x = lerp(232.0, 952.0, u)
-        travel = x - 232.0
-        fF, fB = C.gait(travel / 150.0, stride=142.0, lift=30.0)
-        bob = -7.0 * abs(math.sin(math.pi * travel / 150.0))
-        hip_y = GROUND - 0.455 * H + bob
+                    mode="react", h=H)
+    if t < 15.0:
+        u = ease_io(seg(t, 9.0, 15.0))
+        x = lerp(232.0, 150.0, u)
+        gy = lerp(GROUND, CAST_BOTTOM, u)
+        fF, fB = C.gait(t / 1.05, stride=0.26 * hs, lift=0.05 * hs)
+        bob = -0.013 * hs * abs(math.sin(math.pi * t / 1.05))
+        hip_y = gy - 0.455 * hs + bob
         hip = (x, hip_y)
-        return dict(x=x, hip=hip, handF=(x + 44.0, hip_y - 96.0 + 7.0 * math.sin(t * 3.4)),
-                    handB=(x - 38.0, hip_y - 66.0 - 7.0 * math.sin(t * 3.1)),
-                    footF=(x + fF[0], GROUND + fF[1]), footB=(x + fB[0], GROUND + fB[1]),
-                    mode="walk")
-    # sitting against the fence, head down, still breathing: he is not coming back up
-    br = 4.2 * math.sin(t * 2.0) + 1.6 * math.sin(t * 3.3)
-    x = 952.0 + 3.0 * math.sin(t * 1.3)
-    hip = (x, GROUND - 124.0 + br * 0.4)
-    return dict(x=x, hip=hip, handF=(x + 96.0, GROUND - 166.0), handB=(x + 64.0, GROUND - 154.0),
-                footF=(x + 96.0, GROUND - 6.0), footB=(x + 72.0, GROUND - 4.0), mode="react")
+        return dict(x=x, hip=hip,
+                    handF=(x + 0.085 * hs, hip_y - 0.18 * hs + 0.013 * hs * math.sin(t * 3.4)),
+                    handB=(x - 0.072 * hs, hip_y - 0.125 * hs - 0.013 * hs * math.sin(t * 3.1)),
+                    footF=(x + fF[0], gy + fF[1]), footB=(x + fB[0], gy + fB[1]),
+                    mode="walk", h=hs)
+    # sitting in the foreground, below the wall base, head down, still breathing: he is not
+    # coming back up, and the cast now reaches 0.825 of frame height the way the source's does
+    br = 0.008 * hs * math.sin(t * 2.0) + 0.003 * hs * math.sin(t * 3.3)
+    x = 150.0 + 0.006 * hs * math.sin(t * 1.3)
+    hip = (x, CAST_BOTTOM - 0.175 * hs + br * 0.4)
+    return dict(x=x, hip=hip,
+                handF=(x + 0.135 * hs, CAST_BOTTOM - 0.215 * hs + br * 0.3),
+                handB=(x + 0.105 * hs, CAST_BOTTOM - 0.205 * hs + br * 0.3),
+                footF=(x + 0.145 * hs, CAST_BOTTOM - 0.006 * hs),
+                footB=(x + 0.100 * hs, CAST_BOTTOM - 0.004 * hs),
+                mode="react", h=hs)
 
 
 def draw_figure(c, t, i):
@@ -227,8 +270,9 @@ def draw_figure(c, t, i):
              p["footF"][1] + 0.35 * (q["footF"][1] - p["footF"][1]))
     footB = (p["footB"][0] + 0.35 * (q["footB"][0] - p["footB"][0]),
              p["footB"][1] + 0.35 * (q["footB"][1] - p["footB"][1]))
-    C.stick(c, p["hip"], footF, footB, p["handF"], p["handB"], h=H, facing=1,
+    C.stick(c, p["hip"], footF, footB, p["handF"], p["handB"], h=p.get("h", H), facing=1,
             ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean, shadow=True, solid=True, scrim=True,
+            view=SHOT.azimuth,
             head_tilt=(-0.06, 0.04, -0.10)[i] * (1.0 + 0.4 * math.sin(t * 1.9 + i)),
             body=body, head_fill=(252, 250, 246))
     # the breath is visible: a small chest line that moves with the pull
@@ -237,13 +281,13 @@ def draw_figure(c, t, i):
 
 def draw_bar(c, t):
     by = BAR_Y + bar_dy(t)
-    c.rect(112.0, by - 4.0, 856.0, 18.0, fill=(126, 116, 100), outline=C.INK, width=5, r=8)
+    c.rect(96.0, by - 6.0, 888.0, 22.0, fill=(168, 154, 132), outline=C.INK, width=5, r=8)
     c.rect(112.0, by + 6.0, 856.0, 5.0, fill=(72, 66, 58), outline=None, r=2)
-    for px in (124.0, 956.0):
+    for px in (112.0, 968.0):
         c.rect(px - 9.0, 120.0, 18.0, by - 120.0, fill=(84, 78, 68), outline=C.INK, width=3, r=6)
 
 
-def drift_sheet(c, t, speed=1400.0, n=240, col=(78, 70, 60)):
+def drift_sheet(c, t, speed=1400.0, n=110, col=(64, 58, 50)):
     """Dust moving across the whole frame at a constant rate: the baseline motion of the alley."""
     for k in range(n):
         y = 150.0 + S.h01("dy", k) * (GROUND - 180.0)
@@ -256,7 +300,7 @@ def drift_sheet(c, t, speed=1400.0, n=240, col=(78, 70, 60)):
 def weather(c, t):
     """Dry, then rain, then snow. It turns on screen; nothing here is a cut."""
     drift_sheet(c, t)
-    C.motes(c, t, 40, 1040, 240, GROUND - 20, n=95, seed="dust", col=(210, 182, 138),
+    C.motes(c, t, 40, 1040, 240, GROUND - 20, n=48, seed="dust", col=(198, 172, 132),
             drift=40.0, fall=150.0)
     r = clamp(seg(t, RAIN_T, RAIN_T + 0.7))
     if r > 0.02:
@@ -279,36 +323,77 @@ def weather(c, t):
         c.line([(x, y + 9.0) for x, y in pts], w=6, color=(196, 204, 214), jitter=0.6, seed="drift2")
 
 
+# ---------------------------------------------------------------- language
+# The call to action is in the film's own language: an Arabic film asks in Arabic, an English
+# film in English, and no film mixes the two on one card. The HUD follows the same switch, so a
+# viewer never reads two languages in one frame.
+STRINGS = {
+    "en": dict(mot="MOTIVATION", dis="DISCIPLINE", obs="OBSESSION", days="DAYS", reps="REPS",
+               verdict1="TWO STILL HANGING", verdict2="ONE WENT HOME AT 8",
+               question="WHICH ONE ARE YOU?", cta="FOLLOW  ·  SUBSCRIBE  ·  LIKE"),
+    "ar": dict(mot="الإرادة", dis="الانتظام", obs="الهوس", days="يوم", reps="تكرار",
+               verdict1="اتنين لسه معلقين", verdict2="وواحد راح البيت عند ٨",
+               question="إنت مين فيهم؟", cta="متابعة  ·  اشتراك  ·  لايك"),
+}
+PAYOFF_Q = 44.4
+CTA_T = 45.2
+TEXT_OFF = 47.2          # every word leaves before the rewind, so the last frame is frame 0
+
+
+def T(key):
+    return STRINGS[LANG][key]
+
+
+def hud_font():
+    return S.F_AR if LANG == "ar" else S.F_LAT
+
+
+def tau_of(t):
+    """Story time. The last 2.2 s is a rewind that lands exactly on frame 0, so the film restarts
+    itself instead of stopping: a replay is continuous, and the closing frame IS the opening one.
+    Everything that draws the scene reads this clock; the words read the real one, so they are
+    gone before the rewind starts."""
+    if t <= LOOP_START:
+        return t
+    if t >= LOOP_END:
+        return 0.0
+    return LOOP_START * (1.0 - (t - LOOP_START) / (LOOP_END - LOOP_START))
+
+
 def draw(t):
+    ts = tau_of(t)
     c = S.Canvas(S.Cam(), paper=False)
     c.set_base(BASE)
-    weather(c, t)
-    draw_bar(c, t)
+    weather(c, ts)
+    draw_bar(c, ts)
     for i in range(3):
-        draw_figure(c, t, i)
+        draw_figure(c, ts, i)
     # the third one's arm is gone from 39 s: a sleeve stub where the arm was
-    if t >= ARM_T:
-        hx = 830.0 + 3.6 * math.sin(t * 1.6 + 4.0)
-        hy = BAR_Y + bar_dy(t) + 308.0 - 28.0 * pull_u(t, 4.971, 1.9) - 0.30 * H
-        c.circle(hx - 14.0, hy + 22.0, 12.0, fill=(150, 60, 52), outline=C.INK, width=3)
+    if ts >= ARM_T:
+        hx = 806.0 - 0.10 * H + 3.6 * math.sin(ts * 1.6 + 4.0)
+        hy = BAR_Y + bar_dy(ts) + 308.0 - 28.0 * pull_u(ts, 4.971, 1.9) - 0.30 * H
+        c.circle(hx, hy + 22.0, 12.0, fill=(150, 60, 52), outline=C.INK, width=3)
 
     def _hud(c):
-        C.label(c, 250, 190, "MOTIVATION", size=40, color=RED)
-        C.num(c, 250, 286, days_mot(t), size=104, color=WHITE)
-        C.label(c, 250, 362, "DAYS", size=40, color=(216, 200, 176))
-        C.label(c, 540, 190, "DISCIPLINE", size=40, color=AMBER)
-        C.num(c, 540, 286, days_dis(t), size=104, color=WHITE)
-        C.label(c, 540, 362, "DAYS", size=40, color=(216, 200, 176))
-        C.label(c, 830, 190, "OBSESSION", size=40, color=(176, 214, 236))
-        C.num(c, 830, 286, reps_obs(t), size=104, color=WHITE)
-        C.label(c, 830, 362, "REPS", size=40, color=(216, 200, 176))
-        if t >= PAYOFF_T:
+        font = hud_font()
+        band = FL.stack_band(c, [
+            (T("mot"), days_mot(ts), T("days")),
+            (T("dis"), days_dis(ts), T("days")),
+            (T("obs"), reps_obs(ts), T("reps")),
+        ], y0=300, pitch=172, label_size=54, num_size=107, unit_size=46, font=font)
+        colours = {T("mot"): RED, T("dis"): AMBER, T("obs"): (176, 214, 236)}
+        FL.draw_stack(c, band, colour_of=lambda k: colours.get(k, WHITE),
+                      unit_colour=(216, 200, 176), num_colour=WHITE,
+                      font=font, num_font=S.F_LAT)
+        if t >= PAYOFF_T and t < TEXT_OFF:
             u = ease_out(seg(t, PAYOFF_T, PAYOFF_T + 0.5))
-            C.label(c, 540, 1400, "TWO STILL HANGING", size=int(66 + 6 * u), color=WHITE)
-            C.label(c, 540, 1486, "ONE WENT HOME AT 8", size=int(52 + 4 * u), color=RED)
-        if t >= 47.2:
-            u = ease_out(seg(t, 47.2, 47.8))
-            C.label(c, 540, 1586, "WHICH ONE ARE YOU?", size=int(56 + 6 * u), color=AMBER)
+            C.label(c, 540, 1652, T("verdict1"), size=int(92 + 6 * u), color=WHITE, font=font)
+            C.label(c, 540, 1740, T("verdict2"), size=int(72 + 4 * u), color=RED, font=font)
+        if PAYOFF_Q <= t < TEXT_OFF:
+            C.label(c, 540, 1552, T("question"), size=76, color=AMBER, font=font)
+        if CTA_T <= t < TEXT_OFF:
+            u = ease_out(seg(t, CTA_T, CTA_T + 0.4))
+            C.label(c, 540, 1842, T("cta"), size=int(58 + 6 * u), color=(238, 232, 220), font=font)
     C.hud(c, _hud)
     return c.img
 
@@ -380,8 +465,12 @@ def write_listen(wav_path, out_path):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills", action="store_true")
+    ap.add_argument("--no-eval", action="store_true", help="skip the self-evaluation pass")
+    ap.add_argument("--lang", choices=("en", "ar"), default="en",
+                    help="the film's own language: the HUD, the verdict and the call to action")
     a = ap.parse_args()
-    tag = "film10"
+    LANG = a.lang
+    tag = f"film10_{LANG}"
     if a.stills:
         d = S.resolve_out(f"/downloads/studio/out/{tag}_stills/")
         os.makedirs(d, exist_ok=True)
@@ -394,6 +483,6 @@ if __name__ == "__main__":
     cnt_out = S.resolve_out(f"/downloads/studio/out/{tag}_contact.jpg")
     A.build(DUR, MUSIC, music_points(), cues(), out=wav_out)
     S.render(draw, DUR, mp4_out, audio=wav_out, contact=cnt_out,
-             source="MBghiGJ6Gso", plan="build/plans/film10.plan.json")
+             source=None if a.no_eval else "MBghiGJ6Gso", plan="build/plans/film10.plan.json")
     motion_qa.make_motion_strip(mp4_out)
     write_listen(wav_out, S.resolve_out(f"/downloads/studio/out/{tag}_LISTEN.md"))

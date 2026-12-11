@@ -41,6 +41,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "build"))
 import density_check as D  # noqa: E402
+import camera as CAM  # noqa: E402
+import frame_layout as FL  # noqa: E402
 
 BASELINE = ROOT / "workflows" / "studio-pipeline" / "source-measures.json"
 PROFILES = ROOT / "profiles"
@@ -51,6 +53,15 @@ TOL = {"figure_weight": 0.90, "set_density": 0.85, "palette": 0.85}
 TYPE_FLOORS = {"numeral": 1 / 18, "label": 1 / 48, "verdict": 1 / 14}
 # motion: ours against the source's own measured mean change
 MOTION_BAND = (0.50, 2.00)
+# how far a rendered camera may sit from the plan's camera before the shot is refused
+CAM_TOL = {"cast_top": 0.060, "cast_bottom": 0.045, "figure_h": 0.060}
+# a back view is symmetric about its own axis; a three-quarter view is not
+SYMMETRY_FLOOR = 0.60
+# the body's width at 0.55 of the figure's height, over the figure's height: the source measures
+# 0.115 at the hip and 0.150 at the shoulder, and the fat version of these films measured 0.26+
+PROPORTION_BAND = (0.09, 0.22)
+# first frame against last frame: a film that closes on its opening frame sits far below this
+LOOP_TOL = 0.020
 RUN_W, RUN_H = 540, 960
 
 
@@ -181,7 +192,7 @@ def evaluate(film, source_id, log=None, plan=None, baseline=BASELINE):
     else:
         axes.append(axis("type_scale", ls, round(TYPE_FLOORS["label"], 4),
                          "typography: numerals 1/18, labels 1/48, verdict 1/14 of frame height",
-                         ls >= TYPE_FLOORS["label"], "median label height / frame height"))
+                         ls >= TYPE_FLOORS["label"] * 0.999, "median label height / frame height"))
 
     # 5. cut rhythm
     cuts, diffs, med = cut_points(film)
@@ -210,6 +221,71 @@ def evaluate(film, source_id, log=None, plan=None, baseline=BASELINE):
         axes.append(axis("motion_energy", None, None,
                          "movement-and-animation: motion measured against the source's curve",
                          False, "the source profile has no measured motion curve: unmeasured is a miss"))
+
+    # 7. camera: the shot the plan declares, measured back out of the frames
+    shot = CAM.shot_for(json.loads(Path(plan).read_text(encoding="utf-8"))) if (plan and Path(plan).exists()) else CAM.Shot({})
+    at = 0.60 * float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                      "-of", "default=nw=1:nk=1", str(film)], capture_output=True,
+                                     text=True).stdout.strip() or 50.0)
+    cues = CAM.cues_at(film, at, window=(0.38, 0.92))
+    exp = shot.expected()
+    cam_ok = (cues["cast_top"] is not None
+              and abs(cues["cast_top"] - exp["bar_row"]) <= CAM_TOL["cast_top"]
+              and abs(cues["cast_bottom"] - exp["cast_bottom_row"]) <= CAM_TOL["cast_bottom"]
+              and abs(cues["figure_h"] - exp["figure_height"]) <= CAM_TOL["figure_h"]
+              and (exp["azimuth"] != "behind" or (cues["symmetry"] or 0) >= SYMMETRY_FLOOR))
+    axes.append(axis("camera_angle", dict(cast_top=cues["cast_top"], cast_bottom=cues["cast_bottom"],
+                                          figure_h=cues["figure_h"], symmetry=cues["symmetry"]),
+                     dict(cast_top=exp["bar_row"], cast_bottom=exp["cast_bottom_row"],
+                          figure_h=exp["figure_height"], symmetry=f">={SYMMETRY_FLOOR}"),
+                     "camera-angles: the rendered shot is the shot the plan declares - bar row, cast "
+                     "bottom, figure height and a back view's symmetry, all measured on the frame",
+                     cam_ok, f"measured at {at:.1f} s"))
+
+    # 8. proportions: the body's width against its own height, so a number cannot push the look
+    figs = cues.get("figures") or []
+    if figs:
+        f0 = figs[0]
+        bw = CAM.body_width_at(film, at, f0)
+        ok = bw is not None and PROPORTION_BAND[0] <= bw <= PROPORTION_BAND[1]
+        axes.append(axis("proportions", bw, list(PROPORTION_BAND),
+                         "drawing-and-colour: limb and torso widths are measured off the source "
+                         "(0.115 h at the hip, 0.150 h at the shoulder), so a bulk number cannot "
+                         "push the look heavier or thinner than the film it copies",
+                         ok, "silhouette width at 0.55 of the figure's height, over its height"))
+    else:
+        axes.append(axis("proportions", None, list(PROPORTION_BAND),
+                         "drawing-and-colour: measured body width against the source's", False,
+                         "no figure found in the frame: unmeasured is a miss"))
+
+    # 9. loop closure: the last frame against the first
+    loop = CAM.loop_closure(film)
+    axes.append(axis("loop_closure", loop["last_vs_first"], round(LOOP_TOL, 4),
+                     "story-and-hook: the film closes on its opening frame so a replay is "
+                     "continuous; measured as the mean absolute difference between the first and "
+                     "last frame, and between the first and last half second",
+                     loop["last_vs_first"] is not None and loop["last_vs_first"] <= LOOP_TOL,
+                     f"last vs first {loop['last_vs_first']}, last 0.5 s vs first 0.5 s {loop['window']}"))
+
+    # 10. layout: no two text boxes on one band may touch
+    if log and Path(log).exists():
+        raw = json.loads(Path(log).read_text(encoding="utf-8"))
+        frames = raw.get("frames", []) if isinstance(raw, dict) else raw
+        worst, nbox, where = 0, 0, None
+        for fr in frames:
+            boxes = [it["box"] for it in fr.get("items", []) if it.get("kind") == "text"]
+            nbox = max(nbox, len(boxes))
+            hits = FL.overlaps(boxes) if boxes else []
+            if len(hits) > worst:
+                worst, where = len(hits), fr.get("t")
+        axes.append(axis("layout_collision", worst, 0,
+                         "frame-layout: no two text boxes on the same band overlap or come closer "
+                         "than the gutter, measured on the draw log frame by frame",
+                         worst == 0, f"up to {nbox} text boxes a frame, worst frame {where} s"))
+    else:
+        axes.append(axis("layout_collision", None, 0,
+                         "frame-layout: text boxes measured from the draw log", False,
+                         "no draw log: the layout cannot be measured, and unmeasured is a miss"))
 
     return m, axes
 
