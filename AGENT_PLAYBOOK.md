@@ -92,3 +92,13 @@ Before saying ANY film is finished:
 4. `python3 build/motion_qa.py out/<film>.mp4 --strip` passes (`0` knee/slip/window-roll/MP4-90°-asymmetry/panel-stall errors), AND you inspect `_motion_strip.jpg` (all 12 frames) + `_contact.jpg` visually.
 5. `python3 gate.py out/<film>.mp4 --source build/<film>.py --plan build/plans/<film>.plan.json` passes 100% of checks.
 6. `python3 build/score.py --profile profiles/<id>.json --film out/<film>.mp4 ...` returns `CLEAN`.
+---
+
+## 6. The crew and the pipeline
+
+Every role in this studio has one prompt and one skill in `agents/<role>/`, and every role hands off
+through a measured gate. Start at `agents/README.md` for the crew, `workflows/studio-pipeline/PIPELINE.md`
+for the fourteen stages and the three-a-day cadence, and `workflows/studio-pipeline/GATES.md` for what
+each gate measures. The density gate (`build/density_check.py`) exists because three films passed 31/31
+on 2026-12-11 while their frames were emptier than the source: a gate that cannot see density will keep
+passing films that a viewer can see are thin.

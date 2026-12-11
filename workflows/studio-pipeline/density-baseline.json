@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "fCuHLv8N8LM": {
+      "measured_from": "ref/fCuHLv8N8LM-t28.9.png",
+      "measured_at": "2026-12-11",
+      "note": "source frame at 28.9s from ref/fCuHLv8N8LM-t28.9.png",
+      "metrics": {
+        "edge_density": 0.1445,
+        "palette_bins": 346,
+        "char_scale": 0.7958
+      }
+    }
+  }
+}
