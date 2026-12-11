@@ -253,8 +253,12 @@
   body.evidence-only .mod[data-tag="own"]::after,body.evidence-only .mod[data-tag="mixed"]::after{content:"dimmed: nothing in this module rests on a platform source";display:block;font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--warn);margin:14px 0 0}
 
   @media (max-width:560px){
-    .gatefoot{flex-direction:column;align-items:stretch;gap:10px}
-    .slider{flex-wrap:wrap}
+    .gatefoot{flex-direction:column;align-items:stretch;gap:9px}
+    .slider{flex:0 0 auto;display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center}
+    .slider label{grid-column:1/-1}
+    .slider input[type=range]{grid-column:1;min-width:0}
+    #gateStayVal{grid-column:2;min-width:34px;text-align:right}
+    .gatefoot .readout{flex:0 0 auto}
     .glabel{font-size:8px}
     .glabel.up{width:20%}
     .glabel.seed{left:26%;width:30%}
