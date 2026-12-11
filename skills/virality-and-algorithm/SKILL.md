@@ -1,0 +1,28 @@
+---
+name: virality-and-algorithm
+description: The critic role. Reads a finished film against measured patterns from videos above 13M views and can fail a film that the technical gate and the grader both passed. Load it at the end of production, before packaging. Any claim about how the algorithm behaves needs a named source; an unsourced claim is deleted.
+---
+# Virality and algorithm (critic)
+Three judgements stay separate:
+1. Brief-fit: does the film answer the brief the user gave? A film that fails this never reaches the technical gate.
+2. Technical safety and accessibility: the measured gate (gate.py).
+3. Performance critique: this skill. It is a critique, never data. It can fail a film that passed 1 and 2, in writing, naming the rule and the teardown it came from.
+No retention, completion or click-through number is available to us from outside. Do not write one.
+## 1. YouTube Shorts distribution mechanics (2025-2026)
+- **VVSA (`Viewed vs. Swiped Away`) is the opening gate:** Benchmark against your channel's own 30-90 day median; empirically, under `60%` stalls and `70-90%` fuels breakout reach.
+- **Engaged Views vs. Raw Views (post-March 31, 2025):** Raw Views count instant playback/replays; **Engaged Views** (viewers staying past the initial seconds) govern monetization and true algorithmic recommendation.
+- **CCN Fit & Glance Test:** A complete stranger (`New` viewer, 90% of 30M+ scale) must grasp the stakes in `< 1.0s` muted without knowing the channel.
+## 2. Outlier deconstruction & 30% packaging rule
+- Spend ~30% of production time on idea & packaging (`Frame 0 + Title + Payoff`) before rendering.
+- Mine channel outliers achieving `3x-4x` baseline, decompose into Lego Bricks (`idea, composition, pacing, hook, payoff, audio`), hold world-class bricks constant, and upgrade weak bricks in batches.
+## 3. Re-hooks, escalation & seamless loop
+- Never let a middle section plateau: place a micro re-hook or escalating visual change every `5-8s`.
+- End immediately upon payoff delivery or bridge last `0.5s` visually back into Frame 0 for `100%+` rewatch completion.
+## 4. Calibrated post-publish retro (`mindframe/RETRO_LOG.md`)
+- Treat rules as a workbench, never a museum: score pre-publish, record blind VVSA prediction, log 72-hour studio metrics (`VVSA`, `Engaged Views`, `AVP`), and audit any proposed rule edit with a separate critic pass so the crew cannot rationalize weak work.
+## Lessons from teardowns
+- [critic] Fail a film whose first line is context instead of an incident or a number, and fail a film that states its moral before the last 15% of its length. Source is one clip; treat as a critic rule, not a measured law. (source: 8TRNiaYDchM, 40M views)
+- [critic] Fail a sales film that states its rule in words before showing it. The rule must be shown by a failing answer and a winning answer. Source is one clip (a film scene), a critic rule not a measured law. (source: p9O7gTVIf6Q, 43M views)
+- [virality] The first 3 s are a clip from a different video (a girl with a Coke glass across her eyes, red arrow overlay) and the campaign footage only starts after it. A spliced hook that never returns is allowed as long as the body answers its promise within about 4 s. (source: AgsHs9AnKvk, 36M views)
+- [virality] Counter comparison with visible physical transformation and zero cuts holds muted strangers across borders, delivering payoff at 80-86% before blurring into the end card. (source: jpj3u8o8pv0, 13932201 views)
+- [virality] Keep Frame 0 instantly readable in <1s and strip every dead frame after payoff so rewatch loop friction is zero. (source: uwitWUcnC7U, 88M views)

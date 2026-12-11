@@ -1,0 +1,650 @@
+#!/usr/bin/env python3
+"""gate.py - the gate that runs on every render and refuses a bad one.
+Runs visual/layout checks, audio loudness checks, contrast checks, plan citation
+checks, and kinematic motion checks (via motion_qa when .kinematics.json exists).
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+import numpy as np
+import measure
+
+STUDIO_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(STUDIO_DIR / "build"))
+import layout_log  # noqa: E402
+import motion_qa   # noqa: E402
+
+RULES_PATH = os.environ.get("STUDIO_RULES", str(STUDIO_DIR / "skills" / "rules.json"))
+PLANS = str(STUDIO_DIR / "build" / "plans")
+SPECS = str(STUDIO_DIR / "build" / "specs")
+
+
+def load_library(path):
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    lib = json.loads(raw.decode("utf-8"))
+    return lib, {r["id"]: r for r in lib["rules"]}, hashlib.sha256(raw).hexdigest()
+
+
+LIB, RULES, LIB_HASH = load_library(RULES_PATH)
+LIB_CONTENT = LIB.get("content_sha256") or hashlib.sha256(
+    json.dumps(LIB["rules"], sort_keys=True, ensure_ascii=False).encode()
+).hexdigest()
+LIB_INFO = {
+    "path": RULES_PATH, "sha256": LIB_HASH, "content_sha256": LIB_CONTENT,
+    "version": LIB.get("version"), "generated_at": LIB.get("generated_at"),
+    "rule_count": len(RULES),
+}
+
+NEEDED = [
+    "gate.length_s", "gate.min_height_px", "gate.hook_motion_s", "gate.hook_caption_s",
+    "gate.max_still_s", "gate.max_gap_s", "gate.max_caption_dwell_s", "gate.caption_max_chars",
+    "gate.poster_ink_pct", "gate.safe_bottom_pct", "gate.min_subject_contrast",
+    "gate.min_text_contrast", "gate.lufs", "gate.peak_dbfs", "gate.clipped_share_max",
+    "gate.accent_ratio", "gate.accent_share", "gate.letterbox_max_bar_pct", "gate.freeze_s",
+    "gate.plan_requires_source",
+    # ported from studioV3: parity line, his warning floor, per-panel still ceiling, 3s roll floor
+    "gate.motion_ratio_min", "gate.min_source_motion_ratio", "gate.max_panel_still_s",
+    "gate.min_roll_deg_per_3s",
+]
+MISSING = [i for i in NEEDED if i not in RULES]
+if MISSING:
+    sys.exit(
+        "gate: %s is missing %s\n"
+        "      The library is the source of truth: add the rule to skills/gate_rules.src.json "
+        "and run skills/build_rules.py."
+        % (RULES_PATH, ", ".join(MISSING))
+    )
+T = {i.split(".", 1)[1]: RULES[i]["value"] for i in NEEDED}
+
+
+def captions(src):
+    out = []
+    with open(src, "r", encoding="utf-8") as fh:
+        for line in fh:
+            cap = re.search(r'S\.caption\(c,\s*"([^"]+)"(?:,\s*em="([^"]*)")?\)', line)
+            win = re.search(r'([\d.]+)\s*<=\s*t\s*<\s*([\d.]+)', line)
+            if cap and win:
+                out.append((float(win.group(1)), float(win.group(2)), cap.group(1), cap.group(2) or ""))
+    return out
+
+
+def accents(mp4, changes):
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", mp4, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+        capture_output=True,
+    ).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    win, hop = 1024, 400
+    n = (len(x) - win) // hop
+    if n < 2:
+        return 0, 0, 0.0
+    S = np.array([np.abs(np.fft.rfft(x[i * hop:i * hop + win] * np.hanning(win))) for i in range(n)])
+    flux = np.maximum(0, np.diff(S, axis=0)).sum(axis=1)
+    t = np.arange(len(flux)) * hop / 16000
+    med = float(np.median(flux))
+    hit = 0
+    for c in changes:
+        m = (t >= c - 0.35) & (t <= c + 0.35)
+        if m.any() and flux[m].max() / max(med, 1e-9) >= T["accent_ratio"]:
+            hit += 1
+    return hit, len(changes), round(med, 1)
+
+
+def layout(mp4, dur):
+    W, H = 270, 480
+
+    def frame(t):
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-ss", str(t), "-i", mp4, "-frames:v", "1",
+             "-vf", f"scale={W}:{H},format=rgb24", "-f", "rawvideo", "-"],
+            capture_output=True,
+        ).stdout
+        return np.frombuffer(raw, dtype=np.uint8)[: W * H * 3].reshape(H, W, 3).astype(np.int16)
+
+    def lum(c):
+        c = np.array(c, dtype=float) / 255
+        c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
+
+    def contrast(a, b):
+        la, lb = float(lum(a)), float(lum(b))
+        hi, lo = max(la, lb), min(la, lb)
+        return (hi + 0.05) / (lo + 0.05)
+
+    mid = frame(dur / 2)
+    flat = mid.reshape(-1, 3)
+    vals, counts = np.unique(flat // 8 * 8, axis=0, return_counts=True)
+    bg = vals[counts.argmax()]
+
+    band = mid[int(H * 0.68):].astype(float)
+    gx = np.abs(np.diff(band, axis=1)).sum(axis=2)
+    gy = np.abs(np.diff(band, axis=0)).sum(axis=2)
+    gx = gx[1:, :]
+    gy = gy[:, :-1]
+    text_px = (gx > 70) & (gy > 70)
+    rows = np.where(text_px.sum(axis=1) > W * 0.015)[0]
+    pill_bottom_pct = round((H - (int(H * 0.68) + int(rows.max()))) / H * 100, 1) if len(rows) else None
+
+    f0 = frame(0.0)
+    ink = round(float((np.abs(f0 - bg).sum(axis=2) > 40).mean()) * 100, 1)
+
+    best = 1.0
+    for v, c in zip(vals, counts):
+        if c / len(flat) >= 0.004 and not np.array_equal(v, bg):
+            best = max(best, contrast(v, bg))
+    non_bg_mask = np.abs(flat - bg).sum(axis=1) > 40
+    if non_bg_mask.any():
+        fg_lums = lum(flat[non_bg_mask])
+        bg_lum = float(lum(bg))
+        p95_lum = float(np.percentile(fg_lums, 95))
+        p05_lum = float(np.percentile(fg_lums, 5))
+        c_hi = (max(p95_lum, bg_lum) + 0.05) / (min(p95_lum, bg_lum) + 0.05)
+        c_lo = (max(p05_lum, bg_lum) + 0.05) / (min(p05_lum, bg_lum) + 0.05)
+        best = max(best, c_hi, c_lo)
+
+    return pill_bottom_pct, ink, round(best, 2), tuple(int(x) for x in bg)
+
+
+def letterbox(mp4):
+    W, H = 90, 160
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", mp4, "-vf", f"fps=2,scale={W}:{H},format=gray", "-f", "rawvideo", "-"],
+        capture_output=True,
+    ).stdout
+    n = len(raw) // (W * H)
+    if n == 0:
+        return None, None
+    fr = np.frombuffer(raw[: n * W * H], dtype=np.uint8).reshape(n, H, W)
+    bars, black = [], []
+    for f in fr:
+        rows = (f.max(axis=1) < 24) | ((f.std(axis=1) < 3.0) & (f.mean(axis=1) < 30))
+        top = 0
+        while top < H and rows[top]:
+            top += 1
+        bot = 0
+        while bot < H and rows[H - 1 - bot]:
+            bot += 1
+        bars.append((top + bot) / H if top < H else 1.0)
+        black.append(float((f < 24).mean()))
+    return round(float(np.median(bars)) * 100, 1), round(float(np.median(black)) * 100, 1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("mp4")
+    ap.add_argument("--source", help="build source for the caption schedule")
+    ap.add_argument("--plan", default=None,
+                    help=f"plan that cites the library rules this film obeys (default {PLANS}/<file>.plan.json)")
+    ap.add_argument("--json-out", default=None)
+    a = ap.parse_args()
+
+    base_name = os.path.splitext(os.path.basename(a.mp4))[0]
+    plan_cand = a.plan or os.path.join(PLANS, base_name + ".plan.json")
+    if not os.path.exists(plan_cand) and base_name.endswith("_en"):
+        alt = os.path.join(PLANS, base_name[:-3] + ".plan.json")
+        if os.path.exists(alt):
+            plan_cand = alt
+    plan_path = plan_cand
+    plan, plan_err = None, None
+    if not os.path.exists(plan_path):
+        plan_err = f"no plan at {plan_path} (build it with build/plan.py before rendering)"
+    else:
+        try:
+            with open(plan_path, "r", encoding="utf-8") as fh:
+                plan = json.load(fh)
+        except Exception as e:
+            plan_err = f"plan unreadable: {e}"
+
+    # source profile: the calibrated reference the motion checks are measured against
+    ref_profile, ref_profile_path = None, None
+    _src0 = ((plan or {}).get("source_video") or {}) if isinstance(plan, dict) else {}
+    if _src0.get("id"):
+        rp = STUDIO_DIR / "profiles" / f"{_src0['id']}_cleanref.json"
+        if not rp.exists():
+            rp = STUDIO_DIR / "profiles" / f"{_src0['id']}.json"
+        if rp.exists():
+            ref_profile = json.loads(rp.read_text(encoding="utf-8"))
+            ref_profile_path = str(rp)
+    try:
+        r = measure.analyse(a.mp4, ref_profile=ref_profile)
+    except TypeError:
+        r = measure.analyse(a.mp4)
+    v, au, p = r["visual"], r["audio"] or {}, r["probe"]
+    dur = v["duration_s"]
+    changes = v.get("change_times") or []
+    ts = [0.0] + changes + [dur]
+    gaps = [round(b - x, 2) for x, b in zip(ts, ts[1:])]
+    caps = captions(a.source) if a.source and os.path.exists(a.source) else []
+    pill_bottom, ink0, subj_contrast, bg = layout(a.mp4, dur)
+    hit, nch, med = accents(a.mp4, changes)
+
+    lufs = subprocess.run(
+        ["ffmpeg", "-v", "info", "-i", a.mp4, "-af", "ebur128=peak=true", "-f", "null", "-"],
+        capture_output=True, text=True,
+    ).stderr
+    I = re.findall(r"I:\s+(-?[\d.]+) LUFS", lufs)
+    P = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", lufs)
+    lufs_v = float(I[-1]) if I else None
+    peak_v = float(P[-1]) if P else None
+
+    struct_desc = str(((plan or {}).get("source_video") or {}).get("structure", "")).lower()
+    is_continuous_cmp = ("counter comparison" in struct_desc) or ("0 hard cuts" in struct_desc) or ("0-cut" in struct_desc)
+
+    checks = []
+
+    def chk(name, ok, detail):
+        checks.append({"check": name, "pass": bool(ok), "detail": detail})
+
+    chk("vertical 9:16, phone-native", r["vertical_9x16"] and p["height"] >= T["min_height_px"],
+        f'{p["width"]}x{p["height"]}')
+    chk(f"length {T['length_s'][0]}-{T['length_s'][1]}s", T["length_s"][0] <= dur <= T["length_s"][1], f"{dur}s")
+    chk(f"picture moving within {T['hook_motion_s']}s",
+        (v.get("first_motion_s") is not None and v["first_motion_s"] <= T["hook_motion_s"]),
+        f'first motion {v.get("first_motion_s")}s')
+    chk(f"no still picture over {T['max_still_s']}s", v["longest_still_s"] <= T["max_still_s"],
+        f'longest still {v["longest_still_s"]}s at {v["longest_still_at_s"]}s')
+
+    if is_continuous_cmp:
+        # Source-calibrated motion, measured by one function on both sides (measure._clean_pass).
+        # The acceptance line is parity with the source (gate.motion_ratio_min); his 0.50 floor
+        # (gate.min_source_motion_ratio) is reported as a warning and never decides the verdict.
+        cal_m = (ref_profile or {}).get("profile", {}).get("calibrated_motion") or {}
+        clean = v.get("clean") or {}
+        if cal_m and clean:
+            ref_e = float(cal_m.get("motion_energy") or 0.0)
+            parity = float(T.get("motion_ratio_min", 1.0))
+            warn_floor = float(T.get("min_source_motion_ratio", 0.5))
+            got = float(clean.get("motion_energy") or 0.0)
+            ratio = round(got / ref_e, 2) if ref_e else None
+            pn = clean.get("panels") or {}
+            top = pn.get("top", {}) or {}
+            bot = pn.get("bottom", {}) or {}
+            top_ratio = round((top.get("motion_energy") or 0.0) / ref_e, 2) if ref_e else None
+            bot_ratio = round((bot.get("motion_energy") or 0.0) / ref_e, 2) if ref_e else None
+            still_ok = ((top.get("longest_still_s", 99.0) <= T["max_panel_still_s"])
+                        and (bot.get("longest_still_s", 99.0) <= T["max_panel_still_s"]))
+            ok_parity = ratio is not None and ratio >= parity
+            # the honest number: the share of the picture that changes by more than the film's
+            # own grain floor. Mean |diff| is inflated on a grainy source and flatters a clean
+            # render, so parity is judged on moving area, not on the mean.
+            ref_ms = float(cal_m.get("moving_share") or 0.0)
+            got_ms = float(clean.get("moving_share") or 0.0)
+            ms_ratio = round(got_ms / ref_ms, 2) if ref_ms else None
+            ref_pan = cal_m.get("moving_share_panels") or {}
+            got_pan = clean.get("moving_share_panels") or {}
+            top_ms = round((got_pan.get("top") or 0.0) / (ref_pan.get("top") or 1.0), 2) if ref_pan.get("top") else None
+            bot_ms = round((got_pan.get("bottom") or 0.0) / (ref_pan.get("bottom") or 1.0), 2) if ref_pan.get("bottom") else None
+            ok_ms = ms_ratio is not None and ms_ratio >= parity
+            chk(f"motion at parity with the source, grain-thresholded (ratio >= {parity})",
+                ok_ms and still_ok,
+                f"moving area film {got_ms} vs source {ref_ms} = ratio {ms_ratio} (top {top_ms}, bottom {bot_ms}); "
+                f"mean-energy ratio {ratio} (grain-inflated, not the verdict); parity line {parity}; "
+                f"panel stills top {top.get('longest_still_s')}s/bottom {bot.get('longest_still_s')}s "
+                f"(<= {T['max_panel_still_s']}s); reference {os.path.basename(ref_profile_path or '')}")
+        else:
+            motion_ok = (v.get("motion_energy", 0.0) >= 0.30) and (v["longest_still_s"] <= T["max_still_s"])
+            chk("continuous counter comparison motion", motion_ok,
+                f'motion_energy={v.get("motion_energy")} longest_still={v["longest_still_s"]}s (0-cut continuous mode)')
+    else:
+        chk(f"no {T['max_gap_s']}s window without a state change", max(gaps) <= T["max_gap_s"],
+            f"largest gap {max(gaps)}s between {ts[gaps.index(max(gaps))]}s and {ts[gaps.index(max(gaps)) + 1]}s")
+
+    chk("frame 0 is not an empty stage", ink0 >= T["poster_ink_pct"],
+        f"{ink0}% of the frame carries content at t=0")
+    chk("captions clear of the platform UI band",
+        pill_bottom is None or pill_bottom >= T["safe_bottom_pct"],
+        f"caption pill bottom {pill_bottom}% up from the frame bottom" if pill_bottom is not None
+        else "no text below the safe line")
+    chk("subject separates from the stage", subj_contrast >= T["min_subject_contrast"],
+        f"best non-background contrast against the stage {subj_contrast}:1")
+    chk("loudness in band", lufs_v is not None and T["lufs"][0] <= lufs_v <= T["lufs"][1],
+        f"{lufs_v} LUFS, peak {peak_v} dBFS")
+    chk("no clipping", (au.get("clipped_share") or 0) < T["clipped_share_max"] and peak_v is not None and peak_v < T["peak_dbfs"],
+        f"clipped share {au.get('clipped_share')}, peak {peak_v} dBFS")
+
+    if is_continuous_cmp and nch == 0:
+        chk("every picture change is heard", bool(au) and (au.get("onset_count", 0) >= 1),
+            f"continuous bed+foley active (onsets={au.get('onset_count')}, median flux {med})")
+    else:
+        chk("every picture change is heard", nch and hit / nch >= T["accent_share"],
+            f"{hit}/{nch} changes carry an accent (median ratio {med})")
+
+    bar_pct, black_pct = letterbox(a.mp4)
+    chk(f"not letterboxed: black bars under {T['letterbox_max_bar_pct']}% of the frame height",
+        bar_pct is not None and bar_pct < T["letterbox_max_bar_pct"],
+        f"median top+bottom black bars {bar_pct}% of height, near-black pixels {black_pct}%")
+
+    fz = subprocess.run(
+        ["ffmpeg", "-v", "info", "-i", a.mp4, "-vf", f"freezedetect=n=0.003:d={T['freeze_s']}", "-an", "-f", "null", "-"],
+        capture_output=True, text=True,
+    ).stderr
+    fzd = [float(x) for x in re.findall(r"freeze_duration:\s*([\d.]+)", fz)]
+    chk(f"freezedetect: no whole-frame freeze over {T['freeze_s']}s", not fzd,
+        f"freezes of {fzd}s" if fzd else "none")
+
+    pz = subprocess.run(
+        ["ffmpeg", "-v", "info", "-i", a.mp4, "-vf", f"crop=iw:ih*0.7:0:0,freezedetect=n=0.003:d={T['freeze_s']}", "-an", "-f", "null", "-"],
+        capture_output=True, text=True,
+    ).stderr
+    pzd = [float(x) for x in re.findall(r"freeze_duration:\s*([\d.]+)", pz)]
+    chk(f"picture-only (caption band excluded) no freeze over {T['freeze_s']}s", not pzd,
+        f"picture freezes of {pzd}s" if pzd else "none")
+
+    labels_path = os.path.splitext(a.mp4)[0] + ".labels.json"
+    if os.path.exists(labels_path):
+        with open(labels_path, "r", encoding="utf-8") as fh:
+            lframes = json.load(fh)
+        lbl_ov = layout_log.labels_overlaps(lframes)
+        prp_ov = layout_log.prop_overlaps(lframes)
+        chk("no label/text overlap or prop collision", not lbl_ov and not prp_ov,
+            f"label_overlaps={lbl_ov[:3]}, prop_overlaps={prp_ov[:3]}" if (lbl_ov or prp_ov)
+            else f"0 overlaps across {len(lframes)} sampled frames")
+
+    kin_path = os.path.splitext(a.mp4)[0] + ".kinematics.json"
+    if os.path.exists(kin_path):
+        with open(kin_path, "r", encoding="utf-8") as fh:
+            kframes = json.load(fh)
+        try:
+            kin_fails = motion_qa.audit(kframes, mp4_path=a.mp4, dur=dur,
+                                        min_roll_deg_per_3s=T.get("min_roll_deg_per_3s", 45.0))
+        except TypeError:
+            kin_fails = motion_qa.audit(kframes)
+        chk("kinematic + 3s roll window + encoded-MP4 asymmetry", not kin_fails,
+            f"motion_qa failed: {kin_fails[:3]}" if kin_fails
+            else f"0 kinematic defects across {len(kframes)} sampled frames")
+
+    spec_cand = os.path.join(SPECS, base_name + ".spec.json")
+    if not os.path.exists(spec_cand) and base_name.endswith("_en"):
+        alt_sp = os.path.join(SPECS, base_name[:-3] + ".spec.json")
+        if os.path.exists(alt_sp):
+            spec_cand = alt_sp
+    if os.path.exists(spec_cand):
+        try:
+            import spec_check as _spec_check
+            _prof = str(STUDIO_DIR / "profiles" / f"{_src0['id']}.json") if _src0.get("id") else None
+            _sp_ok, _sp_fails, _ = _spec_check.check_spec(spec_cand, profile_path=_prof,
+                                                          script_path=a.source, write_badge=False)
+            chk("pre-render spec contract and studio call signatures", _sp_ok,
+                "; ".join(str(x) for x in _sp_fails[:2]) if not _sp_ok else f"{os.path.basename(spec_cand)} verified")
+        except Exception as _e:
+            chk("pre-render spec contract and studio call signatures", False, f"spec_check could not run: {_e}")
+    else:
+        chk("pre-render spec contract and studio call signatures", False,
+            f"no spec at {spec_cand} (scaffold it with build/deconstruct.py --scaffold-spec)")
+
+    if caps:
+        chk(f"first caption within {T['hook_caption_s']}s", caps[0][0] <= T["hook_caption_s"], f"first caption at {caps[0][0]}s")
+        longest = max(caps, key=lambda c: c[1] - c[0])
+        chk(f"no caption held over {T['max_caption_dwell_s']}s", (longest[1] - longest[0]) <= T["max_caption_dwell_s"],
+            f'longest caption {round(longest[1] - longest[0], 2)}s: "{longest[2]}"')
+        bare = [i + 1 for i, c in enumerate(caps) if not c[3]]
+        chk("every caption carries one emphasised word", not bare,
+            f"no emphasis on caption(s) {bare}" if bare else f"all {len(caps)} captions emphasised")
+        over = [(i + 1, len(c[2])) for i, c in enumerate(caps) if len(c[2]) > T["caption_max_chars"]]
+        chk("no caption line absurdly long for one line", not over,
+            f"over {T['caption_max_chars']} chars: {over}" if over else f"longest line {max(len(c[2]) for c in caps)} chars")
+
+    cited = (plan or {}).get("cited") or []
+    if plan and not plan_err:
+        # The user cancelled the library hash as a blocker: a plan written against an older
+        # library is a note, not a refusal. The plan still has to cite rules that exist.
+        plan_sha = str(plan.get("library", {}).get("rules_sha256") or "")[:12]
+        if plan_sha and plan_sha != LIB_CONTENT[:12]:
+            print(f"  note: plan built against library {plan_sha}, current {LIB_CONTENT[:12]}")
+        if not cited:
+            plan_err = "plan cites no rules"
+        else:
+            unknown = [c for c in cited if c not in RULES]
+            if unknown:
+                plan_err = f"plan cites rule ids not in the library: {unknown}"
+            else:
+                sk = {RULES[c]["skill"] for c in cited}
+                lack = [s for s in ("story-and-hook", "edit-and-rhythm") if s not in sk]
+                if lack:
+                    plan_err = f"plan cites nothing from {', '.join(lack)}"
+    chk("plan cites the library rules it used", plan_err is None,
+        plan_err or f"{len(cited)} rule ids, e.g. {', '.join(cited[:3])}")
+
+    src = (plan or {}).get("source_video") or {}
+    sv_err = None
+    if not T["plan_requires_source"]:
+        sv_err = None
+    elif not src.get("id"):
+        sv_err = "no source video in the plan: an invented premise is refused"
+    elif not src.get("views"):
+        sv_err = f"source {src.get('id')} has no view count"
+    elif src.get("in_our_teardowns") is not True:
+        sv_err = f"source {src.get('id')} was never measured by us: tear it down first"
+    chk("plan names a proven source video with views", sv_err is None,
+        sv_err or f"{src.get('id')} ({src.get('views')} views) -> {str(src.get('structure'))[:60]}")
+
+    # -- library checks added in v1.2.0 -------------------------------------
+    # details law: the plan names which of the three details the film carries
+    dl_err = None
+    details = (plan or {}).get("details") or {}
+    fields = T.get("details_law_fields") or []
+    if fields:
+        missing = [f for f in fields if not str(details.get(f) or "").strip()]
+        if missing:
+            dl_err = f"plan names no {', '.join(missing)}: a shot without a detail is a diagram"
+    chk("plan carries the details law", dl_err is None,
+        dl_err or " + ".join(str(details.get(f))[:26] for f in fields))
+
+    # Egyptian Arabic tells: every on-screen Arabic string is scanned against the house list
+    tell_err = None
+    tell_path = T.get("ar_ai_tells_file")
+    if tell_path:
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), tell_path), encoding="utf-8") as fh:
+                tells = json.load(fh).get("banned") or []
+            with open(a.source, encoding="utf-8") as fh:
+                srctext = fh.read()
+            onscreen = [q for q in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', srctext)
+                        for q in q if q and re.search(r"[\u0600-\u06FF]", q)]
+            hits = sorted({w for w in tells for q in onscreen if w in q})
+            if hits:
+                tell_err = f"on-screen Arabic carries {len(hits)} AI tell(s): {', '.join(hits[:6])}"
+        except FileNotFoundError as e:
+            tell_err = f"tell list missing: {e}"
+    chk("on-screen Arabic passes the AI-tell list", tell_err is None,
+        tell_err or f"{len(onscreen) if tell_path else 0} Arabic line(s) clean")
+
+    # LISTEN.md: a film with sound ships three timestamps and what was heard
+    ls_err = None
+    if T.get("listen_md_required"):
+        lp = os.path.splitext(a.mp4)[0] + "_LISTEN.md"
+        if not os.path.exists(lp):
+            ls_err = f"no {os.path.basename(lp)} beside the film"
+        else:
+            rows = [ln for ln in open(lp, encoding="utf-8").read().split("\n")
+                    if ln.strip().startswith("|") and "---" not in ln and "Time" not in ln]
+            if len(rows) < 3:
+                ls_err = f"{len(rows)} timestamp row(s), need 3"
+    chk("LISTEN.md carries three timestamps", ls_err is None,
+        ls_err or "3 timestamps with what was heard")
+
+    # -- fidelity checks added after the user rejected a gate-CLEAN film ----------------
+    # 1. a rolling prop must turn about its own axis, at the rate its travel implies
+    roll_err = None
+    roll = (plan or {}).get("rolling")
+    if roll:
+        try:
+            import importlib.util as _ilu
+            spec = _ilu.spec_from_file_location("fidelity", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "fidelity.py"))
+            fid = _ilu.module_from_spec(spec); spec.loader.exec_module(fid)
+            t0, t1 = float(roll["from_s"]), float(roll["to_s"])
+            cx0, cy0 = float(roll["cx"]), float(roll["cy"])
+            cx1 = float(roll.get("cx_to", cx0))
+            rad = float(roll["radius_px"])
+            g = []
+            for tt in (t0, t1):
+                raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(tt), "-i", a.mp4, "-frames:v", "1",
+                                      "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+                import numpy as _np
+                g.append(_np.frombuffer(raw, dtype=_np.uint8).reshape(p["height"], p["width"]).astype(_np.float32))
+            pa = fid._angular_profile(g[0], cx0, cy0, max(4.0, rad * 0.38), max(6.0, rad * 0.90))
+            pb = fid._angular_profile(g[1], cx1, cy0, max(4.0, rad * 0.38), max(6.0, rad * 0.90))
+            import numpy as _np2
+            _xc = _np2.fft.irfft(_np2.fft.rfft(pb) * _np2.conj(_np2.fft.rfft(pa)))
+            _sh = int(_np2.argmax(_xc)); _sh = _sh - 360 if _sh > 180 else _sh
+            meas = float(_sh)
+            peak = float(_xc.max() / (pa.std() * pb.std() * len(pa))) if pa.std() > 1e-6 and pb.std() > 1e-6 else 0.0
+            travel = float(roll.get("travel_px") or 0.0)
+            exp = fid.expected_rotation(travel, rad) if travel else None
+            floor = float(T["rolling_min_rotation_deg"])
+            if abs(meas) < floor:
+                roll_err = f"measured {meas:.0f} deg over {t1 - t0:.1f}s, floor {floor:.0f} deg: the surface does not turn"
+            elif exp is not None and abs(abs(meas) - exp) > exp * float(T["rolling_rate_tolerance_pct"]) / 100.0:
+                roll_err = (f"measured {meas:.0f} deg but rolling without slipping over {travel:.0f}px "
+                            f"expects {exp:.0f} deg (tolerance {T['rolling_rate_tolerance_pct']}%)")
+            detail_ok = (f"measured {meas:.0f} deg over {t1 - t0:.1f}s, expected {exp:.0f} deg for "
+                         f"{travel:.0f}px travel (corr {peak:.2f})") if exp is not None else f"measured {meas:.0f} deg"
+        except Exception as e:      # a broken measurement is a failure, never a pass
+            roll_err = f"rotation could not be measured: {e}"
+            detail_ok = roll_err
+    else:
+        roll_err = None
+        detail_ok = "no rolling object declared in the plan"
+    chk("rolling object turns about its own axis", roll_err is None, roll_err or detail_ok)
+
+    # 2. principal pose against the source, measured the same way on both
+    pose_err = None
+    sp = (plan or {}).get("source_pose")
+    if sp:
+        try:
+            import importlib.util as _ilu
+            spec = _ilu.spec_from_file_location("fidelity2", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "fidelity.py"))
+            fid = _ilu.module_from_spec(spec); spec.loader.exec_module(fid)
+            import numpy as _np
+            tol = T["pose_tolerance"] or {}
+            worst = None
+            for beat in sp:
+                raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(beat["t"]), "-i", a.mp4, "-frames:v", "1",
+                                      "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+                fr = _np.frombuffer(raw, dtype=_np.uint8).reshape(p["height"], p["width"]).astype(_np.float32)
+                if beat.get("region"):
+                    x0, y0, x1, y1 = [int(v) for v in beat["region"]]
+                    fr = fr[y0:y1, x0:x1]
+                got = fid.pose_metrics_v2(fr)
+                if not got:
+                    pose_err = f"could not find the figure at {beat['t']}s"
+                    break
+                for k in ("head_frac", "centroid_up", "spread", "leg_split_frac"):
+                    if beat.get(k) is None:
+                        continue
+                    d = abs(got[k] - float(beat[k]))
+                    lim = float(tol.get(k, 0))
+                    if d > lim:
+                        pose_err = (f"{beat.get('beat', beat['t'])} {k}: replica {got[k]} vs source "
+                                    f"{beat[k]}, off by {d:.2f} (tolerance {lim})")
+                    if worst is None or d / max(lim, 1e-6) > worst[1]:
+                        worst = (f"{beat.get('beat', beat['t'])} {k}", d / max(lim, 1e-6))
+            if pose_err is None:
+                pose_detail = f"worst element {worst[0]} at {worst[1] * 100:.0f}% of tolerance" if worst else "all beats within tolerance"
+            else:
+                pose_detail = pose_err
+        except Exception as e:
+            pose_err = f"pose could not be measured: {e}"
+            pose_detail = pose_err
+    else:
+        pose_detail = "no source pose declared in the plan"
+    chk("principal pose matches the source", pose_err is None, pose_detail)
+
+    # 3. the figure must be pushing, not walking: both hands in contact and the head leading the feet
+    push_err = None
+    pp = (plan or {}).get("push_pose")
+    if pp:
+        try:
+            import importlib.util as _ilu3
+            spec = _ilu3.spec_from_file_location("fidelity3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "fidelity.py"))
+            fid3 = _ilu3.module_from_spec(spec); spec.loader.exec_module(fid3)
+            import numpy as _np3
+            contacts, leads = [], []
+            for tt in pp.get("times", []):
+                raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(tt), "-i", a.mp4, "-frames:v", "1",
+                                      "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+                fr = _np3.frombuffer(raw, dtype=_np3.uint8).reshape(p["height"], p["width"]).astype(_np3.float32)
+                x0, y0, x1, y1 = [int(v) for v in pp["region"]]
+                sub = fr[y0:y1, x0:x1]
+                contacts.append(fid3.hand_contacts(sub))
+                leads.append(fid3.head_lead(sub[:, :pp.get("figure_w", sub.shape[1])]))
+            need = int(pp.get("min_contacts", 2)); lead_floor = float(pp.get("min_head_lead", 0.10))
+            bad_c = [c for c in contacts if c is None or c < need]
+            bad_l = [l for l in leads if l is None or l < lead_floor]
+            if bad_c:
+                push_err = f"hands not both on the stone at {len(bad_c)}/{len(contacts)} sampled beats (contacts {contacts})"
+            elif bad_l:
+                push_err = f"head does not lead the feet at {len(bad_l)}/{len(leads)} beats (head_lead {leads}, floor {lead_floor})"
+            push_detail = f"contacts {contacts}, head_lead {leads}"
+        except Exception as e:
+            push_err = f"push pose could not be measured: {e}"
+            push_detail = push_err
+    else:
+        push_detail = "no push_pose declared in the plan"
+    chk("figure pushes: both hands on the prop, head leading", push_err is None, push_err or push_detail)
+
+
+    # -- rig geometry, read from the builder's own joint log -----------------------------
+    # Declared geometry, not pixels: the joints are the numbers the rig drew, and the prop
+    # rotation is the angle it applied. A mask inferred from the picture is how a harness
+    # counted the stone as figure on 11 Dec.
+    kin2 = os.path.splitext(a.mp4)[0] + ".kinematics.json"
+    if not os.path.exists(kin2):
+        chk("rig geometry: knees, hip, trailing leg, slip, stride, spin", False,
+            f"no {os.path.basename(kin2)} beside the film: rig geometry unmeasured")
+    else:
+        try:
+            import importlib.util as _ilup
+            _sp = _ilup.spec_from_file_location(
+                "pose_audit", os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "pose_audit.py"))
+            _pa = _ilup.module_from_spec(_sp); _sp.loader.exec_module(_pa)
+            _cfg = {k: T.get(k) for k in ("knee_min_clearance_px", "push_hip_min_px", "trailing_leg_ext",
+                                          "trailing_knee_clearance_px", "foot_slip_max_px", "stone_rot_min_deg",
+                                          "stone_rot_rate_deg_s", "stone_turns_min", "roll_window_s",
+                                          "roll_window_dead_deg")}
+            with open(kin2, encoding="utf-8") as _fh:
+                _res = _pa.audit(json.load(_fh), actor_id="doer", cfg=_cfg)
+            _pv = _pa.verdict(_res)
+            for _k, _label in (("knee_clearance", "knees stay off the ground"),
+                               ("push_hip", "hip height while pushing"),
+                               ("trailing_leg", "trailing leg drives out to 90-95% of reach"),
+                               ("trailing_knee", "trailing knee clearance"),
+                               ("foot_slip", "planted foot does not skate"),
+                               ("stride_alternation", "legs alternate, never frozen"),
+                               ("stone_rotation", "stone spins a full turn while rolling"),
+                               ("stone_rotation_windows", "stone turns in every 3 s window of the roll"),
+                               ("stone_turns", "stone turns at least two and a half times")):
+                _ok, _det = _pv[_k]
+                chk(_label, _ok, _det)
+        except Exception as _e:
+            chk("rig geometry: knees, hip, trailing leg, slip, stride, spin", False,
+                f"pose audit could not run: {_e}")
+
+    fails = [c for c in checks if not c["pass"]]
+    print(f"\n{os.path.basename(a.mp4)}  {dur}s  {p['width']}x{p['height']}")
+    print(f"  library {LIB_INFO['path']} v{LIB_INFO['version']} rules sha256 {LIB_CONTENT[:12]} "
+          f"(file {LIB_HASH[:12]}, {LIB_INFO['rule_count']} rules, generated {LIB_INFO['generated_at']})")
+    print(f"  plan    {plan_path}" + (f"  cited {', '.join(cited)}" if cited and not plan_err else ""))
+    for c in checks:
+        print(f'  {"PASS" if c["pass"] else "FAIL"}  {c["check"]:<44} {c["detail"]}')
+    print(f"\n  {len(checks) - len(fails)}/{len(checks)} pass" + ("" if not fails else "  -> REFUSED"))
+    out = {
+        "file": a.mp4, "duration_s": dur, "checks": checks,
+        "passed": len(checks) - len(fails), "total": len(checks), "library": LIB_INFO,
+        "plan": {"path": plan_path, "cited": cited, "error": plan_err,
+                 "source_video": (plan or {}).get("source_video")},
+    }
+    dest = a.json_out or os.path.join(os.path.dirname(os.path.abspath(a.mp4)), os.path.basename(a.mp4) + ".gate.json")
+    with open(dest, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=1, ensure_ascii=False)
+    return 0 if not fails else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

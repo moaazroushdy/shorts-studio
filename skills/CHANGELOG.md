@@ -1,0 +1,53 @@
+## v1.1.5 (2026-12-11, 16:18) - end card out of the seam labels, and an honest handover
+
+- End card: the seam labels ("SAME STONE", "DAY 100") are no longer drawn under the end card. "FOLLOW / FOR MORE" sat on top of them at 24 s, which the strip showed and the overlap check did not, because the end card was not in the label log.
+- The trailing-leg rule is measured while the ground is still. Averaging it across travelling frames mixed a walk into a push and reported 0.827 for a stance that only exists while chipping; the honest number in the braced window is 0.827 and it is still under 0.90, so the pose itself is short, not the measurement.
+- Tried and reverted: releasing the brace while the ground is still (days 46-50). It skated him 27.9 px, worse than the 14.3 px speed-based handover, so the speed-based release stays until the handover is solved properly.
+- State carried forward, unchanged from v1.1.4 except where named: gate 21/31, rig geometry 4 of 7, slip 14.3 px in the 1.4 s handover at 10.8-12.2 s.
+
+## v1.1.4 (2026-12-11, 15:59) - the rig-geometry gate and the counter-comparison workflow
+
+- New workflow, saved as an asset rather than used once: `workflows/counter-comparison-30m/WORKFLOW.md`. Capture, rig numbers, one scroll integral, world-space stage, gate table, choreography to the second, and the four rules that protect the workflow.
+- New instrument `build/pose_audit.py`: reads the builder's own joint log (`<film>.kinematics.json`) and measures knee clearance, push hip height, trailing-leg extension and its knee clearance, planted-foot slip against the ground scroll, stride alternation, and cumulative stone rotation. Declared geometry only, nothing inferred from pixels.
+- Six new gate thresholds, wired as seven checks: knee 24 px, push hip 115 px, trailing leg 0.90-0.95 of reach, trailing knee 35 px, foot slip 6 px, stone rotation 360 deg (the user's look bar is 1000 deg; the gate refuses below one full turn).
+- `build_rules.py` now refuses a lesson line that already carries a bracketed discipline and a parenthetical source, or a doubled prefix. It found 22 such lines across 7 skills that had been double-parsed; all cleaned. 128 rules, 32 thresholds, 102 lessons.
+- `teardowns/cap2.js` captures unmuted through an AudioContext into a 0.0001 gain sink, and reports `audio_mode`, `audio_ok`, `silent_share` and `views_read_at`. A blocked autoplay marks the audio absent and empties the sample array, so no loudness, bed or accent metric can be invented from a track we muted ourselves.
+- Film: ground speed is zero while he chips (days 1-52), the braced stance hands over to the stride as the stone breaks loose, and the halt is the ground stopping rather than a blend overriding his feet. The stone's 1.18 rotation fudge is gone: it now turns at exactly the rate its ground travel implies, 709.8 deg against 709.9 implied.
+- Honest state on the film: 21/31 gate checks, rig geometry 4 of 7. Still failing: trailing-leg extension 0.827 of reach, trailing knee clearance 31.7 px, planted-foot slip 14.3 px in the 1.4 s handover at 10.8-12.2 s. motion_qa: 3 defects (overthinker handF 32.2 px at t=0, doer handF 14.7 px at 2.8 s, doer footB 8.2 px at 10.8 s).
+
+## v1.1.3 (2026-12-11, 15:16) - merge of the parent's v2 handoff
+
+- The parent's v2 archive (`v2-handoff-5f9bdc0c.zip`, 102 files) is the new master. `build/motion_qa.py` is now part of the tree and `gate.py` calls `motion_qa.audit(kframes)`, so the kinematic checks (hand and foot drift at contact) run on every gate. His patch is not re-applied.
+- The library hash is no longer a blocker, per the user's cancel instruction: `gate.py` prints "note: plan built against library X, current Y" instead of refusing, and `build/plan.py` prints a note when a SKILL.md changed since rules.json instead of exiting. Checks that measure the film are untouched.
+- Six lessons in `studio-standard/SKILL.md` arrived from v2 with a doubled prefix and a doubled source ("- [caption] - [caption] ... (source: A, N views) (source: A, N views)"). The duplicate prefix and the first parenthetical were removed, leaving one title and the numeric source.
+- New lesson (studio-standard): an instrument declares its regions from geometry the builder already knows, never from a heuristic over the pixels being measured. Written from today's two failures: the silhouette mask that counted the stone as figure and reported 0.175 -> 0.264 from a broken mask, and the hand-tracked rotation check that read 102 and 147 deg/s where the frames show 4 to 5.
+- rules.json rebuilt: 122 rules (20 gate thresholds, 102 lessons from 20 skills), content sha256 6edf9b2a2b4310eb91ef38782e2b37b1083bb2b07d004261d116d0eca3500fba. Manifest rebuilt: 70 files, 21 skills, digest 56fc2cd39ce803eb35eb6af92bd29e0dcc55d67894b041a0add3bba3802619d7.
+
+## v1.1.2 (2026-12-11, noon)
+
+- New rule recorded from a real failure: a video's channel is read from its own watch page, never inferred from the listing it appeared in. A 56-row table captured off one shorts page resolved to 51 STICK TO IT videos and 5 MindFrame Animation videos, and the mix produced a false claim that a 13.9M film belonged to the smaller channel. Tables are now grouped by channel and every view count carries the read time.
+- `build/score.py` added: the scorecard that compares a finished film against a measured source profile, element by element, with tolerances.
+- `gate.py` caption-band check changed from "lowest dark row" to text detection by two-axis gradient. Reason: on a near-black stage every row is dark, so the old check reported the stage floor, and a white slab edge read as text. Thresholds unchanged; verified on a light film (15.0%) and a dark film (28.1%).
+- rules.json rebuilt; the exact count and content hash are printed by `skills/build_rules.py`.
+
+## v1.1.1 (2026-12-11, morning)
+
+- MANIFEST.md regenerated by the new `build_manifest.py`: every file inside every skill directory is hashed (`qa-gate/check.py` included), plus `rules.json`, `gate_rules.src.json`, `build_rules.py`, `build_manifest.py` and `CHANGELOG.md`. 26 files, 20 skills. Compiled artifacts (`__pycache__/`, `*.pyc`) are skipped and the skip is stated in the manifest.
+- The manifest now carries a single **library digest**: sha256 over the sorted `<path> <sha256>` lines. `python3 build_manifest.py --check` recomputes every hash and the digest and exits non-zero on any difference.
+- rules.json rebuilt: 107 rules (20 gate thresholds, 87 lessons from 20 skills), content sha256 e0d0485023faacb2805a6918acf6ea6af8a6b54d82646401470a9fa479b3f126.
+- Lane split recorded in the skills: the sales and talking-head lane (UwMS0J2eTXE) and the live-action Arabic sales lane (V-yHcgYqV_w, SlqWlvhWYNw, xa7lBpE4elU) each carry their own measured numbers, labelled as hypotheses, and neither is drawing-lane evidence.
+
+## 2026-12-10 (night, mindframe batch)
+
+- New skill `drawing-and-colour`: layer stack, one ground band, cast colour budget (neutral plus one accent), staging sizes at 1080/360, contrast floors, colour's two jobs, the muted test.
+- `story-and-hook` sections 9 and 10: the three structures measured in @mindframeanim (comparison, ladder, climb against the voice), the end-verdict rule, payoff timing 67-97% (median 81%), and how to reuse a source structure without copying its surface.
+- Lessons added from five measured films: story-and-hook 5, movement-and-animation 2, edit-and-rhythm 2, studio-standard 2, colour-and-grade 2, success-factors 1, drawing-and-colour 3.
+- rules.json regenerated: 91 rules (20 gate thresholds, 71 lessons from 19 skills), content sha256 5d1a93862883.
+- stick1 still REFUSED by the gate: it cites the old library hash and it has no measured source video.
+
+# Studio skills library changelog
+
+## 1.1.0 - 2026-12-10
+- Clarified the series-distribution lesson: preserve a recognizable grammar, never repeat the content or idea; the anti-interchangeable rule takes precedence. Source nh37LqGWfwU supports the recurring visual grammar, not repeated content.
+
+The supplied baseline had no declared library version; 1.1.0 is the first explicit version label for this updated release.
