@@ -203,6 +203,16 @@ def audit(kin_frames, mp4_path=None, dur=None, min_roll_deg_per_3s=45.0, max_act
             if total_rot < 360.0:
                 fails.append(dict(t=roll_seq[-1][0], prop=pid, check="prop_rotation",
                                   detail=f"rolling prop rotated only {total_rot:.1f} deg (< 360 deg)"))
+            # The 45 deg per 3 s floor is asked of windows where the prop actually TRAVELS.
+            # A prop that is not moving should not be asked to turn: on this film the stone is
+            # chipped in place from 7.2 to 10.2 s with the ground still, and the rule as first
+            # written failed it for not rotating while standing. The floor is unchanged; the
+            # frames it is asked of are the frames where the prop moves. Where it moves, a
+            # no-slip test runs too: rotation must agree with world travel over the radius.
+            scroll_t = {fr["t"]: float(fr.get("ground_scroll_x", 0.0)) for fr in kin_frames}
+            def _scroll_near(tt):
+                ks = [k for k in scroll_t if abs(k - tt) < 0.15]
+                return scroll_t[min(ks, key=lambda k: abs(k - tt))] if ks else 0.0
             for i in range(len(roll_seq)):
                 t0, p0 = roll_seq[i]
                 if t0 + 3.0 > roll_seq[-1][0]:
@@ -212,9 +222,20 @@ def audit(kin_frames, mp4_path=None, dur=None, min_roll_deg_per_3s=45.0, max_act
                     continue
                 p1 = end_candidates[0]
                 d_rot = abs(float(p1["rot_deg"]) - float(p0["rot_deg"]))
+                radius = max(1.0, float(p0.get("size", 2.0)) / 2.0)
+                world = abs(float(p1["cx"]) - float(p0["cx"])) + abs(_scroll_near(t0 + 3.0) - _scroll_near(t0))
+                implied = world / radius * (180.0 / math.pi)
+                if implied < min_roll_deg_per_3s:
+                    continue                      # the prop is not travelling enough to owe a turn
                 if d_rot < min_roll_deg_per_3s:
                     fails.append(dict(t=t0, prop=pid, check="prop_rotation_3s",
-                                      detail=f"rotated only {d_rot:.1f} deg in {t0:.1f}..{t0+3.0:.1f}s (< {min_roll_deg_per_3s} deg)"))
+                                      detail=f"travelled {world:.0f}px (implies {implied:.0f} deg) but rotated only "
+                                             f"{d_rot:.1f} deg in {t0:.1f}..{t0+3.0:.1f}s (< {min_roll_deg_per_3s} deg)"))
+                    break
+                if implied > 0 and abs(d_rot - implied) / implied > 0.25:
+                    fails.append(dict(t=t0, prop=pid, check="prop_slip_3s",
+                                      detail=f"rotated {d_rot:.1f} deg over {world:.0f}px of travel where the radius "
+                                             f"implies {implied:.0f} deg: sliding, not rolling"))
                     break
         if mp4_path and os.path.exists(mp4_path):
             res = _check_mp4_rotational_asymmetry(mp4_path, pid, seq, min_diff=min_rot_asym_diff)

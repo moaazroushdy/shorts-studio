@@ -32,6 +32,7 @@ REQUIRED_SKILLS = ("story-and-hook", "edit-and-rhythm")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--film", required=True, help="output name, e.g. stick1")
+    ap.add_argument("--what-is-ours", default="", help="one line: what this film has that the source does not")
     ap.add_argument("--idea", required=True, help="the one idea, one line")
     ap.add_argument("--hook", required=True, help="the hook line: what the first 3 seconds say")
     ap.add_argument("--cite", required=True, help="comma-separated rule ids this film obeys")
@@ -105,6 +106,14 @@ def main():
             f"skills/build_rules.py), or name one of: {', '.join(sorted(known))}"
         )
 
+    if len(a.what_is_ours.strip()) < 15:
+        sys.exit(
+            "plan: --what-is-ours must name, in one line, what this film has that the source does "
+            "not: its own subject, script or drawing. A measured source supplies the shape, never the "
+            "content (marketing-and-distribution lesson L-originality, from YouTube's originality "
+            "policy of 1 Oct 2026)."
+        )
+
     plan = {
         "film": a.film,
         "source_video": {
@@ -113,6 +122,7 @@ def main():
             "structure": a.source_structure.strip(),
             "in_our_teardowns": sv in known,
         },
+        "what_is_ours": a.what_is_ours.strip(),
         "idea": a.idea,
         "hook": a.hook,
         "cited": cited,

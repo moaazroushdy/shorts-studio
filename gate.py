@@ -248,7 +248,8 @@ def main():
         (v.get("first_motion_s") is not None and v["first_motion_s"] <= T["hook_motion_s"]),
         f'first motion {v.get("first_motion_s")}s')
     chk(f"no still picture over {T['max_still_s']}s", v["longest_still_s"] <= T["max_still_s"],
-        f'longest still {v["longest_still_s"]}s at {v["longest_still_at_s"]}s')
+        f'longest still {v["longest_still_s"]}s at {v["longest_still_at_s"]}s; '
+        f'moving area inside that window {v.get("still_window_moving_share")} (still = under 0.005)')
 
     if is_continuous_cmp:
         # Source-calibrated motion, measured by one function on both sides (measure._clean_pass).
@@ -433,6 +434,10 @@ def main():
         missing = [f for f in fields if not str(details.get(f) or "").strip()]
         if missing:
             dl_err = f"plan names no {', '.join(missing)}: a shot without a detail is a diagram"
+    ours = str((plan or {}).get("what_is_ours") or "").strip()
+    chk("plan names what is ours that the source does not have", len(ours) >= 15,
+        ours if ours else "no what_is_ours line: a replica must add its own subject, script or drawing")
+
     chk("plan carries the details law", dl_err is None,
         dl_err or " + ".join(str(details.get(f))[:26] for f in fields))
 

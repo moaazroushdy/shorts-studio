@@ -26,3 +26,9 @@ No retention, completion or click-through number is available to us from outside
 - [virality] The first 3 s are a clip from a different video (a girl with a Coke glass across her eyes, red arrow overlay) and the campaign footage only starts after it. A spliced hook that never returns is allowed as long as the body answers its promise within about 4 s. (source: AgsHs9AnKvk, 36M views)
 - [virality] Counter comparison with visible physical transformation and zero cuts holds muted strangers across borders, delivering payoff at 80-86% before blurring into the end card. (source: jpj3u8o8pv0, 13932201 views)
 - [virality] Keep Frame 0 instantly readable in <1s and strip every dead frame after payoff so rewatch loop friction is zero. (source: uwitWUcnC7U, 88M views)
+
+
+
+- [measurement] Every number we quote names its metric and its read date, because a public view counts from the first frame since 24 Aug 2026 and is not comparable with anything counted before it (source: YouTube-blog, 19 Aug 2026)
+- [measurement] Loops do not count as engaged views, so nothing in a film is designed for replays: the only lever is the first seconds (source: YouTube-Help, read 11 Dec 2026)
+- [rhythm] No cut-cadence rule: a controlled experiment on a talking-head clip found higher pacing reduced completion and that the edge of disruptive cuts shrinks as their frequency rises, so pace is judged by the gate and the measured source, never by a slogan (source: Marketing-Trends-Congres, N=242)

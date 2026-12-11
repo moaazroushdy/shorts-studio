@@ -51,3 +51,30 @@
 - Clarified the series-distribution lesson: preserve a recognizable grammar, never repeat the content or idea; the anti-interchangeable rule takes precedence. Source nh37LqGWfwU supports the recurring visual grammar, not repeated content.
 
 The supplied baseline had no declared library version; 1.1.0 is the first explicit version label for this updated release.
+
+## 2026-12-11 - Shorts algorithm patch (seven rules in, eight refused)
+
+Content sha256 before: a898b8f9484ffa34fb0cad761dbc41e9ec4c757c5e6847e29f773ae569d6486f (153 rules,
+44 thresholds and 109 lessons). After: 7bf78089628f83a0b0c213c79f6045eb4893211d33539661f28254a31da6721a
+(160 rules, 44 thresholds and 116 lessons).
+
+Applied from the research patch of 11 Dec, mapped onto this tree's skill names: marketing-distribution
+to marketing-and-distribution, virality to virality-and-algorithm, hook to story-and-hook, packaging to
+marketing-and-distribution because there is no packaging skill here.
+- Originality from 1 Oct 2026: a measured source supplies the shape, never the content. This one changes
+  behaviour, and the plan template now carries the line naming what is ours.
+- The seed test: a new Short is shown to a seed audience first and widens or tapers from the response.
+- Every number names its metric and its read date, because a public view counts from the first frame
+  since 24 Aug 2026 and is not comparable with a count read before that.
+- Loops do not count as engaged views, so nothing is designed for replays.
+- A Short now has a separate cover, cropped toward 3:2, so text stays off the edges.
+- The hook window stays 0.0-0.5 s: 1.5 s is ad research, not a YouTube number.
+- No cut-cadence rule: the one controlled experiment found higher pacing reduced completion.
+
+Eight claims refused, each with its reason, in skills/references/shorts-algorithm-2026-12.md. They stay
+refused. The corrected reason sentence is recorded there too: the marketing sources do not agree with
+each other, they contradict each other - four windows, no sample, no date, no method.
+
+Note on format: six of the seven arrived with a prose source parenthetical that the library parser does
+not accept (it wants a short source token and a second field). They were normalised to
+(source: Publisher, date) with the rule text unchanged, which is why the count moved by exactly seven.

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-11.11",
+  "version": "2026-12-11.12",
   "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
   "rules": [
     {
@@ -38,7 +38,7 @@
       "value": 3.0,
       "unit": "s",
       "skill": "edit-and-rhythm",
-      "why": "A held still picture reads as a stall, not a beat. Three seconds is the longest a short can sit on one image without a change of state."
+      "why": "A held still picture reads as a stall, not a beat. Three seconds is the longest a short can sit on one image without a change of state. DEFINITION CHANGED 11 Dec 2026: \"still\" used to mean whole-frame mean pixel difference under 1.0, which on a dark frame with a small moving subject reads a working panel as frozen (measured: 4.4% of the picture moving every frame while the mean sat at 0.26-1.78). It now means moving area under 0.5% of the picture. The 3.0 s window is unchanged. The check prints the moving area inside the longest still window on every run so a film that scrapes over 0.5% is visible as scraping."
     },
     {
       "id": "gate.max_gap_s",

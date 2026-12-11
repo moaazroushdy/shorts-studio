@@ -199,6 +199,7 @@ def visual(path):
         "change_times": [round(x, 2) for x in events],
         "longest_still_s": round(max((b - a) for a, b in runs), 2) if runs else 0.0,
         "still_definition": "moving area below 0.5% of the picture",
+        "still_window_moving_share": round(float(_share[max(0, int(longest[0] * FPS)):max(1, int(longest[1] * FPS))].mean()), 4) if runs else 0.0,
         "longest_still_at_s": round(max(runs, key=lambda r: r[1] - r[0])[0], 2) if runs else 0.0,
         "stills_over_2s": [[round(a, 2), round(b, 2)] for a, b in runs if b - a > 2.0],
         "first_motion_s": round(float(t[np.argmax(per_frame > 1.0)]), 2) if (per_frame > 1.0).any() else None,

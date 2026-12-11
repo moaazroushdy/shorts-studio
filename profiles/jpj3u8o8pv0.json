@@ -111,7 +111,7 @@
         0.98,
         0.71
       ],
-      "recipe_note": "Measured by a 60 Hz in-browser tap with grain NOT suppressed. His gate compares this against a 270x480 10 fps grain-suppressed pass, so the two are different recipes and the ratio is not like for like. Kept for traceability. The like-for-like reference is profiles/jpj3u8o8pv0_cleanref.json, produced by build/deconstruct.py on the source mp4."
+      "recipe_note": "Measured by a 60 Hz in-browser tap with grain NOT suppressed. Kept for traceability; the like-for-like reference is profiles/jpj3u8o8pv0_cleanref.json, measured by build/deconstruct.py on the source mp4 with the same function the gate uses on the film."
     }
   }
 }
