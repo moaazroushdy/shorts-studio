@@ -25,8 +25,8 @@ from studio import W, H, lerp, seg, ease_io, ease_out, clamp, smooth
 
 DUR = 50.0
 FPS = 30
-GROUND = 1240
-BAR_Y = 620
+GROUND = 1330
+BAR_Y = 660
 PAYOFF_T = 43.0          # 86.0% of the runtime
 COUNTER_END = 43.0       # the counters reach their last state at the payoff, then hold
 QUIT_T = 8.0             # the one who quits at 8
@@ -53,29 +53,82 @@ BASE = C.stage(
     panels=[dict(y0=0, y1=H, ground_y=GROUND, edge=(122, 96, 62), edge2=(58, 46, 30))],
     sky=((9, 9, 13), (36, 31, 34)),
     floor=((46, 41, 38), (17, 15, 15)),
-    haze=(GROUND - 280, GROUND + 24, (122, 96, 60), 30),
+    haze=(GROUND - 300, GROUND + 30, (140, 108, 64), 46),
     lamps=[
-        dict(x=140, y=330, ground_y=GROUND, spread=300, pool_rx=280, pool_ry=46, strength=0.50,
-             colour=(198, 150, 94)),
-        dict(x=940, y=330, ground_y=GROUND, spread=300, pool_rx=280, pool_ry=46, strength=0.50,
-             colour=(198, 150, 94)),
+        dict(x=140, y=330, ground_y=GROUND, spread=300, pool_rx=280, pool_ry=46, strength=0.66,
+             colour=(206, 158, 96)),
+        dict(x=940, y=330, ground_y=GROUND, spread=300, pool_rx=280, pool_ry=46, strength=0.66,
+             colour=(206, 158, 96)),
     ],
 )
 
-# the alley itself: brick courses, a chain-link fence across the bottom, a kerb
+# the alley itself: brick courses with real tonal variation, soil pipes, a doorway with light
+# spill, a fire escape, a hanging bulb, a drain, puddles and props that sit still. The source's
+# stage is dense; a flat black wall behind the figures was the first thing the comparison showed.
 _bd = S.ImageDraw.Draw(BASE)
-for _y in range(60, GROUND, 92):
-    _bd.line([(0, _y), (W, _y)], fill=(24, 21, 22), width=2)
-    _off = 46 if (_y // 92) % 2 else 0
-    for _x in range(_off, W, 92):
-        _bd.line([(_x, _y), (_x, _y + 92)], fill=(22, 19, 20), width=2)
-_bd.rectangle([0, GROUND + 6, W, H], fill=(20, 19, 20))
-for _k in range(-40, W + 40, 44):
-    _bd.line([(_k, GROUND + 18), (_k + 120, H)], fill=(52, 52, 56), width=2)
-    _bd.line([(_k, H), (_k + 120, GROUND + 18)], fill=(52, 52, 56), width=2)
-_bd.line([(0, GROUND + 6), (W, GROUND + 6)], fill=(96, 86, 70), width=4)
+for _y in range(40, GROUND, 76):
+    _bd.line([(0, _y), (W, _y)], fill=(30, 26, 27), width=3)
+    _off = 38 if (_y // 76) % 2 else 0
+    for _x in range(_off, W, 76):
+        _bd.line([(_x, _y), (_x, _y + 76)], fill=(28, 24, 25), width=3)
+        _t = S.h01("brick", _x, _y)
+        if _t > 0.62:
+            _bd.rectangle([_x + 4, _y + 4, _x + 68, _y + 68],
+                          fill=(38 + int(10 * _t), 32 + int(8 * _t), 30 + int(6 * _t)))
 
+# two soil pipes running the full height, with collars
+for _px, _w in ((96.0, 26), (1004.0, 22)):
+    _bd.rectangle([_px - _w // 2, 60, _px + _w // 2, GROUND], fill=(58, 54, 50))
+    _bd.rectangle([_px - _w // 2, 60, _px + _w // 2, GROUND], outline=(24, 22, 22), width=3)
+    for _cy in range(140, GROUND - 40, 210):
+        _bd.rectangle([_px - _w // 2 - 6, _cy, _px + _w // 2 + 6, _cy + 20], fill=(72, 68, 62),
+                      outline=(26, 24, 24), width=2)
 
+# a doorway on the left with light spilling out of it
+_bd.rectangle([150, 700, 350, GROUND - 6], fill=(46, 36, 26), outline=(20, 18, 18), width=6)
+_bd.rectangle([166, 716, 334, GROUND - 12], fill=(58, 45, 32))
+_bd.rectangle([166, 716, 334, GROUND - 12], outline=(30, 24, 20), width=4)
+_bd.rectangle([166, 716, 334, 760], fill=(96, 70, 44))
+for _k in range(6):
+    _bd.line([(166, 760 + _k * 96), (334, 760 + _k * 96)], fill=(44, 34, 24), width=3)
+
+# a fire escape on the right: two platforms and a ladder
+for _py in (470, 900):
+    _bd.rectangle([820, _py, 1060, _py + 16], fill=(86, 80, 72), outline=(24, 22, 22), width=3)
+    for _bx in range(830, 1056, 34):
+        _bd.line([(_bx, _py + 16), (_bx, _py + 84)], fill=(76, 70, 64), width=3)
+    _bd.line([(820, _py + 84), (1060, _py + 84)], fill=(76, 70, 64), width=3)
+for _k in range(14):
+    _bd.line([(1006, 486 + _k * 30), (1046, 486 + _k * 30)], fill=(70, 66, 60), width=4)
+
+# the floor: kerb, drain, puddles, loose stones
+_bd.rectangle([0, GROUND + 6, W, H], fill=(26, 24, 23))
+for _k in range(-40, W + 40, 38):
+    _bd.line([(_k, GROUND + 16), (_k + 120, H)], fill=(58, 58, 62), width=2)
+    _bd.line([(_k, H), (_k + 120, GROUND + 16)], fill=(58, 58, 62), width=2)
+_bd.line([(0, GROUND + 6), (W, GROUND + 6)], fill=(108, 96, 76), width=5)
+_bd.line([(150, 60), (150, 560)], fill=(40, 38, 34), width=3)
+_bd.ellipse([128, 556, 172, 600], fill=(250, 226, 160), outline=(28, 26, 24), width=3)
+_bd.ellipse([132, 560, 168, 592], fill=(255, 244, 208))
+_bd.rectangle([430, GROUND + 22, 640, GROUND + 62], fill=(40, 40, 42), outline=(84, 80, 72), width=3)
+for _k in range(6):
+    _bd.line([(444 + _k * 32, GROUND + 26), (444 + _k * 32, GROUND + 58)], fill=(78, 76, 70), width=4)
+for _cx, _cy, _rx in ((250, GROUND + 120, 150), (700, GROUND + 250, 200), (960, GROUND + 400, 130)):
+    _bd.ellipse([_cx - _rx, _cy - _rx * 0.26, _cx + _rx, _cy + _rx * 0.26], fill=(30, 32, 35))
+    _bd.ellipse([_cx - _rx * 0.6, _cy - _rx * 0.12, _cx + _rx * 0.2, _cy + _rx * 0.04], fill=(38, 42, 46))
+for _k in range(70):
+    _sx = S.h01("st", _k) * W
+    _sy = GROUND + 24 + S.h01("sy", _k) * (H - GROUND - 60)
+    _sr = 3 + 5 * S.h01("sr", _k)
+    _bd.ellipse([_sx - _sr, _sy - _sr * 0.6, _sx + _sr, _sy + _sr * 0.6],
+                fill=(44, 42, 40) if _k % 3 else (34, 33, 32))
+
+# props that sit still: two crates and a barrel against the fence
+_bd.rectangle([60, GROUND - 96, 190, GROUND - 4], fill=(96, 70, 44), outline=(26, 22, 20), width=5)
+_bd.line([(60, GROUND - 60), (190, GROUND - 60)], fill=(64, 46, 28), width=4)
+_bd.rectangle([196, GROUND - 66, 290, GROUND - 4], fill=(84, 62, 40), outline=(26, 22, 20), width=4)
+_bd.ellipse([700, GROUND - 132, 800, GROUND - 4], fill=(62, 64, 68), outline=(24, 24, 26), width=5)
+_bd.ellipse([706, GROUND - 128, 794, GROUND - 96], fill=(78, 80, 84))
 # ---------------------------------------------------------------- choreography
 def bar_dy(t):
     """The bar is loaded: it dips and shivers under the three bodies."""
@@ -105,7 +158,7 @@ def reps_obs(t):
     return int(round(1 + 999 * (0.35 * u + 0.65 * u * u)))
 
 
-H = 380.0
+H = 470.0
 
 
 def _hang(t, i):
@@ -115,15 +168,15 @@ def _hang(t, i):
     phase = (1.571, 3.671, 4.971)[i]
     up = pull_u(t, phase, rate)
     by = BAR_Y + bar_dy(t)
-    hip_y = by + 232.0 - 24.0 * up
+    hip_y = by + 261.0 - 26.0 * up
     sway = 3.6 * math.sin(t * 1.6 + i * 2.0)
     hip = (x + sway, hip_y)
     hand_y = by + 5.0
     handF = (x + 70.0, hand_y)
     handB = (x - 70.0, hand_y)
     swing = 9.0 * math.sin(t * 2.3 + i * 1.7)
-    footF = (x + 20.0 + swing, hip_y + 168.0 - 8.0 * up)
-    footB = (x - 20.0 + swing * 0.7, hip_y + 172.0 - 6.0 * up)
+    footF = (x + 22.0 + swing, hip_y + 205.0 - 10.0 * up)
+    footB = (x - 22.0 + swing * 0.7, hip_y + 210.0 - 8.0 * up)
     if i == 2 and t >= ARM_T:
         handB = (x - 4.0, hip_y - 0.30 * H + 14.0)
     return dict(x=x, hip=hip, handF=handF, handB=handB, footF=footF, footB=footB, mode="react")
@@ -136,11 +189,11 @@ def quitter(t):
     if t < 9.0:
         u = clamp((t - QUIT_T) / 1.0)
         e = u * u
-        hip_y = lerp(BAR_Y + bar_dy(t) + 232.0 - 24.0 * pull_u(t, 1.571), GROUND - 0.455 * H, e)
+        hip_y = lerp(BAR_Y + bar_dy(t) + 261.0 - 26.0 * pull_u(t, 1.571), GROUND - 0.455 * H, e)
         hip = (250.0 + 4.0 * u, hip_y)
         return dict(x=250.0, hip=hip, handF=(hip[0] + 46.0, hip_y - 40.0 + 48.0 * u),
                     handB=(hip[0] - 46.0, hip_y - 40.0 + 48.0 * u),
-                    footF=(hip[0] + 24.0, hip_y + 168.0), footB=(hip[0] - 24.0, hip_y + 172.0),
+                    footF=(hip[0] + 26.0, hip_y + 205.0), footB=(hip[0] - 26.0, hip_y + 210.0),
                     mode="react")
     if t < 14.6:
         u = ease_io(seg(t, 9.0, 14.6))
@@ -157,9 +210,9 @@ def quitter(t):
     # sitting against the fence, head down, still breathing: he is not coming back up
     br = 4.2 * math.sin(t * 2.0) + 1.6 * math.sin(t * 3.3)
     x = 930.0 + 3.0 * math.sin(t * 1.3)
-    hip = (x, GROUND - 86.0 + br * 0.4)
-    return dict(x=x, hip=hip, handF=(x + 66.0, GROUND - 112.0), handB=(x + 42.0, GROUND - 104.0),
-                footF=(x + 84.0, GROUND - 6.0), footB=(x + 58.0, GROUND - 4.0), mode="react")
+    hip = (x, GROUND - 104.0 + br * 0.4)
+    return dict(x=x, hip=hip, handF=(x + 80.0, GROUND - 138.0), handB=(x + 52.0, GROUND - 128.0),
+                footF=(x + 102.0, GROUND - 6.0), footB=(x + 70.0, GROUND - 4.0), mode="react")
 
 
 def draw_figure(c, t, i):
@@ -182,7 +235,7 @@ def draw_bar(c, t):
         c.rect(px - 9.0, 120.0, 18.0, by - 120.0, fill=(84, 78, 68), outline=C.INK, width=3, r=6)
 
 
-def drift_sheet(c, t, speed=330.0, n=260, col=(78, 70, 60)):
+def drift_sheet(c, t, speed=470.0, n=190, col=(78, 70, 60)):
     """Dust moving across the whole frame at a constant rate: the baseline motion of the alley."""
     for k in range(n):
         y = 150.0 + S.h01("dy", k) * (GROUND - 180.0)
@@ -196,12 +249,12 @@ def weather(c, t):
     """Dry, then rain, then snow. It turns on screen; nothing here is a cut."""
     drift_sheet(c, t)
     C.motes(c, t, 40, 1040, 240, GROUND - 20, n=34, seed="dust", col=(210, 182, 138),
-            drift=40.0, fall=40.0)
+            drift=40.0, fall=150.0)
     r = clamp(seg(t, RAIN_T, RAIN_T + 0.7))
     if r > 0.02:
         rr = r * (1.0 - clamp(seg(t, SNOW_T, SNOW_T + 1.0)))
         if rr > 0.02:
-            C.rain(c, t, -40, W + 40, 160, GROUND, n=int(52 * rr), speed=820.0, slant=0.26,
+            C.rain(c, t, -40, W + 40, 160, GROUND, n=int(40 * rr), speed=820.0, slant=0.26,
                    col=(184, 202, 218), seed="rn")
         for k in range(26):
             sx = S.h01("sp", k) * W
@@ -228,26 +281,26 @@ def draw(t):
     # the third one's arm is gone from 39 s: a sleeve stub where the arm was
     if t >= ARM_T:
         hx = 830.0 + 3.6 * math.sin(t * 1.6 + 4.0)
-        hy = BAR_Y + bar_dy(t) + 232.0 - 24.0 * pull_u(t, 4.971, 1.9) - 0.30 * H
+        hy = BAR_Y + bar_dy(t) + 261.0 - 26.0 * pull_u(t, 4.971, 1.9) - 0.30 * H
         c.circle(hx - 14.0, hy + 22.0, 12.0, fill=(150, 60, 52), outline=C.INK, width=3)
 
     def _hud(c):
-        C.label(c, 250, 196, "MOTIVATION", size=30, color=RED)
-        C.num(c, 250, 268, days_mot(t), size=76, color=WHITE)
-        C.label(c, 250, 330, "DAYS", size=22, color=(216, 200, 176))
-        C.label(c, 540, 196, "DISCIPLINE", size=30, color=AMBER)
-        C.num(c, 540, 268, days_dis(t), size=76, color=WHITE)
-        C.label(c, 540, 330, "DAYS", size=22, color=(216, 200, 176))
-        C.label(c, 830, 196, "OBSESSION", size=30, color=(176, 214, 236))
-        C.num(c, 830, 268, reps_obs(t), size=76, color=WHITE)
-        C.label(c, 830, 330, "REPS", size=22, color=(216, 200, 176))
+        C.label(c, 250, 190, "MOTIVATION", size=40, color=RED)
+        C.num(c, 250, 286, days_mot(t), size=104, color=WHITE)
+        C.label(c, 250, 362, "DAYS", size=28, color=(216, 200, 176))
+        C.label(c, 540, 190, "DISCIPLINE", size=40, color=AMBER)
+        C.num(c, 540, 286, days_dis(t), size=104, color=WHITE)
+        C.label(c, 540, 362, "DAYS", size=28, color=(216, 200, 176))
+        C.label(c, 830, 190, "OBSESSION", size=40, color=(176, 214, 236))
+        C.num(c, 830, 286, reps_obs(t), size=104, color=WHITE)
+        C.label(c, 830, 362, "REPS", size=28, color=(216, 200, 176))
         if t >= PAYOFF_T:
             u = ease_out(seg(t, PAYOFF_T, PAYOFF_T + 0.5))
-            C.label(c, 540, 1340, "TWO STILL HANGING", size=int(54 + 6 * u), color=WHITE)
-            C.label(c, 540, 1414, "ONE WENT HOME AT 8", size=int(42 + 4 * u), color=RED)
+            C.label(c, 540, 1400, "TWO STILL HANGING", size=int(66 + 6 * u), color=WHITE)
+            C.label(c, 540, 1486, "ONE WENT HOME AT 8", size=int(52 + 4 * u), color=RED)
         if t >= 47.2:
             u = ease_out(seg(t, 47.2, 47.8))
-            C.label(c, 540, 1524, "WHICH ONE ARE YOU?", size=int(46 + 6 * u), color=AMBER)
+            C.label(c, 540, 1586, "WHICH ONE ARE YOU?", size=int(56 + 6 * u), color=AMBER)
     C.hud(c, _hud)
     return c.img
 

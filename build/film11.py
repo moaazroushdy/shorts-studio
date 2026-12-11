@@ -87,7 +87,7 @@ for _yb, _s in ((GROUND_T, 1), (GROUND_B, 7)):
 # stone-dotted floor: the desert has a surface, not a brown void
 _fd = S.ImageDraw.Draw(BASE)
 for _gy in (GROUND_T, GROUND_B):
-    for _k in range(90):
+    for _k in range(170):
         _x = S.h01("fx", _gy, _k) * W
         _y = _gy + 8.0 + S.h01("fy", _gy, _k) * (1680.0 - _gy - 8.0)
         _r = 2.0 + 4.0 * S.h01("fr", _gy, _k)
@@ -131,7 +131,7 @@ def cart_x_bot(t):
     return 240.0 + 30.0 * m_bot(t)
 
 
-def _pullers(c, t, ground_y, cx, n=3, h=278.0, lead_colour=WHITE, crew_colour=(196, 190, 178),
+def _pullers(c, t, ground_y, cx, n=3, h=336.0, lead_colour=WHITE, crew_colour=(196, 190, 178),
              seed="w", speed=2.0, stumble=None, actor_prefix="crew", lean=26.0, leader_front=False,
              travel=0.0):
     """n pullers ahead of the cart, on one rope, all striding from frame 0."""
@@ -186,7 +186,7 @@ def draw_top(c, t):
     sand_drift(c, t, 120.0, GROUND_T + 96, "ts", n=120, speed=190.0, col=(206, 170, 116))
     cx = cart_x_top(t)
     lift = 4.0 * math.sin(t * 2.2)
-    C.cart(c, cx, GROUND_T - lift, w=300, h=112, coins=1.0)
+    C.cart(c, cx, GROUND_T - lift, w=346, h=130, coins=1.0)
     # the load shifts under him: the coins are a heap, not a picture of a heap
     for k in range(5):
         gx = cx - 90.0 + 46.0 * k + 6.0 * math.sin(t * 2.6 + k)
@@ -206,7 +206,7 @@ def draw_top(c, t):
     arm_u = 0.5 + 0.5 * math.sin(t * 6.4)
     handF = (hip[0] + 96.0, hip[1] - 88.0 - 26.0 * arm_u) if shout else (hip[0] + 74.0, hip[1] - 30.0)
     C.stick(c, hip, (hip[0] + 58.0, GROUND_T - lift - 26.0), (hip[0] - 30.0, GROUND_T - lift - 26.0),
-            handF, (hip[0] - 40.0, hip[1] - 34.0), h=270.0, facing=1, ground_y=GROUND_T - lift,
+            handF, (hip[0] - 40.0, hip[1] - 34.0), h=322.0, facing=1, ground_y=GROUND_T - lift,
             actor_id="boss", mode="stand", lean=math.radians(-6.0 + 3.0 * math.sin(t * 1.7)),
             head_tilt=0.05, body=(206, 198, 186), head_fill=(230, 224, 214))
     c.line([(hip[0] - 10.0, hip[1] - 74.0), (hip[0] + 12.0, hip[1] - 62.0)], w=9, color=RED, jitter=0)
@@ -231,7 +231,7 @@ def draw_bot(c, t):
     cx = cart_x_bot(t)
     lift_u = seg(t, 4.2, 6.4) * (1.0 - seg(t, 7.4, 8.0))
     lift = 18.0 * (0.5 - 0.5 * math.cos(math.pi * lift_u)) if lift_u > 0 else 0.0
-    C.cart(c, cx, GROUND_B - lift, w=300, h=112, coins=1.0)
+    C.cart(c, cx, GROUND_B - lift, w=346, h=130, coins=1.0)
 
     # three rollers: slid under at 7.6 s, then turning at the rate the travel implies
     roll_u = seg(t, 7.2, 8.4)
@@ -262,16 +262,16 @@ def draw(t):
 
     # HUD in screen space: labels, counters, verdicts
     def _hud(c):
-        C.label(c, 132, 64, "BOSS", size=42, color=RED)
-        C.num(c, 892, 60, m_top(t), size=78, color=WHITE)
-        C.label(c, 892, 118, "METRES", size=24, color=(226, 210, 184))
-        C.label(c, 132, 1050, "LEADER", size=42, color=AMBER)
-        C.num(c, 892, 1046, m_bot(t), size=78, color=WHITE)
-        C.label(c, 892, 1104, "METRES", size=24, color=(226, 210, 184))
+        C.label(c, 132, 60, "BOSS", size=50, color=RED)
+        C.num(c, 892, 58, m_top(t), size=96, color=WHITE)
+        C.label(c, 892, 124, "METRES", size=28, color=(226, 210, 184))
+        C.label(c, 132, 1046, "LEADER", size=50, color=AMBER)
+        C.num(c, 892, 1044, m_bot(t), size=96, color=WHITE)
+        C.label(c, 892, 1110, "METRES", size=28, color=(226, 210, 184))
         if t >= VERDICT_T:
             u = ease_out(seg(t, VERDICT_T, VERDICT_T + 0.55))
-            C.label(c, 540, 872, "BOSS RIDES", size=int(48 + 6 * u), color=RED)
-            C.label(c, 540, 1178, "LEADER PULLS", size=int(48 + 6 * u), color=AMBER)
+            C.label(c, 540, 872, "BOSS RIDES", size=int(60 + 6 * u), color=RED)
+            C.label(c, 540, 1178, "LEADER PULLS", size=int(60 + 6 * u), color=AMBER)
     C.hud(c, _hud)
     return c.img
 

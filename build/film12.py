@@ -75,6 +75,17 @@ for _gy in (GROUND_T, GROUND_B):
     for _k in range(14):
         _x = 60 + _k * 74
         _sd.line([(_x, _gy + 6), (_x, _gy + 34)], fill=(70, 82, 94), width=3)
+    # tiled wall: courses and grout, so the room has a surface and not a flat wash
+    for _ty in range(_gy - 420, _gy, 84):
+        _sd.line([(0, _ty), (W, _ty)], fill=(44, 56, 70), width=2)
+        _off = 46 if (_ty // 84) % 2 else 0
+        for _tx in range(_off, W, 92):
+            _sd.line([(_tx, _ty), (_tx, _ty + 84)], fill=(42, 54, 68), width=2)
+    for _k in range(26):
+        _bx = S.h01("box", _gy, _k) * (W - 80) + 20
+        _by = _gy - 40 - S.h01("by", _gy, _k) * 240
+        _bw = 26 + 40 * S.h01("bw", _gy, _k)
+        _sd.rectangle([_bx, _by, _bx + _bw, _by + _bw * 0.8], fill=(40, 50, 62), outline=(30, 38, 48), width=2)
 
 
 def water_y(t, ground, chin):
@@ -180,16 +191,16 @@ def draw_panel(c, t, which):
 
     # the room: pipe, table, door, and the room never sits still
     C.pipe(c, 128.0, gy - 250.0, burst=1.0, t=t, side=1, col=(104, 128, 142))
-    C.table(c, 560.0, gy, w=230.0, h=150.0)
+    C.table(c, 560.0, gy, w=264.0, h=172.0)
     lit = 0.0
     open_u = 0.0
     if top:
         lit = clamp(seg(t, 31.0, 32.4))
         open_u = clamp(seg(t, 31.0, 32.2))
-    C.exit_door(c, 900.0, gy, h=270.0, w=160.0, open_u=open_u, lit=lit)
+    C.exit_door(c, 900.0, gy, h=306.0, w=180.0, open_u=open_u, lit=lit)
 
     # the man
-    h = 300.0
+    h = 362.0
     # a working body never holds still: 4 px of weight shift on a 2 s cycle, plus breath
     ph = 0.0 if top else 1.7
     hip = (x + 4.0 * math.sin(t * 2.1 + ph), gy + hip_dy - 0.46 * h + 3.0 * math.sin(t * 1.7 + ph))
@@ -243,13 +254,13 @@ def draw(t):
     draw_panel(c, t, "bottom")
 
     def _hud(c):
-        C.label(c, 96, 60, "ACTION", size=32, color=WHITE, anchor="lm")
-        C.num(c, 1004, 58, depth_cm(t, GROUND_T, CHIN_T, drained=True), size=44, color=(196, 220, 236), anchor="rm")
-        C.label(c, 96, 1014, "HOPE", size=32, color=PALE, anchor="lm")
-        C.num(c, 1004, 1012, depth_cm(t, GROUND_B, CHIN_B), size=44, color=(196, 220, 236), anchor="rm")
+        C.label(c, 96, 56, "ACTION", size=40, color=WHITE, anchor="lm")
+        C.num(c, 1004, 58, depth_cm(t, GROUND_T, CHIN_T, drained=True), size=54, color=(196, 220, 236), anchor="rm")
+        C.label(c, 96, 1010, "HOPE", size=40, color=PALE, anchor="lm")
+        C.num(c, 1004, 1012, depth_cm(t, GROUND_B, CHIN_B), size=54, color=(196, 220, 236), anchor="rm")
         if t >= PAYOFF_T:
             u = ease_out(seg(t, PAYOFF_T, PAYOFF_T + 0.5))
-            C.label(c, 540, 250, "WHICH ONE ARE YOU?", size=int(46 + 8 * u), color=WHITE)
+            C.label(c, 540, 250, "WHICH ONE ARE YOU?", size=int(58 + 8 * u), color=WHITE)
     C.hud(c, _hud)
     return c.img
 

@@ -1,3 +1,14 @@
+## v1.1.8 (2026-12-11, 21:55) - the density pass, and the density gate's first numbers
+
+- film10 rebuilt with a set that carries detail: brick courses with tonal variation, two soil pipes with collars, a doorway, a fire escape, a hanging bulb, a drain, puddles, crates and a barrel, plus stronger lamp pools and haze. Cast raised from 380 to 470 px and type from 76 to 104 px. Gate 31/31.
+- film11 and film12 raised to the same language: bigger cast and furniture, bigger labels and counters, tiled walls and scattered crates in the room, a denser desert floor. Both 31/31.
+- First density numbers, measured with build/density_check.py:
+  film10 vs MBghiGJ6Gso: edge_density 0.1513 vs 0.126 (pass), palette 329 vs 224 (pass), char_scale 0.758 vs 0.9896 (refused).
+  film11 vs EmFCKBm33CU: 0.1736 vs 0.2804, 329 vs 594, 0.8667 vs 1.0 (all refused).
+  film12 vs fCuHLv8N8LM: 0.0946 vs 0.1445 (refused), 275 vs 346 (refused), char_scale 0.8583 vs 0.7958 (pass).
+- Two caveats on the baselines, both recorded in density-baseline.json: the MBghiGJ6Gso frame carries the source's own DAY 365 type and counters, and the silhouette measure reads that type as figure, so its char_scale 0.9896 is contaminated; the EmFCKBm33CU figure legitimately spans the frame because the source is two stacked panels.
+- build/density_check.py crashes on a draw log: text_metrics() calls data.get("frames", ...) where the default argument is evaluated eagerly, so a list-shaped labels.json raises AttributeError. The check runs with no --log; label_scale and text_rate are then reported as None rather than enforced.
+
 ## v1.1.7 (2026-12-11, 19:53) - film10, and the three sources measured for the first time
 
 - `build/film10.py`: the third comparison film, MOTIVATION / DISCIPLINE / OBSESSION, 50.0 s, one alley stage, 0 cuts, no voice. Gate 31/31, spec_check PASS. Three counters (days to 8, days to 365, reps to 1000), dry then rain at 24 s then snow at 35 s, the third figure losing an arm at 39 s, payoff at 43.0 s = 86%.
