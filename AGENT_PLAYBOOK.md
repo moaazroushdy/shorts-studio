@@ -77,6 +77,11 @@ When given a reference `.mp4` or teardown/mindframe capture (`data.json` + `shee
 - Spoken Egyptian Arabic (`عامية مصرية`), 5th-grade simplicity, digits over spelled numbers (`100`, `2x`), zero AI contrastive crutches (`"مش مجرد ... بل ..."`), zero invented stats.
 - For title packaging: batch `6–10` hooks across `3+` archetypes and score `25` titles `(Curiosity + Specificity + Emotion)`, shipping only `7+/9`.
 
+### F. Business marketing plans
+- Use `skills/titan-business-growth/SKILL.md` when a business needs a marketing plan: three priced tiers with anchors, objection responses, ranked hooks, per-platform content, 7/30/60/90.
+- Generate it with `python3 skills/titan-business-growth/generate.py --brief <brief>.json --slug <slug>`. Every film in the brief gets a `build/plans/<film>.plan.json` from `build/plan.py`, so the gate applies unchanged.
+- Frameworks are doctrine, not measurement: no invented market size, competitor price, follower count or revenue projection. Every claim is labelled verified, assumed or hypothesis, and a verified claim carries its URL.
+
 ---
 
 ## 4. Mandatory Pre-Render & Post-Render Self-Check Protocol

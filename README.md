@@ -121,6 +121,25 @@ the honest state. A studio that only shows you its passing numbers is worth noth
    each with the number it measured. The count is in the generated block above.
 8. **Score it.** `build/score.py` compares the film to its source element by element.
 
+## Plan the marketing, not just the film
+
+A film with nothing behind it is a file. `skills/titan-business-growth/` turns a business brief into
+the marketing that surrounds the films: three priced offer tiers with what each price is anchored to,
+objection responses, ranked hooks, a per-platform content plan, a 7/30/60/90 roadmap, and a video
+plan that `build/plan.py` accepts.
+
+```
+python3 skills/titan-business-growth/generate.py \
+    --brief skills/titan-business-growth/briefs/shorts-studio.brief.json --slug acme
+```
+
+It writes `build/plans/<slug>.marketing.md`, `<slug>.marketing.json`, and one `<film>.plan.json` per
+video - written by `build/plan.py` itself, so `gate.py` reads plans it already understands. The
+skill refuses an invented market size, a competitor price with no URL, a price with no anchor, and a
+film whose source video the library has not measured. The worked example in
+`briefs/shorts-studio.brief.json` carries real prices, each with the page it was read from, and its
+output is committed in `build/plans/shorts-studio-service.marketing.md`.
+
 ## Install from zero
 
 Needs Python 3.10+ and `ffmpeg`/`ffprobe` on the path. Nothing else.

@@ -1,3 +1,12 @@
+## v1.1.6 (2026-12-11, 17:45) - the TITAN business-growth skill
+
+- New skill `titan-business-growth`: an orchestrator, not an encyclopedia. Five phases in order (market and business model, offer architecture, value and pricing, objections, sales narrative and landing page), then the attention and distribution layer, then one 5W+H answer with emoji signposts and a 7/30/60/90 roadmap.
+- Eight references carry the weight: offer construction, pricing and guarantees, objection handling, hooks and angles, landing-page copy, attention and content, market and competitor audit, output format. The frameworks are written out as working documents, not summarised.
+- New generator `skills/titan-business-growth/generate.py`: brief in, `<slug>.marketing.md`, `<slug>.marketing.json` and one `<film>.plan.json` out, the film plan written by `build/plan.py` itself. It refuses a verified claim with no URL, a price with no anchor, a non-EGP price on an Egyptian business, a cite id outside the library, and a source video the library has not measured. At most five questions, each with a suggested answer.
+- `film_handoff.py` is the only file in the skill that knows a film pipeline exists: one documented command-line contract, and a portable `<film>.filmbrief.json` when no pipeline is present, so the skill can be lifted into its own repository whole.
+- Worked example `briefs/shorts-studio.brief.json`, executed end to end: two Egyptian editing studios' published prices read from their own pages on 2026-12-11, the studio's own gate output, and three films planned against measured sources 8TRNiaYDchM, ipxkqTZj6P8 and nh37LqGWfwU.
+- rules.json rebuilt: 160 rules (44 gate thresholds, 116 lessons from 21 skills). Manifest rebuilt: 83 files, 22 skills.
+
 ## v1.1.5 (2026-12-11, 16:18) - end card out of the seam labels, and an honest handover
 
 - End card: the seam labels ("SAME STONE", "DAY 100") are no longer drawn under the end card. "FOLLOW / FOR MORE" sat on top of them at 24 s, which the strip showed and the overlap check did not, because the end card was not in the label log.
