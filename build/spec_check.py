@@ -100,7 +100,21 @@ def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True,
     # spec, then push. Panel count is NOT a lane: film7 is a push film with two stacked panels, and
     # inferring the lane from the panel count gave it the comparison floor of 10 s while the gate
     # still refused anything under 15 s (11 Dec).
-    _lane = str(lane or spec.get("lane") or "push").strip().lower()
+    _lane = lane or spec.get("lane")
+    if not _lane:
+        # the plan the film is built against is the authority on its lane: film11 is a 14 s
+        # comparison film, and without this a stranger running step 4 of the README was refused
+        # by the push floor of 15 s while the gate, which reads the plan, passed the same film.
+        _stem = Path(spec_path).stem
+        if _stem.endswith(".spec"):
+            _stem = _stem[: -len(".spec")]
+        _plan = Path("build/plans") / f"{_stem}.plan.json"
+        if _plan.exists():
+            try:
+                _lane = json.loads(_plan.read_text(encoding="utf-8")).get("lane")
+            except Exception:
+                _lane = None
+    _lane = str(_lane or "push").strip().lower()
     if _lane not in ("push", "comparison"):
         chk("lane is push or comparison", False, f"{_lane!r} is not a lane")
         _lane = "push"
