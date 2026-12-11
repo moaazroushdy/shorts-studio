@@ -1,3 +1,11 @@
+## v1.1.7 (2026-12-11, 19:53) - film10, and the three sources measured for the first time
+
+- `build/film10.py`: the third comparison film, MOTIVATION / DISCIPLINE / OBSESSION, 50.0 s, one alley stage, 0 cuts, no voice. Gate 31/31, spec_check PASS. Three counters (days to 8, days to 365, reps to 1000), dry then rain at 24 s then snow at 35 s, the third figure losing an arm at 39 s, payoff at 43.0 s = 86%.
+- `cmplib.py`: rain lines and snowflakes enlarged. At measurement scale the thin fast particles flickered, so the encoded per-frame diff was noisy and one state change read as twenty change points. Same carriers, only their size changed; this affects any film that reuses them.
+- The three source profiles now carry `measured_capture`: frames read from the live watch page through a cloud browser (pause, seek, draw to a 90x160 canvas, read back), with the mean absolute grey difference between samples, the mean luma per sample, and the dark windows. MBghiGJ6Gso shows three near-black windows (15.0-16.2, 23.6-24.8, 35.6-36.4 s) at 0.2 s resolution; fCuHLv8N8LM and EmFCKBm33CU show none.
+- `calibrated_motion` stays null in all three, with the reason stated: the gate's parity number is a 10 fps per-frame diff on the encoded file, and a seek-based capture cannot produce it. A curve at 0.5-2 s intervals entered into that comparison would be a number that means nothing.
+- `ref/compare/`: one comparison frame per film, the source beside ours at the same timestamp.
+
 ## v1.1.6 (2026-12-11, 17:45) - the TITAN business-growth skill
 
 - New skill `titan-business-growth`: an orchestrator, not an encyclopedia. Five phases in order (market and business model, offer architecture, value and pricing, objections, sales narrative and landing page), then the attention and distribution layer, then one 5W+H answer with emoji signposts and a 7/30/60/90 roadmap.
