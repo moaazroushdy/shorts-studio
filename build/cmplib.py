@@ -232,8 +232,8 @@ def rain(c, t, x0, x1, y0, y1, n=90, speed=1450.0, slant=0.22, col=(176, 196, 21
         ph = (t * speed * (0.85 + 0.3 * S.h01("rv", seed, k)) + S.h01("ro", seed, k) * 900.0) % (y1 - y0 + 120.0)
         y = y0 - 60.0 + ph
         x = sx + slant * ph * 0.16
-        ln = 26.0 + 26.0 * S.h01("rl", seed, k)
-        c.line([(x, y), (x - slant * ln, y - ln)], w=2 + 1.4 * S.h01("rw", seed, k), color=col, jitter=0)
+        ln = 34.0 + 30.0 * S.h01("rl", seed, k)
+        c.line([(x, y), (x - slant * ln, y - ln)], w=3 + 2.0 * S.h01("rw", seed, k), color=col, jitter=0)
         if k % 5 == 0:
             px, py = x + 6.0, y + 30.0
             u = ((t * 2.4 + S.h01("rp", seed, k)) % 1.0)
@@ -246,7 +246,7 @@ def snow(c, t, x0, x1, y0, y1, n=70, col=(236, 240, 246), seed="s"):
         sp = 150.0 + 130.0 * S.h01("sv", seed, k)
         y = y0 + ((t * sp + S.h01("so", seed, k) * 1200.0) % (y1 - y0))
         x = bx + 34.0 * math.sin(t * (0.7 + 0.6 * S.h01("sf", seed, k)) + k * 1.7)
-        c.circle(x, y, 2.2 + 2.6 * S.h01("sr", seed, k), fill=col, outline=None)
+        c.circle(x, y, 4.0 + 5.0 * S.h01("sr", seed, k), fill=col, outline=None)
 
 
 def dust_puff(c, t, x, y, n=6, spread=70.0, col=(168, 150, 124), seed="d", period=1.2):
