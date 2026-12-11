@@ -206,8 +206,10 @@ The checkable version for a film:
 
 ## 9. The cast in the frame
 
-- **Centroid** at (0.417, 0.400), tolerance (0.06, 0.10). That is the usable box's centre, so the body
-  mass sits in the part of the frame no interface covers.
+- **Centroid** inside x 0.25 - 0.55 and y 0.35 - 0.65. The safe box's centre is (0.417, 0.400), which
+  is the natural anchor for a layout; the measured source cast in film10 sits lower, at 0.52 - 0.59 of
+  frame height [film10-camera-read], and both are inside the band. 0.65 is the hard edge, because that
+  is where the caption bar starts.
 - **Figure weight**: the longest continuous bright run through a figure should be at least 0.20 of the
   frame height. The sources measure 0.24 to 0.27; our films measured 0.05 to 0.07 before the December
   fix, which is the whole reason the figures read as wire.
@@ -231,7 +233,7 @@ The checkable version for a film:
 | `art.hierarchy.focal` | regions at maximum local contrast | 1 |
 | `art.hierarchy.edge` | bright area in the outer band | <= 0.02 of the frame |
 | `art.figure.weight` | longest bright run through a figure | >= 0.20 of height |
-| `art.figure.centroid` | silhouette centroid | (0.417, 0.400) +/- (0.06, 0.10) |
+| `art.figure.centroid` | silhouette centroid | x 0.25 - 0.55, y 0.35 - 0.65 |
 
 `proportions.json` carries the same list with the measurement definition and the pass condition for each.
 
@@ -275,6 +277,7 @@ they measured the platforms' own template files, and they agree [shotstack][prim
 | 24fps | https://24fps.dev/video-editor/layouts/thirds-bottom-subject |
 | caba | https://www.caba.in/blog/motion-graphics-for-reels |
 | envato | https://elements.envato.com/learn/motion-graphics-for-short-form-video |
+| film10-camera-read | https://github.com/moaazroushdy/shorts-studio/commit/9060d6f (this repo) |
 
 Three books are quoted on those pages rather than read directly: Bringhurst, *The Elements of
 Typographic Style* [alistapart][mocmallen][xavierreye]; Hambidge, *The Elements of Dynamic Symmetry*

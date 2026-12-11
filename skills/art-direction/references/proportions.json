@@ -292,14 +292,25 @@
   "edge_band_y": 0.1
  },
  "figure": {
-  "centroid": [
+  "centroid_band": {
+   "x": [
+    0.25,
+    0.55
+   ],
+   "y": [
+    0.35,
+    0.65
+   ]
+  },
+  "usable_centre": [
    0.4167,
    0.4
   ],
-  "centroid_tol": [
-   0.06,
-   0.1
+  "source_measured_y": [
+   0.52,
+   0.59
   ],
+  "note": "the safe box centres at (0.417,0.400) and the measured source cast sits at 0.52-0.59; both are inside the band, and 0.65 is the hard edge because that is where the caption bar starts",
   "bright_run_min": 0.2,
   "bright_run_source": [
    0.24,
@@ -415,10 +426,11 @@
   {
    "id": "art.figure.centroid",
    "measure": "silhouette centroid",
-   "pass": "x 0.42+-0.06, y 0.40+-0.10",
+   "pass": "x 0.25-0.55, y 0.35-0.65",
    "sources": [
     "shotstack",
-    "envato"
+    "envato",
+    "film10-camera-read"
    ]
   }
  ],
@@ -555,6 +567,12 @@
    "url": "https://www.caba.in/blog/motion-graphics-for-reels",
    "title": "Motion Graphics for Reels: Text, Safe Zones, Workflow",
    "used_for": "Meta 14/35/6, hook in the upper middle, lower third above the bottom 35%"
+  },
+  {
+   "id": "film10-camera-read",
+   "url": "https://github.com/moaazroushdy/shorts-studio/commit/9060d6f",
+   "title": "film10 camera read off the source (this repo)",
+   "used_for": "the source's cast measures 0.52-0.59 of frame height, ours measured 0.28"
   },
   {
    "id": "envato",
