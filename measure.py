@@ -178,6 +178,7 @@ def visual(path):
     if start is not None:
         runs.append((float(t[start]), float(t[-1]) + 1.0 / FPS))
     runs.sort(key=lambda r: r[1] - r[0], reverse=True)
+    longest = max(runs, key=lambda r: r[1] - r[0]) if runs else (0.0, 0.0)
 
     # where on the frame does movement happen? band energy share
     band_energy = diff.mean(axis=(0, 2))                  # per row
@@ -189,8 +190,6 @@ def visual(path):
     band_only = [float(diff[:, r, :].mean()) for r in rows]
 
     lum = f.mean(axis=(1, 2))
-    # the longest still run, used by the still-window report below; empty when nothing was still
-    longest = max(runs, key=lambda r: r[1] - r[0]) if runs else (0.0, 0.0)
     out = {
         "frames": n,
         "duration_s": round(n / FPS, 3),

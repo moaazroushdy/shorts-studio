@@ -17,14 +17,24 @@
   "duration_s": 25.0,
   "width": 1080,
   "height": 1920,
-  "passed": 34,
-  "total": 35,
+  "passed": 33,
+  "total": 36,
   "verdict": "REFUSED",
   "failed": [
    {
     "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
     "pass": false,
     "detail": "moving area film 0.0543 vs source 0.1129 = ratio 0.48 (top 0.45, bottom 0.67); mean-energy ratio 0.39 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.6s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
+   },
+   {
+    "check": "plan carries the details law",
+    "pass": false,
+    "detail": "plan names no environmental_pressure, micro_action, motif: a shot without a detail is a diagram"
+   },
+   {
+    "check": "LISTEN.md carries three timestamps",
+    "pass": false,
+    "detail": "no film7_en_LISTEN.md beside the film"
    }
   ],
   "motion": {
@@ -121,6 +131,11 @@
     "detail": "film7.spec.json verified"
    },
    {
+    "check": "caption schedule",
+    "pass": true,
+    "detail": "no captions declared for this film (the source carries none): the four caption checks have nothing to read"
+   },
+   {
     "check": "plan cites the library rules it used",
     "pass": true,
     "detail": "7 rule ids, e.g. story-and-hook/L22, story-and-hook/L17, story-and-hook/L21"
@@ -137,18 +152,18 @@
    },
    {
     "check": "plan carries the details law",
-    "pass": true,
-    "detail": ""
+    "pass": false,
+    "detail": "plan names no environmental_pressure, micro_action, motif: a shot without a detail is a diagram"
    },
    {
     "check": "on-screen Arabic passes the AI-tell list",
     "pass": true,
-    "detail": "0 Arabic line(s) clean"
+    "detail": "8 Arabic line(s) clean"
    },
    {
     "check": "LISTEN.md carries three timestamps",
-    "pass": true,
-    "detail": "3 timestamps with what was heard"
+    "pass": false,
+    "detail": "no film7_en_LISTEN.md beside the film"
    },
    {
     "check": "rolling object turns about its own axis",

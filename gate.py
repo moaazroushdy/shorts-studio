@@ -51,6 +51,16 @@ NEEDED = [
     # ported from studioV3: parity line, his warning floor, per-panel still ceiling, 3s roll floor
     "gate.motion_ratio_min", "gate.min_source_motion_ratio", "gate.max_panel_still_s",
     "gate.min_roll_deg_per_3s",
+    # These were in rules.json but absent from this list, so their checks passed vacuously:
+    # T.get() returned None, the check took the "nothing to check" branch, and it printed PASS.
+    # A check that cannot run must not report a pass, so they are required now.
+    "gate.details_law_fields", "gate.listen_md_required",
+    "gate.rolling_min_rotation_deg", "gate.rolling_rate_tolerance_pct",
+    "gate.pose_tolerance", "gate.knee_min_clearance_px", "gate.push_hip_min_px",
+    "gate.trailing_leg_ext", "gate.trailing_knee_clearance_px", "gate.foot_slip_max_px",
+    "gate.stone_rot_min_deg", "gate.stone_rot_rate_deg_s", "gate.stone_turns_min",
+    "gate.roll_window_s", "gate.roll_window_dead_deg", "gate.walk_step_span_px",
+    "gate.ar_ai_tells_file",
 ]
 MISSING = [i for i in NEEDED if i not in RULES]
 if MISSING:
@@ -259,8 +269,8 @@ def main():
         clean = v.get("clean") or {}
         if cal_m and clean:
             ref_e = float(cal_m.get("motion_energy") or 0.0)
-            parity = float(T.get("motion_ratio_min", 1.0))
-            warn_floor = float(T.get("min_source_motion_ratio", 0.5))
+            parity = float(T["motion_ratio_min"])
+            warn_floor = float(T["min_source_motion_ratio"])
             got = float(clean.get("motion_energy") or 0.0)
             ratio = round(got / ref_e, 2) if ref_e else None
             pn = clean.get("panels") or {}
@@ -338,6 +348,9 @@ def main():
         f"picture freezes of {pzd}s" if pzd else "none")
 
     labels_path = os.path.splitext(a.mp4)[0] + ".labels.json"
+    if not os.path.exists(labels_path):
+        chk("no label/text overlap or prop collision", False,
+            f"no {os.path.basename(labels_path)} beside the film: overlaps unmeasured, which is not a pass")
     if os.path.exists(labels_path):
         with open(labels_path, "r", encoding="utf-8") as fh:
             lframes = json.load(fh)
@@ -348,12 +361,15 @@ def main():
             else f"0 overlaps across {len(lframes)} sampled frames")
 
     kin_path = os.path.splitext(a.mp4)[0] + ".kinematics.json"
+    if not os.path.exists(kin_path):
+        chk("kinematic + 3s roll window + encoded-MP4 asymmetry", False,
+            f"no {os.path.basename(kin_path)} beside the film: rig geometry unmeasured, which is not a pass")
     if os.path.exists(kin_path):
         with open(kin_path, "r", encoding="utf-8") as fh:
             kframes = json.load(fh)
         try:
             kin_fails = motion_qa.audit(kframes, mp4_path=a.mp4, dur=dur,
-                                        min_roll_deg_per_3s=T.get("min_roll_deg_per_3s", 45.0))
+                                        min_roll_deg_per_3s=T["min_roll_deg_per_3s"])
         except TypeError:
             kin_fails = motion_qa.audit(kframes)
         chk("kinematic + 3s roll window + encoded-MP4 asymmetry", not kin_fails,
@@ -379,6 +395,9 @@ def main():
         chk("pre-render spec contract and studio call signatures", False,
             f"no spec at {spec_cand} (scaffold it with build/deconstruct.py --scaffold-spec)")
 
+    if not caps:
+        chk("caption schedule", True,
+            "no captions declared for this film (the source carries none): the four caption checks have nothing to read")
     if caps:
         chk(f"first caption within {T['hook_caption_s']}s", caps[0][0] <= T["hook_caption_s"], f"first caption at {caps[0][0]}s")
         longest = max(caps, key=lambda c: c[1] - c[0])
@@ -429,7 +448,7 @@ def main():
     # details law: the plan names which of the three details the film carries
     dl_err = None
     details = (plan or {}).get("details") or {}
-    fields = T.get("details_law_fields") or []
+    fields = T["details_law_fields"]
     if fields:
         missing = [f for f in fields if not str(details.get(f) or "").strip()]
         if missing:
@@ -462,7 +481,7 @@ def main():
 
     # LISTEN.md: a film with sound ships three timestamps and what was heard
     ls_err = None
-    if T.get("listen_md_required"):
+    if T["listen_md_required"]:
         lp = os.path.splitext(a.mp4)[0] + "_LISTEN.md"
         if not os.path.exists(lp):
             ls_err = f"no {os.path.basename(lp)} beside the film"
@@ -493,21 +512,48 @@ def main():
                                       "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
                 import numpy as _np
                 g.append(_np.frombuffer(raw, dtype=_np.uint8).reshape(p["height"], p["width"]).astype(_np.float32))
-            pa = fid._angular_profile(g[0], cx0, cy0, max(4.0, rad * 0.38), max(6.0, rad * 0.90))
-            pb = fid._angular_profile(g[1], cx1, cy0, max(4.0, rad * 0.38), max(6.0, rad * 0.90))
-            import numpy as _np2
-            _xc = _np2.fft.irfft(_np2.fft.rfft(pb) * _np2.conj(_np2.fft.rfft(pa)))
-            _sh = int(_np2.argmax(_xc)); _sh = _sh - 360 if _sh > 180 else _sh
-            meas = float(_sh)
-            peak = float(_xc.max() / (pa.std() * pb.std() * len(pa))) if pa.std() > 1e-6 and pb.std() > 1e-6 else 0.0
+            # Rotation is measured by searching for the angle that minimises the difference
+            # between the two discs, not by correlating a 1-D angular profile. The profile method
+            # read 30 deg on a stone whose rig applied 210.5 and whose pixels agree to half a
+            # degree: a densely mottled surface has no dominant angular signature to lock onto.
+            from PIL import Image as _Img
+            R = max(8, int(round(rad * 0.90)))
+            def _disc(img, cx, cy):
+                x0, y0 = int(round(cx - R)), int(round(cy - R))
+                x0 = max(0, min(x0, img.shape[1] - 2 * R)); y0 = max(0, min(y0, img.shape[0] - 2 * R))
+                return img[y0:y0 + 2 * R, x0:x0 + 2 * R]
+            da, db = _disc(g[0], cx0, cy0), _disc(g[1], cx1, cy0)
+            _yy, _xx = _np.mgrid[0:2 * R, 0:2 * R]
+            _mask = (((_xx - R) ** 2 + (_yy - R) ** 2) <= (R * 0.82) ** 2)
+            best = (0.0, 1e18)
+            for _ang in range(-180, 180, 2):
+                _rot = _np.array(_Img.fromarray(db.astype(_np.uint8)).rotate(-_ang, resample=_Img.BILINEAR,
+                                                                         center=(R, R)), dtype=_np.float32)
+                _d = float(_np.abs(da - _rot)[_mask].mean())
+                if _d < best[1]:
+                    best = (_ang, _d)
+            _c = best[0]
+            for _ang in (_c - 1.5, _c - 1.0, _c - 0.5, _c + 0.5, _c + 1.0, _c + 1.5):
+                _rot = _np.array(_Img.fromarray(db.astype(_np.uint8)).rotate(-_ang, resample=_Img.BILINEAR,
+                                                                         center=(R, R)), dtype=_np.float32)
+                _d = float(_np.abs(da - _rot)[_mask].mean())
+                if _d < best[1]:
+                    best = (_ang, _d)
+            meas = float(best[0])
+            peak = float(best[1])
             travel = float(roll.get("travel_px") or 0.0)
             exp = fid.expected_rotation(travel, rad) if travel else None
             floor = float(T["rolling_min_rotation_deg"])
+            # The search reports an angle in (-180, 180], so a 210 degree turn arrives as -150.
+            # Compare on the circle: a straight difference calls a correct turn wrong by 360.
+            def _circ(a_, b_):
+                return abs(((a_ - b_ + 180.0) % 360.0) - 180.0)
             if abs(meas) < floor:
                 roll_err = f"measured {meas:.0f} deg over {t1 - t0:.1f}s, floor {floor:.0f} deg: the surface does not turn"
-            elif exp is not None and abs(abs(meas) - exp) > exp * float(T["rolling_rate_tolerance_pct"]) / 100.0:
+            elif exp is not None and _circ(meas, exp) > exp * float(T["rolling_rate_tolerance_pct"]) / 100.0:
                 roll_err = (f"measured {meas:.0f} deg but rolling without slipping over {travel:.0f}px "
-                            f"expects {exp:.0f} deg (tolerance {T['rolling_rate_tolerance_pct']}%)")
+                            f"expects {exp:.0f} deg (tolerance {T['rolling_rate_tolerance_pct']}%, "
+                            f"circular difference {_circ(meas, exp):.0f} deg)")
             detail_ok = (f"measured {meas:.0f} deg over {t1 - t0:.1f}s, expected {exp:.0f} deg for "
                          f"{travel:.0f}px travel (corr {peak:.2f})") if exp is not None else f"measured {meas:.0f} deg"
         except Exception as e:      # a broken measurement is a failure, never a pass
