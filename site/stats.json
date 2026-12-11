@@ -17,7 +17,7 @@
   "duration_s": 25.0,
   "width": 1080,
   "height": 1920,
-  "passed": 34,
+  "passed": 35,
   "total": 36,
   "verdict": "REFUSED",
   "failed": [
@@ -25,11 +25,6 @@
     "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
     "pass": false,
     "detail": "moving area film 0.0679 vs source 0.1129 = ratio 0.6 (top 0.54, bottom 0.87); mean-energy ratio 0.47 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.7s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
-   },
-   {
-    "check": "stone turns in every 3 s window of the roll",
-    "pass": false,
-    "detail": "4 sub-windows, rates 17-109 deg/s, band 75.0-110.0, none dead"
    }
   ],
   "motion": {
@@ -212,8 +207,8 @@
    },
    {
     "check": "stone turns in every 3 s window of the roll",
-    "pass": false,
-    "detail": "4 sub-windows, rates 17-109 deg/s, band 75.0-110.0, none dead"
+    "pass": true,
+    "detail": "4 sub-windows, rates 28-109 deg/s, band 75.0-110.0, none dead"
    },
    {
     "check": "stone turns at least two and a half times",

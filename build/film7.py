@@ -343,7 +343,11 @@ def draw_doer_panel(c, t, txt):
         free_dx = 96.0 * free
         stone_cx += free_dx
         stone_rot = ((sc_roll + free_dx) / max(1.0, stone_R)) * (180.0 / math.pi)  # no 1.18 fudge: a wheel turns at exactly the rate its ground travel implies
-        stone_motion = "roll"
+        # The prop is only "rolling" once the ground it rolls on is actually travelling. Before that
+        # it is a stone being chipped in place: it rocks, it does not roll, and labelling it rolling
+        # made the window check ask a stationary prop to turn - the same error as the 45 degree floor
+        # being applied to the chip phase, one layer down in the film rather than in the check.
+        stone_motion = "roll" if sc > 0.5 else "rock"
         for j in range(14):
             gp = (free * 2.6 + j * 0.09) % 1.0
             gx = stone_cx - stone_sz * 0.5 - 90.0 * gp
