@@ -80,5 +80,31 @@
   "micro_action": "Grip shifts, bar sway, rain and snow falling, breath, a dropped head, an arm that will not let go",
   "motif": "Three counters on one bar: single digits, thousands, tens of thousands",
   "final_image": "Two men still hanging in the snow, one gone, and the counters saying which is which"
+ },
+ "camera": {
+  "read_from": "out/gap/MBghiGJ6Gso_t008.0.png, t020.0.png, t043.0.png (live watch page, 11 Dec)",
+  "shots": [
+   {
+    "t": 0.0,
+    "t_end": 50.0,
+    "shots": 1,
+    "azimuth": "behind",
+    "azimuth_evidence": "no facial features on any frame; the bar crosses in front of the torso, so the body is between camera and bar",
+    "elevation": "eye",
+    "elevation_evidence": "the head reads round, not foreshortened, and the ground line sits at the figure's feet, not above or below the shoulders",
+    "lens": "long",
+    "lens_evidence": "the bar and the figure compress with no visible convergence across a 0.52-0.59 frame-height subject",
+    "camera_height": "hip height, static",
+    "framing": {
+     "figure_height_of_frame": [
+      0.538,
+      0.518,
+      0.59
+     ],
+     "ours_now": 0.28
+    },
+    "note": "our render is side-on and draws the cast at 0.28 of frame height, half the source's; both are part of the angle fix"
+   }
+  ]
  }
 }
