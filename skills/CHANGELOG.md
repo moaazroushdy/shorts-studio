@@ -5,6 +5,8 @@
 - bright-run on the encoded films, panel-normalised: film10 0.3085, film11 0.2847, film12 0.3250, all above the 0.24 floor. As a share of the whole frame: 0.283, 0.142, 0.163.
 - The figure floor is now enforced rather than described: `density_check.BRIGHT_FLOOR = 0.24` on `bright_run_panel`, refused in `density_check` like the other density floors, and written into `skills/drawing-and-colour/SKILL.md` as a default a new film inherits.
 - Two stranger bugs found by running the pipeline from a fresh clone: `plan.py` rewrote a committed plan and dropped the `lane` it does not own, so a 14 s comparison film was then refused by the push floor; and `spec_check.py` had no lane fallback to the plan. Both fixed. `density_check` also finds the draw log beside the render now instead of reporting label_scale as None.
+- One version number: `build_manifest.py` reads the top entry of this file instead of keeping its own counter, which had drifted to 1.1.2 against a changelog at v1.1.12.
+- `density_check` says which kind of refusal it is. `ART NOT THERE YET` means the film rendered and the picture is below its source; `BROKEN` means a check could not run. A newcomer was reading both as "my render broke".
 - `skills/studio-standard/SKILL.md` renamed its five gates C1-C5, because the pipeline's `workflows/studio-pipeline/GATES.md` already uses G1-G4 for a different list.
 
 ## v1.1.11 (2026-12-11, 22:56) - the figure is a filled shape, and it now reads as long as the source

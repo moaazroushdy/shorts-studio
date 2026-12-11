@@ -8,7 +8,7 @@ Every lesson inside carries its source video id and view count. A rule with no s
 
 Manifest generated 2026-12-11 23:09 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `7625ceb576a1efba718b68a8ad590d9f3e92e225d58d0bd9cf2f5d04326786d5`**
+**Library digest: `a7a4352671caeca7e4e8f56b77a1be61e1b0454c02d2a818b6d30b4c81f7200f`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 85 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -46,7 +46,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 
 | file | lines | sha256 | last changed |
 | --- | --- | --- | --- |
-| CHANGELOG.md | 195 | `c9300f83196377011d3135eaf22e3750a41674533d2238376246b6fada12be49` | 2026-12-11 23:08 |
+| CHANGELOG.md | 197 | `0f8f81768bf92ee4af1dbc0e5204712427e5add88f9f915412d6219364376467` | 2026-12-11 23:09 |
 | build_rules.py | 114 | `a851c77778bfaa0c8768db8135d2e52f27109a35340e46ea7a196cff58cbdc0a` | 2026-12-11 19:45 |
 | build_manifest.py | 154 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 23:09 |
 | gate_rules.src.json | 356 | `a2b3b1817b34f36b6ceec340481599cdb24f630e781a061a2f4b0c2f9e035e2e` | 2026-12-11 19:45 |
@@ -56,7 +56,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 
 | file | lines | bytes | sha256 | last changed |
 | --- | --- | --- | --- | --- |
-| CHANGELOG.md | 195 | 24498 | `c9300f83196377011d3135eaf22e3750a41674533d2238376246b6fada12be49` | 2026-12-11 23:08 |
+| CHANGELOG.md | 197 | 24889 | `0f8f81768bf92ee4af1dbc0e5204712427e5add88f9f915412d6219364376467` | 2026-12-11 23:09 |
 | agent-design/SKILL.md | 78 | 4040 | `f5bf1fb86dea0b6ca8c865f8cd8e6bed1b1099d6a777cdcf4b717633dd5b5e31` | 2026-12-11 19:28 |
 | art-direction/GAP-STUDY.md | 104 | 6332 | `8dff709da0f097e81a8e51d9b7872f481c2abb726de37c38eb4c7a22ac2060b2` | 2026-12-11 22:35 |
 | build_manifest.py | 154 | 6386 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 23:09 |
