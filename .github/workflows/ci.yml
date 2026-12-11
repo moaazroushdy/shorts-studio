@@ -34,6 +34,9 @@ jobs:
         working-directory: skills
         run: python3 build_manifest.py --check
 
+      - name: Committed marketing plan matches a fresh run
+        run: python3 skills/titan-business-growth/generate.py --brief skills/titan-business-growth/briefs/shorts-studio.brief.json --check
+
       - name: Studio doctor
         run: python3 studio doctor
 

@@ -17,11 +17,17 @@ Sources, all in this tree:
   build/plans/<film>.json  the source video the gated film cites (id, views, read date)
   <gate json>              the gate verdict, from gate.py --json-out (optional)
 
---check regenerates both from the artifacts and compares them with what is
-committed. Numbers that a render can nudge (the measured motion shares, the
-per-check detail strings) are written to stats.json but left out of the
-comparison, so a different ffmpeg build does not fail a build; the counts, the
-verdict, the pass/fail of each check and the digests are compared exactly.
+--check compares two things, and each has one owner:
+
+  site/stats.json   against the artifacts. The counts, the digests, the verdict
+                    and the pass/fail of every check are compared exactly. The
+                    measured shares and the per-check detail strings are written
+                    but not compared, because a different ffmpeg build moves the
+                    last digit of a measurement without anything being stale.
+  the README block  against site/stats.json, character for character, so a hand
+                    edit or a forgotten regeneration fails the build.
+
+A failure names every field that moved, so the build log says what to fix.
 """
 import argparse
 import hashlib
@@ -176,6 +182,27 @@ def stable(stats):
     return out
 
 
+def diff(committed, fresh, where):
+    """Name every field that moved, so a failed check explains itself."""
+    out = []
+
+    def walk(a, b, path):
+        if isinstance(a, dict) and isinstance(b, dict):
+            for k in sorted(set(a) | set(b)):
+                walk(a.get(k), b.get(k), f"{path}.{k}" if path else k)
+        elif isinstance(a, list) and isinstance(b, list):
+            if len(a) != len(b):
+                out.append(f"{where}: {path} has {len(a)} entries committed, {len(b)} measured")
+            else:
+                for i, (x, y) in enumerate(zip(a, b)):
+                    walk(x, y, f"{path}[{i}]")
+        elif a != b:
+            out.append(f"{where}: {path} committed {a!r}, measured {b!r}")
+
+    walk(committed, fresh, "")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gate-json", default=None, help="gate.py --json-out file to take the verdict from")
@@ -193,10 +220,17 @@ def main():
         else:
             committed = json.load(open(STATS, encoding="utf-8"))
             if stable(committed) != stable(stats):
-                problems.append("site/stats.json does not match the artifacts in this tree")
-        want = splice(open(README, encoding="utf-8").read(), block)
-        if open(README, encoding="utf-8").read() != want:
-            problems.append("the generated block in README.md does not match the artifacts in this tree")
+                problems += diff(stable(committed), stable(stats), "site/stats.json")
+        # The README block must be exactly what the committed stats.json produces: that
+        # catches a hand-edited block. Whether stats.json itself is stale is the comparison
+        # above, which tolerates numbers a different ffmpeg build can nudge.
+        committed_stats = None
+        if os.path.isfile(STATS):
+            committed_stats = json.load(open(STATS, encoding="utf-8"))
+        want_block = readme_block(committed_stats if committed_stats else stats)
+        readme_now = open(README, encoding="utf-8").read()
+        if readme_now != splice(readme_now, want_block):
+            problems.append("the generated block in README.md does not match site/stats.json")
         if problems:
             print("stats: STALE")
             for p in problems:
