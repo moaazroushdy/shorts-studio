@@ -569,6 +569,12 @@
    "used_for": "Meta 14/35/6, hook in the upper middle, lower third above the bottom 35%"
   },
   {
+   "id": "gap-study",
+   "url": "https://github.com/moaazroushdy/shorts-studio/blob/main/skills/art-direction/GAP-STUDY.md",
+   "title": "Gap study, 11 Dec 2026 (this repo)",
+   "used_for": "source bright-run 0.24-0.27 against ours 0.05-0.07, and the three type floors 1/48, 1/18, 1/14"
+  },
+  {
    "id": "film10-camera-read",
    "url": "https://github.com/moaazroushdy/shorts-studio/commit/9060d6f",
    "title": "film10 camera read off the source (this repo)",
