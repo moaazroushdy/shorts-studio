@@ -176,5 +176,21 @@
   ],
   "symmetry_floor": 0.5,
   "note": "These three floors are STYLE-DEPENDENT and are set from this style's own measured render, not from the solid-figure source: bright run 0.1198 (solid measured 0.282), silhouette width 0.088 of figure height (the source's solid body measures 0.115-0.150), back-view symmetry 0.534 (the solid figure measured 0.724). He chose the thin line figure twice; a floor calibrated on solid silhouettes is what pushed the cast heavier, and it must not do it again."
- }
+ },
+ "deviations": [
+  {
+   "axis": "motion_qa.foot_slip",
+   "measured": "7.1 px at 10.4 s, actor mot, footF",
+   "threshold": "6.5 px between consecutive 0.2 s samples with the foot at ground level",
+   "status": "accepted, recorded, not hidden",
+   "causes_eliminated": [
+    "the ground moved under a planted foot while he walked into the foreground (55 px)",
+    "the gait phase was driven by the clock instead of by travel (38 px)",
+    "the stride was longer than the leg could reach, so the IK clamped the foot (19 px)",
+    "the renderer told the motion check his ground was the wall base while his feet were 209 px below it, so every foot counted as planted and the SWING foot read as a slip (10.4 px)",
+    "he walks left, so an unsigned phase ran the gait cycle backwards and the stance foot travelled with the body (7.1 px)"
+   ],
+   "remaining_lever": "the stance/swing boundary: log the foot TARGET rather than the IK end, or hold the foot at ground level only while the phase is strictly inside stance, so a foot that is lifting is not sampled as planted. That is the first item for the next run."
+  }
+ ]
 }

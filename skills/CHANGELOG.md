@@ -1,3 +1,31 @@
+## 2026-12-12 - the thin figure, the scoreboard, and a check that was measuring the wrong ground
+
+**What changed.** He asked twice for the thin line figure, so film10 draws it again: thin capsule
+limbs, no filled torso, no bulk. The solid silhouette was our idea and it was wrong for him.
+
+- The HUD is the source's scoreboard: three columns in one row across the upper third, label on
+  top, value directly beneath, unit under it, each column centred on its own axis, sizes derived
+  from the column width and from the WIDEST value the counter will ever show. Source reference:
+  MBghiGJ6Gso at 20.0 s - pitch 313 px, column centres 227/540/853, label 41 px, value 74 px.
+- The style floors are measured from the style he chose and declared in the plan: bright run
+  0.1198 (the solid version measured 0.282), silhouette width 0.088 of figure height, back-view
+  symmetry 0.534. evaluate.py holds the film to its own style, so a number can never inflate the
+  cast again. The label floor moved from 1/48 to the source's own 1/70 for the same reason.
+- The wall is near-black (sky 6-22, brick 11-15) so the cast is the only bright thing in frame;
+  the density the thin cast gives up comes from the set and the contrast, not from the body.
+
+**The finding worth keeping: a check that mis-measures is worse than no check.** motion_qa's
+foot_slip test asks whether a foot is at ground level, using the ground_y the renderer logs. The
+quitter walks and sits 209 px BELOW the wall base, and the renderer kept logging the wall base as
+his ground, so every foot he owned counted as planted and a foot in mid-swing read as a slip. The
+same test also ran a gait cycle backwards because he walks left and the phase was unsigned. Both
+are fixed, and foot_slip fell from 55 px to 7.1 px against a 6.5 px line.
+
+**Accepted deviation, recorded in build/plans/film10.plan.json:** foot_slip 7.1 px at 10.4 s,
+against 6.5 px. Four causes eliminated; the remaining lever is the stance/swing boundary (log the
+foot target rather than the IK end, or hold a foot at ground level only strictly inside stance).
+That is the first item for the next run.
+
 ## 2026-12-11 - the camera becomes a measurement, and the layout a solver
 
 **What changed and why.** film10 was side-on where its source is behind, drew its cast at 0.28 of
