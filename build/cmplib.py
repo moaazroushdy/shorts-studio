@@ -128,6 +128,144 @@ def alpha_blob(c, x, y, r, col, alpha):
     c.d = ImageDraw.Draw(c.img)
 
 
+
+# ---------------------------------------------------------------- solid body
+# Measured gap, 11 Dec: the sources' figures are solid - a vertical line through a body is bright
+# for 0.24-0.27 of the frame height, ours for 0.05-0.07, because a constant-radius capsule stack is
+# still a stack of thin tubes however thick it is. These primitives draw a filled, tapered mass.
+_SHADOW = None
+
+
+def _shadow_sprite():
+    """One blurred contact shadow, built once and pasted per figure: a per-frame blur costs 6 s a film."""
+    global _SHADOW
+    if _SHADOW is None:
+        w, h = 260, 44
+        lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(lay).ellipse([4, 8, w - 4, h - 8], fill=(6, 6, 8, 120))
+        _SHADOW = lay.filter(ImageFilter.GaussianBlur(7))
+    return _SHADOW
+
+
+def _taper(c, a, b, ra, rb, fill, ink, ow=3.0, light=(-0.25, -0.95), hi=None):
+    """A limb drawn as a filled, tapered mass: an ink outline, the body tone, a lit strip."""
+    ax, ay = a
+    bx, by = b
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L, dx / L
+    def quad(ra_, rb_, off=0.0):
+        return [(ax + nx * ra_ + off, ay + ny * ra_ + off), (bx + nx * rb_ + off, by + ny * rb_ + off),
+                (bx - nx * rb_ + off, by - ny * rb_ + off), (ax - nx * ra_ + off, ay - ny * ra_ + off)]
+    c.poly(quad(ra + ow, rb + ow), fill=ink)
+    c.circle(ax, ay, ra + ow, fill=ink, outline=None, width=0)
+    c.circle(bx, by, rb + ow, fill=ink, outline=None, width=0)
+    c.poly(quad(ra, rb), fill=fill)
+    c.circle(ax, ay, ra, fill=fill, outline=None, width=0)
+    c.circle(bx, by, rb, fill=fill, outline=None, width=0)
+    if hi:
+        sx, sy = light[0] * ra * 0.45, light[1] * ra * 0.45
+        c.poly([(x + sx, y + sy) for x, y in quad(ra * 0.45, rb * 0.45)], fill=hi)
+        c.circle(ax + sx, ay + sy, ra * 0.45, fill=hi, outline=None, width=0)
+
+
+def _limb_ink(c, a, b, ra, rb, ink, ow=3.0):
+    ax, ay = a; bx, by = b
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L, dx / L
+    q = [(ax + nx * (ra + ow), ay + ny * (ra + ow)), (bx + nx * (rb + ow), by + ny * (rb + ow)),
+         (bx - nx * (rb + ow), by - ny * (rb + ow)), (ax - nx * (ra + ow), ay - ny * (ra + ow))]
+    c.poly(q, fill=ink)
+    c.circle(ax, ay, ra + ow, fill=ink, outline=None, width=0)
+    c.circle(bx, by, rb + ow, fill=ink, outline=None, width=0)
+
+
+def _limb_fill(c, a, b, ra, rb, fill):
+    ax, ay = a; bx, by = b
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L, dx / L
+    q = [(ax + nx * ra, ay + ny * ra), (bx + nx * rb, by + ny * rb),
+         (bx - nx * rb, by - ny * rb), (ax - nx * ra, ay - ny * ra)]
+    c.poly(q, fill=fill)
+    c.circle(ax, ay, ra, fill=fill, outline=None, width=0)
+    c.circle(bx, by, rb, fill=fill, outline=None, width=0)
+
+
+def _torso_ink(c, hip, shoulder, rx_h, rx_s, ink, ow=3.0):
+    ax, ay = hip; bx, by = shoulder
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L, dx / L
+    c.poly([(ax + nx * (rx_h + ow), ay + ny * (rx_h + ow)), (bx + nx * (rx_s + ow), by + ny * (rx_s + ow)),
+            (bx - nx * (rx_s + ow), by - ny * (rx_s + ow)), (ax - nx * (rx_h + ow), ay - ny * (rx_h + ow))], fill=ink)
+    c.circle(ax, ay, rx_h + ow, fill=ink, outline=None, width=0)
+    c.circle(bx, by, rx_s + ow, fill=ink, outline=None, width=0)
+
+
+def _torso_fill(c, hip, shoulder, rx_h, rx_s, fill):
+    ax, ay = hip; bx, by = shoulder
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L, dx / L
+    c.poly([(ax + nx * rx_h, ay + ny * rx_h), (bx + nx * rx_s, by + ny * rx_s),
+            (bx - nx * rx_s, by - ny * rx_s), (ax - nx * rx_h, ay - ny * rx_h)], fill=fill)
+    c.circle(ax, ay, rx_h, fill=fill, outline=None, width=0)
+    c.circle(bx, by, rx_s, fill=fill, outline=None, width=0)
+
+
+def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, footB,
+                 kneeF, kneeB, h, body, ink, head_fill, light=(-0.25, -0.95)):
+    """The body as ONE filled mass.
+
+    Drawn in three passes - every shape's ink, then every shape's fill, then the light - so the only
+    dark line on the figure is its outer edge. A per-segment ink pass left internal outlines across
+    the body, and the bright-run measure read those lines as gaps: the figure looked solid and still
+    measured 0.10. A silhouette has one outline, not fourteen.
+    """
+    tone_hi = tuple(min(255, int(v * 1.03) + 5) for v in body)
+    tone_back = tuple(int(v * 0.88) for v in body)
+    tone_arm = tuple(int(v * 0.95) for v in body)
+    legs = ((hip, kneeB, 0.070 * h, 0.055 * h), (kneeB, footB, 0.052 * h, 0.040 * h),
+            (hip, kneeF, 0.070 * h, 0.055 * h), (kneeF, footF, 0.052 * h, 0.040 * h))
+    arms = ((shoulder, elbowB, 0.056 * h, 0.046 * h), (elbowB, handB, 0.044 * h, 0.034 * h),
+            (shoulder, elbowF, 0.056 * h, 0.046 * h), (elbowF, handF, 0.044 * h, 0.034 * h))
+    rx_h, rx_s = 0.082 * h, 0.096 * h
+    neck = (lerp(shoulder[0], head[0], 0.55), lerp(shoulder[1], head[1], 0.55))
+    head_r = h / 9.0
+    ph = c.cam.p(*head)
+    R = c.cam.l(head_r)
+    ow = max(2.0, c.cam.l(3.4))
+    # pass 1: one outline around the mass - legs, torso, neck, head
+    for a, b, ra, rb in legs:
+        _limb_ink(c, a, b, ra, rb, ink, 3.2)
+    _torso_ink(c, hip, shoulder, rx_h, rx_s, ink, 3.2)
+    _limb_ink(c, shoulder, neck, 0.050 * h, 0.046 * h, ink, 3.0)
+    c.d.ellipse([ph[0] - R - ow, ph[1] - R - ow, ph[0] + R + ow, ph[1] + R + ow], fill=ink)
+    # pass 2: the mass's fills, far leg a shade darker, no internal ink
+    for a, b, ra, rb in legs[:2]:
+        _limb_fill(c, a, b, ra, rb, tone_back)
+    for a, b, ra, rb in legs[2:]:
+        _limb_fill(c, a, b, ra, rb, body)
+    _torso_fill(c, hip, shoulder, rx_h, rx_s, body)
+    _limb_fill(c, shoulder, neck, 0.050 * h, 0.046 * h, body)
+    c.d.ellipse([ph[0] - R, ph[1] - R, ph[0] + R, ph[1] + R], fill=head_fill)
+    # pass 3: arms keep their own edge so a limb still reads as a limb against the mass
+    for a, b, ra, rb in arms[:2]:
+        _limb_ink(c, a, b, ra, rb, ink, 2.6)
+        _limb_fill(c, a, b, ra, rb, tone_back)
+    for a, b, ra, rb in arms[2:]:
+        _limb_ink(c, a, b, ra, rb, ink, 2.6)
+        _limb_fill(c, a, b, ra, rb, tone_arm)
+    # pass 3: one lit strip down the near side, and the head's highlight
+    sx, sy = light[0] * rx_s * 0.40, light[1] * rx_s * 0.40
+    c.poly([(hip[0] + sx - 8, hip[1] + sy), (shoulder[0] + sx - 8, shoulder[1] + sy),
+            (shoulder[0] + sx + rx_s * 0.20 - 8, shoulder[1] + sy), (hip[0] + sx + rx_h * 0.20 - 8, hip[1] + sy)],
+           fill=tone_hi)
+    c.d.ellipse([ph[0] - R * 0.62 - R * 0.12, ph[1] - R * 0.74, ph[0] + R * 0.12, ph[1] - R * 0.22], fill=tone_hi)
+
+
 # ---------------------------------------------------------------- cast
 # The measured gap on 11 Dec: the sources draw SOLID, heavy figures - a vertical line through a
 # source body is bright for 0.24-0.27 of the frame height, while a line through one of ours was
@@ -141,7 +279,7 @@ BULK = 1.35
 def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
           actor_id=None, mode="stand", lean=0.0, head_tilt=0.0, ink=INK,
           body=BONE, head_fill=(238, 234, 226), pin=None, arm_light=(-0.25, -0.95),
-          bulk=BULK, shadow=False):
+          bulk=BULK, shadow=False, solid=False):
     """A faceless rounded stickman, 4.5 heads tall, dark outline, capsule limbs.
 
     Joints in, joints out: the caller owns the choreography, the IK owns the knees and
@@ -161,6 +299,34 @@ def stick(c, hip, footF, footB, handF, handB, h=360.0, facing=1, ground_y=None,
     kneeF, endFF = S.solve_knee_ik(hip, footF, thigh, shin, facing=facing, ground_y=ground_y)
     elB, endHB = S.solve_elbow_ik(shoulder, handB, upper, fore, facing=facing)
     elF, endHF = S.solve_elbow_ik(shoulder, handF, upper, fore, facing=facing)
+
+    if solid:
+        if shadow and ground_y is not None:
+            sp = _shadow_sprite()
+            pc = c.cam.p(hip[0], ground_y + 4.0)
+            w = int(sp.width * c.cam.z * (h / 420.0))
+            hgt = int(sp.height * c.cam.z * (h / 420.0))
+            if w > 2 and hgt > 2:
+                c.img.paste(sp.resize((w, hgt), Image.LANCZOS), (int(pc[0] - w / 2), int(pc[1] - hgt / 2)), sp.resize((w, hgt), Image.LANCZOS))
+                c.d = ImageDraw.Draw(c.img)
+        solid_figure(c, hip, shoulder, head, endHF, endHB, elF, elB, endFF, endFB,
+                     kneeF, kneeB, h, body, ink, head_fill, light=arm_light)
+        if actor_id and ground_y is not None and hasattr(c, "log_kinematics"):
+            c.log_kinematics(actor_id, {
+                "ground_y": ground_y, "mode": mode, "max_leg": thigh + shin,
+                "hip": [round(hip[0], 1), round(hip[1], 1)],
+                "shoulder": [round(shoulder[0], 1), round(shoulder[1], 1)],
+                "head": [round(head[0], 1), round(head[1], 1)],
+                "kneeF": [round(kneeF[0], 1), round(kneeF[1], 1)],
+                "kneeB": [round(kneeB[0], 1), round(kneeB[1], 1)],
+                "footF": [round(endFF[0], 1), round(endFF[1], 1)],
+                "footB": [round(endFB[0], 1), round(endFB[1], 1)],
+                "handF": [round(endHF[0], 1), round(endHF[1], 1)],
+                "handB": [round(endHB[0], 1), round(endHB[1], 1)],
+                "contact_pin": [round(pin[0], 1), round(pin[1], 1)] if pin else None,
+            })
+        return dict(hip=hip, shoulder=shoulder, head=head, handF=endHF, handB=endHB,
+                    footF=endFF, footB=endFB, kneeF=kneeF, kneeB=kneeB)
 
     r_t, r_th, r_sh, r_up, r_fo = (0.052 * h * bulk, 0.038 * h * bulk, 0.031 * h * bulk,
                                    0.029 * h * bulk, 0.026 * h * bulk)

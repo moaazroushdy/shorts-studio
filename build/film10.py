@@ -158,7 +158,7 @@ def reps_obs(t):
     return int(round(1 + 999 * (0.35 * u + 0.65 * u * u)))
 
 
-H = 470.0
+H = 560.0
 
 
 def _hang(t, i):
@@ -168,15 +168,15 @@ def _hang(t, i):
     phase = (1.571, 3.671, 4.971)[i]
     up = pull_u(t, phase, rate)
     by = BAR_Y + bar_dy(t)
-    hip_y = by + 261.0 - 26.0 * up
-    sway = 3.6 * math.sin(t * 1.6 + i * 2.0)
+    hip_y = by + 308.0 - 28.0 * up + 2.4 * math.sin(t * 2.6 + i * 1.4)
+    sway = 5.2 * math.sin(t * 1.6 + i * 2.0) + 1.8 * math.sin(t * 2.9 + i)
     hip = (x + sway, hip_y)
     hand_y = by + 5.0
     handF = (x + 70.0, hand_y)
     handB = (x - 70.0, hand_y)
     swing = 9.0 * math.sin(t * 2.3 + i * 1.7)
-    footF = (x + 22.0 + swing, hip_y + 205.0 - 10.0 * up)
-    footB = (x - 22.0 + swing * 0.7, hip_y + 210.0 - 8.0 * up)
+    footF = (x + 7.0 + swing * 0.3, hip_y + 252.0 - 8.0 * up)
+    footB = (x - 7.0 + swing * 0.2, hip_y + 256.0 - 6.0 * up)
     if i == 2 and t >= ARM_T:
         handB = (x - 4.0, hip_y - 0.30 * H + 14.0)
     return dict(x=x, hip=hip, handF=handF, handB=handB, footF=footF, footB=footB, mode="react")
@@ -189,15 +189,15 @@ def quitter(t):
     if t < 9.0:
         u = clamp((t - QUIT_T) / 1.0)
         e = u * u
-        hip_y = lerp(BAR_Y + bar_dy(t) + 261.0 - 26.0 * pull_u(t, 1.571), GROUND - 0.455 * H, e)
+        hip_y = lerp(BAR_Y + bar_dy(t) + 308.0 - 28.0 * pull_u(t, 1.571), GROUND - 0.455 * H, e)
         hip = (250.0 + 4.0 * u, hip_y)
         return dict(x=250.0, hip=hip, handF=(hip[0] + 46.0, hip_y - 40.0 + 48.0 * u),
                     handB=(hip[0] - 46.0, hip_y - 40.0 + 48.0 * u),
-                    footF=(hip[0] + 26.0, hip_y + 205.0), footB=(hip[0] - 26.0, hip_y + 210.0),
+                    footF=(hip[0] + 16.0, hip_y + 250.0), footB=(hip[0] - 16.0, hip_y + 254.0),
                     mode="react")
     if t < 14.6:
         u = ease_io(seg(t, 9.0, 14.6))
-        x = lerp(250.0, 960.0, u)
+        x = lerp(250.0, 900.0, u)
         travel = x - 250.0
         fF, fB = C.gait(travel / 150.0, stride=142.0, lift=30.0)
         bob = -7.0 * abs(math.sin(math.pi * travel / 150.0))
@@ -209,10 +209,10 @@ def quitter(t):
                     mode="walk")
     # sitting against the fence, head down, still breathing: he is not coming back up
     br = 4.2 * math.sin(t * 2.0) + 1.6 * math.sin(t * 3.3)
-    x = 960.0 + 3.0 * math.sin(t * 1.3)
-    hip = (x, GROUND - 104.0 + br * 0.4)
-    return dict(x=x, hip=hip, handF=(x + 80.0, GROUND - 138.0), handB=(x + 52.0, GROUND - 128.0),
-                footF=(x + 102.0, GROUND - 6.0), footB=(x + 70.0, GROUND - 4.0), mode="react")
+    x = 900.0 + 3.0 * math.sin(t * 1.3)
+    hip = (x, GROUND - 124.0 + br * 0.4)
+    return dict(x=x, hip=hip, handF=(x + 96.0, GROUND - 166.0), handB=(x + 64.0, GROUND - 154.0),
+                footF=(x + 96.0, GROUND - 6.0), footB=(x + 72.0, GROUND - 4.0), mode="react")
 
 
 def draw_figure(c, t, i):
@@ -228,7 +228,7 @@ def draw_figure(c, t, i):
     footB = (p["footB"][0] + 0.35 * (q["footB"][0] - p["footB"][0]),
              p["footB"][1] + 0.35 * (q["footB"][1] - p["footB"][1]))
     C.stick(c, p["hip"], footF, footB, p["handF"], p["handB"], h=H, facing=1,
-            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean, shadow=False,
+            ground_y=GROUND, actor_id=("mot", "dis", "obs")[i], mode=p["mode"], lean=lean, shadow=True, solid=True,
             head_tilt=(-0.06, 0.04, -0.10)[i] * (1.0 + 0.4 * math.sin(t * 1.9 + i)),
             body=body, head_fill=(234, 230, 222))
     # the breath is visible: a small chest line that moves with the pull
@@ -243,7 +243,7 @@ def draw_bar(c, t):
         c.rect(px - 9.0, 120.0, 18.0, by - 120.0, fill=(84, 78, 68), outline=C.INK, width=3, r=6)
 
 
-def drift_sheet(c, t, speed=470.0, n=155, col=(78, 70, 60)):
+def drift_sheet(c, t, speed=700.0, n=195, col=(78, 70, 60)):
     """Dust moving across the whole frame at a constant rate: the baseline motion of the alley."""
     for k in range(n):
         y = 150.0 + S.h01("dy", k) * (GROUND - 180.0)
@@ -256,7 +256,7 @@ def drift_sheet(c, t, speed=470.0, n=155, col=(78, 70, 60)):
 def weather(c, t):
     """Dry, then rain, then snow. It turns on screen; nothing here is a cut."""
     drift_sheet(c, t)
-    C.motes(c, t, 40, 1040, 240, GROUND - 20, n=34, seed="dust", col=(210, 182, 138),
+    C.motes(c, t, 40, 1040, 240, GROUND - 20, n=58, seed="dust", col=(210, 182, 138),
             drift=40.0, fall=150.0)
     r = clamp(seg(t, RAIN_T, RAIN_T + 0.7))
     if r > 0.02:
@@ -289,7 +289,7 @@ def draw(t):
     # the third one's arm is gone from 39 s: a sleeve stub where the arm was
     if t >= ARM_T:
         hx = 830.0 + 3.6 * math.sin(t * 1.6 + 4.0)
-        hy = BAR_Y + bar_dy(t) + 261.0 - 26.0 * pull_u(t, 4.971, 1.9) - 0.30 * H
+        hy = BAR_Y + bar_dy(t) + 308.0 - 28.0 * pull_u(t, 4.971, 1.9) - 0.30 * H
         c.circle(hx - 14.0, hy + 22.0, 12.0, fill=(150, 60, 52), outline=C.INK, width=3)
 
     def _hud(c):

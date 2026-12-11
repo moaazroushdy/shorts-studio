@@ -1,3 +1,11 @@
+## v1.1.11 (2026-12-11, 22:56) - the figure is a filled shape, and it now reads as long as the source
+
+- `cmplib.solid_figure()` replaces the capsule stack as the default body: a filled torso polygon, tapered limbs, a head circle, one outline drawn around the whole mass (all ink first, then all fills), the far side a shade darker, the arms keeping their own edge so a limb still reads against the mass, and a contact shadow under the feet. `stick(..., solid=True)` is the switch; `BULK` stays at 1.35 and is not the lever any more - a thicker capsule is still a capsule.
+- The figure measure the gap study named is now met on film10: longest continuous bright run through a figure 0.267-0.300 of frame height at 8.0 s, 20.0 s and 43.0 s, against the source's 0.235-0.269 and our own 0.069-0.071 before this change. This is the guarantee the engine now makes: a drawn figure is one filled silhouette whose height reads as a figure height, not a row of discs.
+- film10 and film11 rebuilt on it: both 31/31. film11 reads 0.104-0.119 against its source's 0.113-0.200, because its cast is drawn smaller in frame than the source's; closing that is a matter of figure scale in that film, not of the drawing engine.
+- film10's framing fixed while rebuilding: the sitter walks to x=900 instead of 960 and sits there, so no figure is clipped by the frame edge. The opening motion check also needed the alley's drift restored to full strength (dust 155 -> 195 lines at 700 px/s, motes 34 -> 58): with the smoother solid fills the first motion was landing at 0.63 s against a 0.5 s limit. Now 0.03 s.
+- Contact sheets: `out/gap_film10.jpg`, `out/gap_film11.jpg`, source on top, ours below, the bright-run number under every frame.
+
 ## v1.1.10 (2026-12-11, 22:41) - the colour pass on film11, and three films rebuilt on the heavier cast
 
 - film11 gets the colour pass the gap study asked for: 220 warm/cool patches across the sand, a cool band in the sky and over the lower panel, and varied coin tones. Palette bins 278 -> 334, char_scale 0.87 -> 0.9042 (now over the floor), gate 31/31. Still short of the desert source's 594 bins and its 0.2804 edge density: 334/594 and 0.1722/0.2804.

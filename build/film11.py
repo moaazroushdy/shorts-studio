@@ -179,7 +179,7 @@ def _pullers(c, t, ground_y, cx, n=3, h=336.0, lead_colour=WHITE, crew_colour=(1
         C.stick(c, hip, (x + fF[0], ground_y + fF[1]), (x + fB[0], ground_y + fB[1]),
                 hand, (x + 26.0, hip_y - 44.0), h=h, facing=1, ground_y=ground_y,
                 actor_id=f"{actor_prefix}{k}", mode=("react" if stumble_k > 0.45 else "walk"),
-                lean=math.radians(lean),
+                lean=math.radians(lean), shadow=True, solid=True,
                 head_tilt=-0.10, body=lead_colour if is_lead else crew_colour,
                 head_fill=(232, 226, 216))
         # dust at the planted foot, and it never stops
@@ -227,6 +227,7 @@ def draw_top(c, t):
     C.stick(c, hip, (hip[0] + 58.0, GROUND_T - lift - 26.0), (hip[0] - 30.0, GROUND_T - lift - 26.0),
             handF, (hip[0] - 40.0, hip[1] - 34.0), h=322.0, facing=1, ground_y=GROUND_T - lift,
             actor_id="boss", mode="stand", lean=math.radians(-6.0 + 3.0 * math.sin(t * 1.7)),
+            shadow=True, solid=True,
             head_tilt=0.05, body=(206, 198, 186), head_fill=(230, 224, 214))
     c.line([(hip[0] - 10.0, hip[1] - 74.0), (hip[0] + 12.0, hip[1] - 62.0)], w=9, color=RED, jitter=0)
 
