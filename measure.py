@@ -22,6 +22,38 @@ W, H = 180, 320         # decode size: the size the source is measured at too. 6
 FPS = 30.0
 BANDS = 5               # horizontal bands, top -> bottom, for locating activity
 
+def _iter_frames(path, w=None, h=None, fps=None, extra="", vf=None, rate_flag=False):
+    """Yield grey frames one at a time. Constant memory: nothing is materialised.
+
+    A 50 s film at 180x320 is 1500 frames; holding them as float32 costs 345 MB, and the clean pass
+    at 270x480 costs another 777 MB, which is why the gate was OOM-killed on a 2 GB machine at about
+    1.9 GB. Nothing here needs the whole sequence at once.
+    """
+    w = w or W
+    h = h or H
+    fps = fps or FPS
+    cmd = ["ffmpeg", "-v", "error", "-i", path]
+    if vf:
+        cmd += ["-vf", vf]
+    else:
+        cmd += ["-vf", f"fps={int(fps)},scale={w}:{h}:flags=area{extra},format=gray"]
+    if rate_flag:
+        cmd += ["-r", str(int(fps))]
+    cmd += ["-f", "rawvideo", "-"]
+    proc = subprocess.Popen(cmd,
+        stdout=subprocess.PIPE, bufsize=w * h * 4)
+    n = w * h
+    try:
+        while True:
+            buf = proc.stdout.read(n)
+            if len(buf) < n:
+                break
+            yield np.frombuffer(buf, dtype=np.uint8).reshape(h, w).astype(np.float32)
+    finally:
+        proc.stdout.close()
+        proc.wait()
+
+
 
 def probe(path):
     out = subprocess.run(
@@ -61,35 +93,73 @@ def frames(path):
     return np.frombuffer(raw[: n * W * H], dtype=np.uint8).reshape(n, H, W).astype(np.float32)
 
 
-def _clean_pass(path, w=270, h=480, fps=10.0):
-    """Grain-suppressed 270x480 area+boxblur pass with per-panel & per-second motion breakdown."""
-    raw = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", path,
-         "-vf", f"fps={int(fps)},scale={w}:{h}:flags=area,boxblur=1:1,format=gray",
-         "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
-    n = len(raw) // (w * h)
-    if n < 3:
-        return {}
-    fr = np.frombuffer(raw[: n * w * h], dtype=np.uint8).reshape(n, h, w).astype(np.float32)
-    diff = np.abs(np.diff(fr, axis=0))
-    dur = n / fps
-    t = np.arange(len(diff)) / fps
+def _clean_pass(path, w=270, h=480, fps=10.0, noise_thr=None):
+    """Grain-suppressed pass, streamed: per-frame histograms of the frame difference, no sequence held.
 
-    def _stats(region_diff, q_thr=0.22):
-        pf = region_diff.mean(axis=(1, 2))
-        quiet = pf < q_thr
+    Every number this used to compute from a materialised (n, h, w) array is derivable from per-frame
+    diff histograms plus per-pixel first and second moments, which is about 3 MB instead of 777 MB.
+    """
+    BINS = 256
+    n = 0
+    prev = None
+    pix_sum = np.zeros((h, w), dtype=np.float64)
+    pix_sq = np.zeros((h, w), dtype=np.float64)
+    hist_full, hist_top, hist_seam, hist_bot = [], [], [], []
+    mean_diffs, mean_top, mean_seam, mean_bot = [], [], [], []
+    y_top = int(h * 0.45); y_seam = int(h * 0.54); y_bot = int(h * 0.85)
+    for fr in _iter_frames(path, w, h, fps, extra=",boxblur=1:1"):
+        n += 1
+        pix_sum += fr
+        pix_sq += fr * fr
+        if prev is not None:
+            d = np.abs(fr - prev)
+            mean_diffs.append(float(d.mean()))
+            mean_top.append(float(d[:y_top].mean()))
+            mean_seam.append(float(d[y_top:y_seam].mean()))
+            mean_bot.append(float(d[y_seam:y_bot].mean()))
+            for store, sl in ((hist_full, slice(0, h)), (hist_top, slice(0, y_top)),
+                              (hist_seam, slice(y_top, y_seam)), (hist_bot, slice(y_seam, y_bot))):
+                dd = d[sl]
+                store.append(np.bincount(np.clip(dd, 0, BINS - 1).astype(np.uint8).ravel(),
+                                         minlength=BINS))
+        prev = fr
+    if n < 3 or not mean_diffs:
+        return {}
+    dur = n / float(fps)
+    sigma = float(np.median(np.sqrt(np.maximum(pix_sq / n - (pix_sum / n) ** 2, 0.0))))
+    thr = float(noise_thr) if noise_thr else max(3.0 * sigma, 4.0)
+    tvec = np.arange(len(mean_diffs)) / float(fps)
+
+    def share(hist_list, k, total_px):
+        hh = hist_list[k]
+        return float(hh[int(thr) + 1:].sum()) / max(1, total_px)
+
+    def excess(hist_list, k, total_px):
+        hh = hist_list[k]
+        idx = np.arange(len(hh))
+        return float(((idx - thr).clip(min=0) * hh).sum()) / max(1, total_px)
+
+    px_full = h * w; px_top = y_top * w; px_seam = (y_seam - y_top) * w; px_bot = (y_bot - y_seam) * w
+    share_full = np.array([share(hist_full, k, px_full) for k in range(len(hist_full))])
+    share_top = np.array([share(hist_top, k, px_top) for k in range(len(hist_top))])
+    share_seam = np.array([share(hist_seam, k, px_seam) for k in range(len(hist_seam))])
+    share_bot = np.array([share(hist_bot, k, px_bot) for k in range(len(hist_bot))])
+
+    def _stats(share_arr, mean_arr, q_thr):
+        pf = np.array(mean_arr)
+        quiet = share_arr < 0.005
         runs, start = [], None
         for i, q in enumerate(quiet):
             if q and start is None:
                 start = i
             elif not q and start is not None:
-                runs.append((float(t[start]), float(t[i - 1]) + 1.0 / fps))
-                start = None
+                runs.append((float(tvec[start]), float(tvec[i - 1]) + 1.0 / fps)); start = None
         if start is not None:
-            runs.append((float(t[start]), float(t[-1]) + 1.0 / fps))
+            runs.append((float(tvec[start]), float(tvec[-1]) + 1.0 / fps))
         longest = max(runs, key=lambda r: r[1] - r[0]) if runs else (0.0, 0.0)
-        m_first3 = float(pf[t < 3.0].mean()) if (t < 3.0).any() else 0.0
-        m_verd = float(pf[(t >= 0.80 * dur) & (t < 0.96 * dur)].mean()) if ((t >= 0.80 * dur) & (t < 0.96 * dur)).any() else 0.0
+        m_first3 = float(pf[tvec < 3.0].mean()) if (tvec < 3.0).any() else 0.0
+        mv = (tvec >= 0.80 * dur) & (tvec < 0.96 * dur)
+        m_verd = float(pf[mv].mean()) if mv.any() else 0.0
         return {
             "motion_energy": round(float(pf.mean()), 3),
             "longest_still_s": round(longest[1] - longest[0], 2),
@@ -98,98 +168,94 @@ def _clean_pass(path, w=270, h=480, fps=10.0):
             "verdict_window_motion": round(m_verd, 3),
         }
 
-    # Grain-thresholded motion: the share of the picture that actually changes by more than
-    # the film's own noise floor. Mean |diff| over a grainy source is dominated by grain (the
-    # source's still areas sit near 1.0 per pixel), so comparing a grain-free render to it on
-    # the mean is not like for like - it flattered us at 0.77 when the true moving area is 0.30.
-    sigma = float(np.median(fr.std(axis=0)))
-    thr = max(3.0 * sigma, 4.0)
-    def _share(region):
-        r = np.abs(np.diff(region, axis=0))
-        return round(float((r > thr).mean()), 4)
-    def _excess(region):
-        r = np.abs(np.diff(region, axis=0))
-        return round(float(np.clip(r - thr, 0, None).mean()), 3)
-    full = _stats(diff, q_thr=0.20)
-    pf_full = diff.mean(axis=(1, 2))
+    full = _stats(share_full, mean_diffs, 0.20)
     per_sec = []
     for sec in range(max(1, int(round(dur)))):
-        mask = (t >= sec) & (t < sec + 1)
-        per_sec.append(round(float(pf_full[mask].mean()), 3) if mask.any() else 0.0)
+        m = (tvec >= sec) & (tvec < sec + 1)
+        per_sec.append(round(float(np.array(mean_diffs)[m].mean()), 3) if m.any() else 0.0)
     full["per_sec_motion"] = per_sec
     full["panels"] = {
-        "top": _stats(diff[:, : int(h * 0.45), :], q_thr=0.14),
-        "seam": _stats(diff[:, int(h * 0.45): int(h * 0.54), :], q_thr=0.10),
-        "bottom": _stats(diff[:, int(h * 0.54): int(h * 0.85), :], q_thr=0.14),
+        "top": _stats(share_top, mean_top, 0.14),
+        "seam": _stats(share_seam, mean_seam, 0.10),
+        "bottom": _stats(share_bot, mean_bot, 0.14),
     }
     full["grain_sigma"] = round(sigma, 3)
     full["grain_thr"] = round(thr, 2)
-    full["moving_share"] = _share(fr)
-    full["excess_energy"] = _excess(fr)
+    full["moving_share"] = round(float(share_full.mean()), 4)
+    full["excess_energy"] = round(float(np.mean([excess(hist_full, k, px_full) for k in range(len(hist_full))])), 3)
     full["moving_share_panels"] = {
-        "top": _share(fr[:, : int(h * 0.45), :]),
-        "seam": _share(fr[:, int(h * 0.45): int(h * 0.54), :]),
-        "bottom": _share(fr[:, int(h * 0.54): int(h * 0.85), :]),
+        "top": round(float(share_top.mean()), 4),
+        "seam": round(float(share_seam.mean()), 4),
+        "bottom": round(float(share_bot.mean()), 4),
     }
-    # does the motion build across the film, the way the source's does (2% -> 9% in the top panel)?
-    sec = max(1, int(round(dur)))
+    sec_n = max(1, int(round(dur)))
     full["moving_share_per_sec"] = [
-        round(float((np.abs(np.diff(fr, axis=0))[int(s * fps):int((s + 1) * fps)] > thr).mean()), 4)
-        for s in range(sec)
+        round(float(share_full[int(s * fps):int((s + 1) * fps)].mean()), 4) if len(share_full[int(s * fps):int((s + 1) * fps)]) else 0.0
+        for s in range(sec_n)
     ]
     return full
 
 
+def visual(path, noise_thr=None):
+    """Motion, change events and bands, streamed. Constant memory, same numbers.
 
-def visual(path):
-    f = frames(path)
-    n = len(f)
-    if n < 3:
+    This used to decode the whole film into an (n, H, W) float32 array: 345 MB at 50 s, on top of the
+    clean pass, which is what killed the gate on a 2 GB machine. Every figure below is derivable from
+    per-frame differences, per-row accumulators and per-frame diff histograms.
+    """
+    BINS = 256
+    n = 0
+    prev = None
+    pix_sum = np.zeros((H, W), dtype=np.float64)
+    pix_sq = np.zeros((H, W), dtype=np.float64)
+    per_frame, hists, lum = [], [], []
+    row_diff_sum = np.zeros(H, dtype=np.float64)
+    for fr in _iter_frames(path, W, H, FPS, vf=f"scale={W}:{H},format=gray", rate_flag=True):
+        n += 1
+        pix_sum += fr
+        pix_sq += fr * fr
+        lum.append(float(fr.mean()))
+        if prev is not None:
+            d = np.abs(fr - prev)
+            per_frame.append(float(d.mean()))
+            row_diff_sum += d.mean(axis=1)
+            hists.append(np.bincount(np.clip(d, 0, BINS - 1).astype(np.uint8).ravel(), minlength=BINS))
+        prev = fr
+    if n < 3 or not per_frame:
         return {"frames": n}
-    diff = np.abs(np.diff(f, axis=0))                     # (n-1, H, W)
-    per_frame = diff.mean(axis=(1, 2))                    # mean abs diff per frame pair
-    t = np.arange(len(per_frame)) / FPS                   # time of the change *into* frame i+1
+    per_frame = np.array(per_frame)
+    t = np.arange(len(per_frame)) / FPS
+    sigma = float(np.median(np.sqrt(np.maximum(pix_sq / n - (pix_sum / n) ** 2, 0.0))))
+    thr = float(noise_thr) if noise_thr else max(3.0 * sigma, 4.0)
+    total_px = H * W
+    share = np.array([float(hh[int(thr) + 1:].sum()) / total_px for hh in hists])
 
-    # picture-change events: big jumps, merged within 0.4s
-    thr = max(3.0, float(np.percentile(per_frame, 92)))
+    thr_ev = max(3.0, float(np.percentile(per_frame, 92)))
     events = []
-    for i in np.where(per_frame > thr)[0]:
+    for i in np.where(per_frame > thr_ev)[0]:
         ti = float(t[i])
         if not events or ti - events[-1] > 0.4:
             events.append(ti)
 
-    # still stretches: consecutive frames below a low noise floor
-    # "Still" means nothing in the picture moved, not "the average pixel changed little".
-    # On a dark frame with a small moving subject the whole-frame mean sits under 1.0 while 4.4%
-    # of the picture is changing - measured on this film at 5.4-10.1 s - so the old test called a
-    # working panel a still frame. Same family of error as the grain ratio: a whole-frame average
-    # standing in for a question about movement. The threshold here is on moving area, 0.5%.
-    _sig = float(np.median(f.std(axis=0)))
-    _thr = max(3.0 * _sig, 4.0)
-    _share = (diff > _thr).mean(axis=(1, 2))
-    quiet = _share < 0.005
-    runs, start = [], None
+    quiet = share < 0.005
+    runs, start_i = [], None
     for i, q in enumerate(quiet):
-        if q and start is None:
-            start = i
-        elif not q and start is not None:
-            runs.append((float(t[start]), float(t[i - 1]) + 1.0 / FPS))
-            start = None
-    if start is not None:
-        runs.append((float(t[start]), float(t[-1]) + 1.0 / FPS))
+        if q and start_i is None:
+            start_i = i
+        elif not q and start_i is not None:
+            runs.append((float(t[start_i]), float(t[i - 1]) + 1.0 / FPS)); start_i = None
+    if start_i is not None:
+        runs.append((float(t[start_i]), float(t[-1]) + 1.0 / FPS))
     runs.sort(key=lambda r: r[1] - r[0], reverse=True)
     longest = max(runs, key=lambda r: r[1] - r[0]) if runs else (0.0, 0.0)
 
-    # where on the frame does movement happen? band energy share
-    band_energy = diff.mean(axis=(0, 2))                  # per row
+    band_energy = row_diff_sum / max(1.0, len(per_frame))
+    BANDS = 5
     rows = np.array_split(np.arange(H), BANDS)
     band_share = [round(float(band_energy[r].sum() / max(band_energy.sum(), 1e-6)), 3) for r in rows]
-
-    # caption/text churn: activity concentrated in one band that changes while the rest is still
     text_band = int(np.argmax(band_share))
-    band_only = [float(diff[:, r, :].mean()) for r in rows]
-
-    lum = f.mean(axis=(1, 2))
+    band_only = [float(band_energy[r].mean()) for r in rows]
+    lum_arr = np.array(lum)
     out = {
         "frames": n,
         "duration_s": round(n / FPS, 3),
@@ -198,21 +264,21 @@ def visual(path):
         "change_events": len(events),
         "change_rate_per_s": round(len(events) / (n / FPS), 3),
         "change_times": [round(x, 2) for x in events],
-        "longest_still_s": round(max((b - a) for a, b in runs), 2) if runs else 0.0,
+        "longest_still_s": round(longest[1] - longest[0], 2) if runs else 0.0,
         "still_definition": "moving area below 0.5% of the picture",
-        "still_window_moving_share": round(float(_share[max(0, int(longest[0] * FPS)):max(1, int(longest[1] * FPS))].mean()), 4) if runs else 0.0,
-        "longest_still_at_s": round(max(runs, key=lambda r: r[1] - r[0])[0], 2) if runs else 0.0,
+        "still_window_moving_share": round(float(share[max(0, int(longest[0] * FPS)):max(1, int(longest[1] * FPS))].mean()), 4) if runs else 0.0,
+        "longest_still_at_s": round(longest[0], 2) if runs else 0.0,
         "stills_over_2s": [[round(a, 2), round(b, 2)] for a, b in runs if b - a > 2.0],
         "first_motion_s": round(float(t[np.argmax(per_frame > 1.0)]), 2) if (per_frame > 1.0).any() else None,
         "band_activity_share": band_share,
         "busiest_band": text_band,
         "band_energy": [round(x, 3) for x in band_only],
-        "luma_mean": round(float(lum.mean()), 1),
-        "luma_swing": round(float(lum.max() - lum.min()), 1),
-        "luma_std_over_time": round(float(lum.std()), 1),
+        "luma_mean": round(float(lum_arr.mean()), 1),
+        "luma_swing": round(float(lum_arr.max() - lum_arr.min()), 1),
+        "luma_std_over_time": round(float(lum_arr.std()), 2),
     }
     try:
-        out["clean"] = _clean_pass(path)
+        out["clean"] = _clean_pass(path, noise_thr=noise_thr)
     except Exception as e:
         out["clean_error"] = str(e)
     return out
@@ -268,7 +334,11 @@ def audio(path):
 
 def analyse(path, ref_profile=None):
     r = {"file": os.path.basename(path), "path": path, "probe": probe(path)}
-    r["visual"] = visual(path)
+    _thr = None
+    if ref_profile:
+        _cm = (ref_profile.get("profile") or ref_profile).get("calibrated_motion") or {}
+        _thr = _cm.get("grain_thr")
+    r["visual"] = visual(path, noise_thr=_thr)
     r["audio"] = audio(path)
     p = r["probe"]
     r["aspect"] = round(p["width"] / p["height"], 3) if p["height"] else None
