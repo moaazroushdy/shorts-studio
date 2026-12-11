@@ -1,16 +1,16 @@
 {
  "generated_by": "build/make_stats.py",
  "rules": {
-  "total": 160,
-  "thresholds": 44,
-  "lessons": 116,
+  "total": 164,
+  "thresholds": 47,
+  "lessons": 117,
   "skills": 21,
   "version": "2026-12-11.12",
-  "content_sha256": "7bf78089628f83a0b0c213c79f6045eb4893211d33539661f28254a31da6721a",
-  "file_sha256": "0720a0ef35cc716731cbb52656659ca8847108fe4fff14afa9ed1e7b9d622284",
-  "generated_at": "2026-12-11 17:43:33"
+  "content_sha256": "5b27c431b58a44ac857dc7ec93924305ad2f43f14281b3ccc6d65aee256fa021",
+  "file_sha256": "fa7839f4ff8d7e65fb918633e44a4da907c4988a29924a7f0ffeed21b53d6425",
+  "inputs_sha256": "504b2fa0a4e41b0ab9cf19e61135124d609a8fcd99ced2e68a0ecb889944c7e7"
  },
- "manifest_digest": "ca970fd3b1421d2255b632939d045ea4d406e5ae58ece5ac5db06e100cffb58a",
+ "manifest_digest": "e35c14d636a385adda816ba107f2595b8e142278c2eb5caf82c70c1fe7f7a513",
  "gate": {
   "film": "film7_en",
   "file": "film7_en.mp4",
@@ -24,14 +24,14 @@
    {
     "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
     "pass": false,
-    "detail": "moving area film 0.0679 vs source 0.1129 = ratio 0.6 (top 0.54, bottom 0.87); mean-energy ratio 0.47 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.7s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
+    "detail": "moving area film 0.0674 vs source 0.1129 = ratio 0.6 (top 0.53, bottom 0.87); mean-energy ratio 0.46 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.4s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
    }
   ],
   "motion": {
-   "film_share": 0.0679,
+   "film_share": 0.0674,
    "source_share": 0.1129,
    "ratio": 0.6,
-   "top_ratio": 0.54,
+   "top_ratio": 0.53,
    "bottom_ratio": 0.87
   },
   "checks": [
@@ -58,12 +58,12 @@
    {
     "check": "motion at parity with the source, grain-thresholded (ratio >= 1.0)",
     "pass": false,
-    "detail": "moving area film 0.0679 vs source 0.1129 = ratio 0.6 (top 0.54, bottom 0.87); mean-energy ratio 0.47 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.7s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
+    "detail": "moving area film 0.0674 vs source 0.1129 = ratio 0.6 (top 0.53, bottom 0.87); mean-energy ratio 0.46 (grain-inflated, not the verdict); parity line 1.0; panel stills top 0.0s/bottom 0.4s (<= 2.0s); reference jpj3u8o8pv0_cleanref.json"
    },
    {
     "check": "frame 0 is not an empty stage",
     "pass": true,
-    "detail": "61.5% of the frame carries content at t=0"
+    "detail": "45.5% of the frame carries content at t=0"
    },
    {
     "check": "captions clear of the platform UI band",
@@ -73,7 +73,7 @@
    {
     "check": "subject separates from the stage",
     "pass": true,
-    "detail": "best non-background contrast against the stage 17.72:1"
+    "detail": "best non-background contrast against the stage 18.33:1"
    },
    {
     "check": "loudness in band",
@@ -88,12 +88,12 @@
    {
     "check": "every picture change is heard",
     "pass": true,
-    "detail": "1/1 changes carry an accent (median ratio 3.6)"
+    "detail": "1/1 changes carry an accent (median ratio 68.2)"
    },
    {
     "check": "not letterboxed: black bars under 35.0% of the frame height",
     "pass": true,
-    "detail": "median top+bottom black bars 16.9% of height, near-black pixels 61.2%"
+    "detail": "median top+bottom black bars 16.9% of height, near-black pixels 68.5%"
    },
    {
     "check": "freezedetect: no whole-frame freeze over 2.5s",
@@ -158,7 +158,7 @@
    {
     "check": "rolling object turns about its own axis",
     "pass": true,
-    "detail": "measured 149 deg over 2.0s, expected 228 deg for 418px travel (corr 20.86)"
+    "detail": "measured 149 deg over 2.0s, expected 228 deg for 418px travel (corr 21.14)"
    },
    {
     "check": "principal pose matches the source",

@@ -54,8 +54,11 @@ def main():
     file_sha = hashlib.sha256(raw).hexdigest()
 
     stale = []
+    repo_root = os.path.dirname(SKILLS)
     for entry in lib["library"]:
-        p = entry["path"]
+        # rules.json stores a repository-relative path, so the library is the same file on every
+        # machine. Resolve it against this checkout first, then fall back to the skills directory.
+        p = os.path.join(repo_root, entry["path"])
         if not os.path.exists(p):
             p_local = os.path.join(SKILLS, entry["skill"], "SKILL.md")
             p = p_local if os.path.exists(p_local) else p
@@ -138,11 +141,11 @@ def main():
             for c in cited
         ],
         "library": {
-            "path": RULES,
+            "path": "skills/rules.json",
             "rules_sha256": rules_sha,
             "rules_file_sha256": file_sha,
             "version": lib.get("version"),
-            "generated_at": lib.get("generated_at"),
+            "inputs_sha256": lib.get("inputs_sha256"),
             "rule_count": len(rules),
         },
         "created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

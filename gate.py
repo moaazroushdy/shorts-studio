@@ -37,7 +37,7 @@ LIB_CONTENT = LIB.get("content_sha256") or hashlib.sha256(
 ).hexdigest()
 LIB_INFO = {
     "path": RULES_PATH, "sha256": LIB_HASH, "content_sha256": LIB_CONTENT,
-    "version": LIB.get("version"), "generated_at": LIB.get("generated_at"),
+    "version": LIB.get("version"), "inputs_sha256": LIB.get("inputs_sha256"),
     "rule_count": len(RULES),
 }
 
@@ -49,6 +49,7 @@ NEEDED = [
     "gate.accent_ratio", "gate.accent_share", "gate.letterbox_max_bar_pct", "gate.freeze_s",
     "gate.plan_requires_source",
     "gate.comparison_min_length_s", "gate.comparison_length_tolerance_s",
+    "gate.comparison_state_change_tolerance",
     # ported from studioV3: parity line, his warning floor, per-panel still ceiling, 3s roll floor
     "gate.motion_ratio_min", "gate.min_source_motion_ratio", "gate.max_panel_still_s",
     "gate.min_roll_deg_per_3s",
@@ -186,6 +187,30 @@ def letterbox(mp4):
     return round(float(np.median(bars)) * 100, 1), round(float(np.median(black)) * 100, 1)
 
 
+def source_length(src):
+    """The source's own measured length, read from profiles/<id>.json.
+
+    The profile is the same record the motion ratio is measured against, so a comparison film's
+    runtime and its motion are checked against one description of the source. Returns
+    (length_seconds, reason_it_is_missing); a missing length is a failed check, never a fallback.
+    """
+    sid = (src or {}).get("id")
+    if not sid:
+        return None, "the plan names no source video"
+    p = STUDIO_DIR / "profiles" / f"{sid}.json"
+    if not p.exists():
+        return None, f"no profile at profiles/{sid}.json"
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:
+        return None, f"profiles/{sid}.json unreadable: {e}"
+    prof = raw.get("profile", raw) or {}
+    val = prof.get("length_s")
+    if val is None:
+        return None, f"profiles/{sid}.json records no length_s"
+    return float(val), ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mp4")
@@ -263,16 +288,31 @@ def main():
     chk("vertical 9:16, phone-native", r["vertical_9x16"] and p["height"] >= T["min_height_px"],
         f'{p["width"]}x{p["height"]}')
     # A comparison film replicates a source, so its runtime is a parity question against that
-    # source's measured length, not a preference. The general 15 s floor is a distribution rule
-    # and it does not fit a lane whose sources run 14 s; the lane floor is 10 s and it only
-    # applies when the plan declares the source's length (decided 11 Dec, see skills/CHANGELOG.md).
-    src_len = float(((plan or {}).get("source_video") or {}).get("length_s") or 0.0)
-    if lane == "comparison" and src_len > 0:
+    # source's measured length, not a preference. The length comes from profiles/<id>.json, the
+    # same record the motion ratio is measured against; a plan's own length_s is documentation and
+    # has to agree with it. When the profile carries no length the check FAILS: falling back to the
+    # general band reported a pass on a question nobody had asked, and a 25 s film claiming a 14 s
+    # source passed that way (11 Dec). The general 15 s floor is a distribution rule and it does
+    # not fit a lane whose sources run 14 s, so this lane has its own floor of 10 s, which is a
+    # loosening from 15 taken because the sources are shorter, not because the films are better.
+    if lane == "comparison":
         _tol = float(T["comparison_length_tolerance_s"])
-        lo = max(float(T["comparison_min_length_s"]), src_len - _tol)
-        hi = min(float(T["length_s"][1]), src_len + _tol)
-        chk(f"length matches the source it replicates ({lo:g}-{hi:g}s)", lo <= dur <= hi,
-            f"{dur}s vs source {src_len}s (lane floor {T['comparison_min_length_s']}s)")
+        src_len, _no_len = source_length(_src0)
+        if src_len is None:
+            chk("length matches the source it replicates", False,
+                f"{_no_len}: the runtime is unmeasured against the source it claims, which is not a pass")
+        else:
+            _declared = _src0.get("length_s")
+            lo = max(float(T["comparison_min_length_s"]), src_len - _tol)
+            hi = min(float(T["length_s"][1]), src_len + _tol)
+            _ok = lo <= dur <= hi
+            _extra = ""
+            if _declared is not None and abs(float(_declared) - src_len) > 0.1:
+                _ok = False
+                _extra = f"; the plan declares {float(_declared):g}s, which disagrees with the profile"
+            chk(f"length matches the source it replicates ({lo:g}-{hi:g}s)", _ok,
+                f"{dur}s vs source {src_len}s from profiles/{_src0.get('id')}.json "
+                f"(lane floor {T['comparison_min_length_s']}s){_extra}")
     else:
         chk(f"length {T['length_s'][0]}-{T['length_s'][1]}s", T["length_s"][0] <= dur <= T["length_s"][1], f"{dur}s")
     chk(f"picture moving within {T['hook_motion_s']}s",
@@ -407,7 +447,8 @@ def main():
             import spec_check as _spec_check
             _prof = str(STUDIO_DIR / "profiles" / f"{_src0['id']}.json") if _src0.get("id") else None
             _sp_ok, _sp_fails, _ = _spec_check.check_spec(spec_cand, profile_path=_prof,
-                                                          script_path=a.source, write_badge=False)
+                                                          script_path=a.source, write_badge=False,
+                                                          lane=lane)
             chk("pre-render spec contract and studio call signatures", _sp_ok,
                 "; ".join(str(x) for x in _sp_fails[:2]) if not _sp_ok else f"{os.path.basename(spec_cand)} verified")
         except Exception as _e:
@@ -488,13 +529,19 @@ def main():
         try:
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), tell_path), encoding="utf-8") as fh:
                 tells = json.load(fh).get("banned") or []
-            with open(a.source, encoding="utf-8") as fh:
-                srctext = fh.read()
-            onscreen = [q for q in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', srctext)
-                        for q in q if q and re.search(r"[\u0600-\u06FF]", q)]
-            hits = sorted({w for w in tells for q in onscreen if w in q})
-            if hits:
-                tell_err = f"on-screen Arabic carries {len(hits)} AI tell(s): {', '.join(hits[:6])}"
+            if not a.source:
+                # No build source means the on-screen strings cannot be read at all. That is a
+                # failed check, not a crash and not a pass (11 Dec: the gate died with a
+                # TypeError instead of returning a verdict).
+                tell_err = "no --source given: on-screen text cannot be read, which is not a pass"
+            else:
+                with open(a.source, encoding="utf-8") as fh:
+                    srctext = fh.read()
+                onscreen = [q for q in re.findall(r'"([^"\n]*)"|\'([^\'\n]*)\'', srctext)
+                            for q in q if q and re.search(r"[\u0600-\u06FF]", q)]
+                hits = sorted({w for w in tells for q in onscreen if w in q})
+                if hits:
+                    tell_err = f"on-screen Arabic carries {len(hits)} AI tell(s): {', '.join(hits[:6])}"
         except FileNotFoundError as e:
             tell_err = f"tell list missing: {e}"
     chk("on-screen Arabic passes the AI-tell list", tell_err is None,
@@ -690,22 +737,27 @@ def main():
             f"plan {pnl.get('count')}/{pnl.get('layout')} vs source {src_pnl.get('count')}/{src_pnl.get('layout')}")
         declared_cuts = int(((plan or {}).get("hard_cuts")) if (plan or {}).get("hard_cuts") is not None else 0)
         measured_cuts = len(changes)
+        _sct = int(T["comparison_state_change_tolerance"])
         if declared_cuts > 0:
             # a lane that cuts: the change points are cuts, so compare them to the declared count
             chk("lane comparison: cut count matches the source", abs(measured_cuts - declared_cuts) <= 1,
                 f"{measured_cuts} measured change points vs {declared_cuts} declared hard cuts (tolerance 1)")
         else:
-            # a 0-cut film: the change points are state changes, not cuts, and comparing them to
-            # zero refused every film with a turn in it (11 Dec). They are measured against the
-            # state changes the plan declares instead.
+            # A 0-cut film: the change points are state changes, not cuts, and comparing them to
+            # zero refused every film with a turn in it (11 Dec). This is a SELF-CONSISTENCY check,
+            # not a parity check: it compares the picture to a number the plan declares, and the
+            # source's own change points have not been measured. It catches a film that drifts from
+            # its own claim. It cannot catch a claim that is wrong about the source.
             declared_states = (plan or {}).get("state_changes")
             if declared_states is None:
                 chk("lane comparison: picture changes match the plan's declared state changes", False,
                     "the plan declares no state_changes: change points unmeasured against a claim, which is not a pass")
             else:
-                chk(f"lane comparison: picture changes match the plan's declared {int(declared_states)} state changes",
-                    abs(measured_cuts - int(declared_states)) <= 1,
-                    f"{measured_cuts} measured change points vs {int(declared_states)} declared state changes (tolerance 1)")
+                chk(f"lane comparison: picture changes match the plan's {int(declared_states)} declared state "
+                    f"changes (self-consistency, not parity)",
+                    abs(measured_cuts - int(declared_states)) <= _sct,
+                    f"{measured_cuts} measured change points vs {int(declared_states)} declared state changes "
+                    f"(tolerance {_sct}); the source's own change points are not measured")
         lbl = None
         lpath = os.path.splitext(a.mp4)[0] + ".labels.json"
         if os.path.exists(lpath):
@@ -766,7 +818,8 @@ def main():
     fails = [c for c in checks if not c["pass"]]
     print(f"\n{os.path.basename(a.mp4)}  {dur}s  {p['width']}x{p['height']}")
     print(f"  library {LIB_INFO['path']} v{LIB_INFO['version']} rules sha256 {LIB_CONTENT[:12]} "
-          f"(file {LIB_HASH[:12]}, {LIB_INFO['rule_count']} rules, generated {LIB_INFO['generated_at']})")
+          f"(file {LIB_HASH[:12]}, {LIB_INFO['rule_count']} rules, "
+          f"inputs {str(LIB_INFO.get('inputs_sha256'))[:12]})")
     print(f"  plan    {plan_path}" + (f"  cited {', '.join(cited)}" if cited and not plan_err else ""))
     for c in checks:
         print(f'  {"PASS" if c["pass"] else "FAIL"}  {c["check"]:<44} {c["detail"]}')

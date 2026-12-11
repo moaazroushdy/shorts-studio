@@ -105,3 +105,40 @@ construction (film11: 3 change points, 0 cuts, refused). Where a film declares 0
 change points are now measured against `state_changes` declared in the plan; where it
 declares cuts, the old comparison stands.
 
+
+## 2026-12-11 (later) - the comparison lane's three open ends, closed
+
+**The source length comes from the profile.** The lane read the source's runtime from the plan,
+which `build/plan.py` never writes, and fell back to the general 15-60 s band when it was
+missing. A comparison film whose plan declared no length therefore had its parity check silently
+skipped and was told PASS on a different question. The gate now reads `profiles/<id>.json`, the
+same record the motion ratio is measured against, and a profile with no length is a failed check
+rather than a fallback. A plan value that disagrees with the profile by more than 0.1 s fails and
+names both numbers. `gate.comparison_min_length_s` = 10 is a **loosening** from 15, taken because
+the lane's sources are shorter, not because the films are better, and the rule's `why` says so.
+
+**The pre-render contract takes the lane, it does not guess it.** `build/spec_check.py` inferred
+the lane from the panel count, so film7, a push film with two stacked panels, was given the
+comparison floor of 10 s while the gate still refused anything under 15 s. The two now agree
+because the lane is passed in (the gate passes its own), then read from the spec, then push.
+
+**A self-consistency check is named as one.** Where a film declares 0 cuts, the picture-change
+check compares its measured change points to the `state_changes` the plan declares. That is a
+self-consistency check, not a parity check: the source's own change points have not been measured
+for any of films 10 to 12, whose profiles carry `calibrated_motion: null` because no frames of
+those sources were captured. It catches a film that drifts from its own claim; it cannot catch a
+claim that is wrong about the source. The tolerance is now
+`gate.comparison_state_change_tolerance` = 1 and the rule says this in its own words, so nobody
+has to discover it from a green tick. The same three profiles mean films 10, 11 and 12 have **no
+motion-parity measurement at all**, and their verdicts are silent on the one check film7 is
+refused on.
+
+**The library is a function of its inputs.** `rules.json` embedded the builder's absolute path
+and a wall-clock stamp, so the same library produced a different file, and a different file
+digest, on every machine; three different build paths are baked into the committed plans today.
+Paths are repository-relative now and `generated_at` is replaced by `inputs_sha256`, the digest of
+`gate_rules.src.json` and every `SKILL.md`. Built twice from two different paths, `rules.json` is
+byte-identical.
+
+**One guard.** The gate raised a TypeError instead of returning a verdict when it was run without
+`--source` and the Arabic-tell list existed. It now fails that check.

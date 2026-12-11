@@ -3,12 +3,12 @@
  "spec_path": "build/specs/film7.spec.json",
  "spec_sha256": "78956e4844e950a3b22172198c3fdb6aa8cc4ba738043fdbecfbd0f1f2194dbb",
  "script_path": "build/film7.py",
- "script_sha256": "627b83112215d6bc71fc9fcc26e09f9a41bf0b3029408a8d61076253bf129621",
+ "script_sha256": "fbd93eec42ad4cce7cc4ab4a9041fab62701e35bcfc1fc2200ed7c07cdb13135",
  "profile_sha256": "c0a55fa4728fac42b4c70d753c5f81396602574e8c71d0b424e6884aa3071ec9",
  "passed": true,
  "checks": [
   {
-   "check": "duration in 15..60s",
+   "check": "duration in 15..60s (push lane)",
    "pass": true,
    "detail": "25.0s"
   },
@@ -103,5 +103,5 @@
    "detail": "film7.py AST & kwargs clean"
   }
  ],
- "checked_at": "2026-12-11 17:15:21"
+ "checked_at": "2026-12-11 19:40:51"
 }

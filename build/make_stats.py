@@ -61,7 +61,7 @@ def rules_block():
         "version": lib.get("version"),
         "content_sha256": content,
         "file_sha256": hashlib.sha256(raw).hexdigest(),
-        "generated_at": lib.get("generated_at"),
+        "inputs_sha256": lib.get("inputs_sha256"),
     }
 
 

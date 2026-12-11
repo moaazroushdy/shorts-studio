@@ -60,7 +60,7 @@
   }
  ],
  "library": {
-  "path": "/downloads/shorts-studio/skills/rules.json",
+  "path": "skills/rules.json",
   "rules_sha256": "d9eb4ae4283d982e90049660b0246cbc78ffeee0adfb48fa77f80e8e00311457",
   "rules_file_sha256": "05730be584546c45242c7e04caa4cf16a071d206e904f7d01fa1fdfa9a804292",
   "version": "2026-12-11.12",

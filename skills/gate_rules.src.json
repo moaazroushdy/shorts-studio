@@ -334,14 +334,21 @@
   {
    "id": "gate.comparison_min_length_s",
    "value": 10,
-   "why": "A comparison film replicates a source, and the sources in this lane run 14 to 33 s. The 15 s floor is a general distribution rule; it cannot apply to a lane whose job is to match a shorter original. The floor for this lane is 10 s, and only when the plan declares the source's measured length.",
+   "why": "A comparison film replicates a source, and the sources in this lane run 14 to 33 s. This floor is a LOOSENING, from 15 s to 10 s, and it is taken because the lane's sources are shorter, not because the films are better. Say it that way whenever the number is quoted. It applies only to the comparison lane, and only when the source's length is on file in profiles/<id>.json: the gate reads the length from the profile and fails when it is absent, so a film can no longer pass this check by declaring its own source length in the plan.",
    "skill": "qa-gate",
    "kind": "threshold"
   },
   {
    "id": "gate.comparison_length_tolerance_s",
    "value": 0.6,
-   "why": "How far a comparison film's runtime may sit from the source's measured length. The film is a replication, so the runtime is a parity question, not a preference.",
+   "why": "How far a comparison film's runtime may sit from the source's measured length, read from profiles/<id>.json. The film is a replication, so the runtime is a parity question, not a preference. A plan's own source_video.length_s is documentation: the gate fails the film when it disagrees with the profile by more than 0.1 s.",
+   "skill": "qa-gate",
+   "kind": "threshold"
+  },
+  {
+   "id": "gate.comparison_state_change_tolerance",
+   "value": 1,
+   "why": "Tolerance on the 0-cut change-point check in the comparison lane. That check is a SELF-CONSISTENCY check, not a parity check: it compares the picture's measured change points to the number of state_changes the plan declares, and the source's own change points have not been measured for any of films 10 to 12, whose profiles carry calibrated_motion: null because no frames of those sources were captured. It catches a film that drifts from its own claim. It cannot catch a claim that is wrong about the source, and it must be named that way wherever its result is reported.",
    "skill": "qa-gate",
    "kind": "threshold"
   }

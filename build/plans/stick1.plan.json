@@ -52,7 +52,7 @@
   }
  ],
  "library": {
-  "path": "/downloads/studio/skills/rules.json",
+  "path": "skills/rules.json",
   "rules_sha256": "e2f5547e502e719c95a9716779e6227660cb61233236316a445e5105f0688695",
   "rules_file_sha256": "908000fc2acb5147f3adde5b06bb60dae30597cc03b4bc03eeef9bbda7695bf5",
   "version": "2026-12-10.1",

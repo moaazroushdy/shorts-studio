@@ -66,15 +66,15 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 
 | | |
 |---|---|
-| rules in the library | 160 |
-| thresholds a film has to clear | 44 |
-| lessons, each tied to the teardown that produced it | 116 |
+| rules in the library | 164 |
+| thresholds a film has to clear | 47 |
+| lessons, each tied to the teardown that produced it | 117 |
 | skills | 21 |
 | library version | 2026-12-11.12 |
-| library content digest | `7bf78089628f` |
+| library content digest | `5b27c431b58a` |
 | gate on `out/film7_en.mp4` | 35 of 36 checks passed, **REFUSED** |
 | the check it fails | motion at parity with the source, grain-thresholded (ratio >= 1.0) |
-| the motion measurement behind that verdict | moving area 0.0679 of the picture against the source's 0.1129, ratio 0.6, top panel 0.54, bottom panel 0.87 |
+| the motion measurement behind that verdict | moving area 0.0674 of the picture against the source's 0.1129, ratio 0.6, top panel 0.53, bottom panel 0.87 |
 | the source it is measured against | jpj3u8o8pv0, 13,937,251 views, read 2026-12-11 15:12 Cairo (13:12Z), read from the watch page's ytInitialPlayerResponse |
 
 <!-- stats:end -->

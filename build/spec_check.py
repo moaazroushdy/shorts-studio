@@ -79,7 +79,7 @@ def _audit_script_ast(script_path):
     return fails
 
 
-def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True):
+def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True, lane=None):
     spec_path = Path(spec_path)
     if not spec_path.exists():
         return False, [f"spec file missing: {spec_path}"], {}
@@ -95,10 +95,17 @@ def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True)
 
     # 1. Core metadata & Details Law
     dur = float(spec.get("duration_s") or 0.0)
-    # The pre-render contract carries the same floor as the gate: a comparison film may run
-    # down to 10 s because its job is to match a shorter source (skills/CHANGELOG.md, 11 Dec).
-    _lane_floor = 10.0 if (spec.get("panels") or {}).get("count") in (1, 2) else 15.0
-    chk(f"duration in {_lane_floor:g}..60s", _lane_floor <= dur <= 60.0, f"{dur}s")
+    # The pre-render contract carries the same floor as the gate, so it has to know the same lane.
+    # The lane comes from the plan the film is built against (the gate passes it in), then from the
+    # spec, then push. Panel count is NOT a lane: film7 is a push film with two stacked panels, and
+    # inferring the lane from the panel count gave it the comparison floor of 10 s while the gate
+    # still refused anything under 15 s (11 Dec).
+    _lane = str(lane or spec.get("lane") or "push").strip().lower()
+    if _lane not in ("push", "comparison"):
+        chk("lane is push or comparison", False, f"{_lane!r} is not a lane")
+        _lane = "push"
+    _lane_floor = 10.0 if _lane == "comparison" else 15.0
+    chk(f"duration in {_lane_floor:g}..60s ({_lane} lane)", _lane_floor <= dur <= 60.0, f"{dur}s")
     chk("canvas 1080x1920", spec.get("canvas") == [1080, 1920], f"{spec.get('canvas')}")
     dl = spec.get("details_law") or {}
     missing_dl = [k for k in ("environmental_pressure", "micro_actions", "motif", "final_image")
@@ -238,8 +245,10 @@ def main():
     ap.add_argument("--profile", default=None)
     ap.add_argument("--script", default=None)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--lane", default=None, choices=("push", "comparison"),
+                    help="which lane the film is in; decides the length floor (default: the spec's lane, else push)")
     a = ap.parse_args()
-    ok, fails, report = check_spec(a.spec, a.profile, a.script, write_badge=True)
+    ok, fails, report = check_spec(a.spec, a.profile, a.script, write_badge=True, lane=a.lane)
     if a.json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
     else:

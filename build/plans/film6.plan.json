@@ -76,7 +76,7 @@
   }
  ],
  "library": {
-  "path": "/downloads/studio/skills/rules.json",
+  "path": "skills/rules.json",
   "rules_sha256": "e0d0485023faacb2805a6918acf6ea6af8a6b54d82646401470a9fa479b3f126",
   "rules_file_sha256": "31cc04e4ea9381e650538286049e98586a59ccb854d7304e0b0328ae3f34291c",
   "version": "2026-12-10.2",
