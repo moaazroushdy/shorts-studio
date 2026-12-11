@@ -6,7 +6,7 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-11 23:10 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-11 23:16 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
 **Library digest: `de514aec68b0f9d78ec1a6048eaffa98983f45384b50e7957ac7c74ef7211d61`**
 

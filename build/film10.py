@@ -243,7 +243,7 @@ def draw_bar(c, t):
         c.rect(px - 9.0, 120.0, 18.0, by - 120.0, fill=(84, 78, 68), outline=C.INK, width=3, r=6)
 
 
-def drift_sheet(c, t, speed=700.0, n=195, col=(78, 70, 60)):
+def drift_sheet(c, t, speed=1400.0, n=240, col=(78, 70, 60)):
     """Dust moving across the whole frame at a constant rate: the baseline motion of the alley."""
     for k in range(n):
         y = 150.0 + S.h01("dy", k) * (GROUND - 180.0)
@@ -256,7 +256,7 @@ def drift_sheet(c, t, speed=700.0, n=195, col=(78, 70, 60)):
 def weather(c, t):
     """Dry, then rain, then snow. It turns on screen; nothing here is a cut."""
     drift_sheet(c, t)
-    C.motes(c, t, 40, 1040, 240, GROUND - 20, n=58, seed="dust", col=(210, 182, 138),
+    C.motes(c, t, 40, 1040, 240, GROUND - 20, n=95, seed="dust", col=(210, 182, 138),
             drift=40.0, fall=150.0)
     r = clamp(seg(t, RAIN_T, RAIN_T + 0.7))
     if r > 0.02:
@@ -295,13 +295,13 @@ def draw(t):
     def _hud(c):
         C.label(c, 250, 190, "MOTIVATION", size=40, color=RED)
         C.num(c, 250, 286, days_mot(t), size=104, color=WHITE)
-        C.label(c, 250, 362, "DAYS", size=28, color=(216, 200, 176))
+        C.label(c, 250, 362, "DAYS", size=40, color=(216, 200, 176))
         C.label(c, 540, 190, "DISCIPLINE", size=40, color=AMBER)
         C.num(c, 540, 286, days_dis(t), size=104, color=WHITE)
-        C.label(c, 540, 362, "DAYS", size=28, color=(216, 200, 176))
+        C.label(c, 540, 362, "DAYS", size=40, color=(216, 200, 176))
         C.label(c, 830, 190, "OBSESSION", size=40, color=(176, 214, 236))
         C.num(c, 830, 286, reps_obs(t), size=104, color=WHITE)
-        C.label(c, 830, 362, "REPS", size=28, color=(216, 200, 176))
+        C.label(c, 830, 362, "REPS", size=40, color=(216, 200, 176))
         if t >= PAYOFF_T:
             u = ease_out(seg(t, PAYOFF_T, PAYOFF_T + 0.5))
             C.label(c, 540, 1400, "TWO STILL HANGING", size=int(66 + 6 * u), color=WHITE)

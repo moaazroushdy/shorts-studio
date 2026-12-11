@@ -263,11 +263,16 @@ def solid_figure(c, hip, shoulder, head, handF, handB, elbowF, elbowB, footF, fo
                      (head[1] + max(footF[1], footB[1])) / 2.0, h)
     tone_back = tuple(int(v * 0.88) for v in body)
     tone_arm = tuple(int(v * 0.95) for v in body)
-    legs = ((hip, kneeB, 0.070 * h, 0.055 * h), (kneeB, footB, 0.052 * h, 0.040 * h),
-            (hip, kneeF, 0.070 * h, 0.055 * h), (kneeF, footF, 0.052 * h, 0.040 * h))
-    arms = ((shoulder, elbowB, 0.056 * h, 0.046 * h), (elbowB, handB, 0.044 * h, 0.034 * h),
-            (shoulder, elbowF, 0.056 * h, 0.046 * h), (elbowF, handF, 0.044 * h, 0.034 * h))
-    rx_h, rx_s = 0.082 * h, 0.096 * h
+    # Proportions measured off the source frames, not chosen: a limb reads 0.030-0.038 of the
+    # figure height across at the same figure height (ref/MBghiGJ6Gso-frame.png, 12 px limb on a
+    # 400 px body), the torso 0.115 at the hip and 0.150 at the shoulder. The earlier 0.070/0.056
+    # radii were 2.3x the source's width and read as fat bodies; the bright-run floor is vertical
+    # continuity and does not need that width.
+    legs = ((hip, kneeB, 0.032 * h, 0.026 * h), (kneeB, footB, 0.026 * h, 0.019 * h),
+            (hip, kneeF, 0.032 * h, 0.026 * h), (kneeF, footF, 0.026 * h, 0.019 * h))
+    arms = ((shoulder, elbowB, 0.026 * h, 0.021 * h), (elbowB, handB, 0.020 * h, 0.015 * h),
+            (shoulder, elbowF, 0.026 * h, 0.021 * h), (elbowF, handF, 0.020 * h, 0.015 * h))
+    rx_h, rx_s = 0.058 * h, 0.075 * h
     neck = (lerp(shoulder[0], head[0], 0.55), lerp(shoulder[1], head[1], 0.55))
     head_r = h / 9.0
     ph = c.cam.p(*head)
