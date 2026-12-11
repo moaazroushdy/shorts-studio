@@ -5,8 +5,8 @@ Reference v1.0, 11 Dec 2026. Companion files: `proportions.json` (the same numbe
 
 This file exists because a density number made a film uglier. The fix is not a taste argument, it is a
 set of proportions taken from the people who teach composition and from the platforms that draw on top
-of the frame, turned into numbers that can be checked on a rendered frame. Twenty-one sources were read
-for it; every rule below carries the source id that supports it and the number that makes it checkable.
+of the frame, turned into numbers that can be checked on a rendered frame. Twenty-one external sources were read
+for it, plus one measurement from this repo; every rule below carries the source id that supports it and the number that makes it checkable.
 Where a classic rule does not survive 9:16, it says so and gives the reason.
 
 Everything is stated at 1080 x 1920. `x` is a fraction of the frame width, `y` a fraction of the height.
