@@ -292,8 +292,15 @@ def main():
     # source, and bolting a decorative stone onto it would be gaming the gate rather than describing
     # the film. No threshold moves: a lane gets the checks that describe what it claims to do.
     LANES = {"push": "a figure pushing a prop that must roll without slipping",
-             "comparison": "two stacked panels arguing against each other, no prop physics"}
+             "comparison": "two stacked panels arguing against each other, no prop physics",
+             "story": "one story with a turn and an arithmetic; no prop physics, no comparison panels"}
     lane = str((plan or {}).get("lane") or "push").strip().lower()
+    # An unlisted lane is an ERROR, not a push film. The old fallback ran a story film through the
+    # push lane's checks and its 15-60 s band, so a lane nobody had declared passed or failed for
+    # reasons that had nothing to do with the film.
+    lane_known = lane in LANES
+    chk("lane is one of " + ", ".join(sorted(LANES)), lane_known,
+        lane if lane_known else f"{lane!r} is not a lane; known lanes are {', '.join(sorted(LANES))}")
     chk_lane = lambda: None
     struct_desc = str(((plan or {}).get("source_video") or {}).get("structure", "")).lower()
     is_continuous_cmp = ("counter comparison" in struct_desc) or ("0 hard cuts" in struct_desc) or ("0-cut" in struct_desc)

@@ -6,10 +6,10 @@
   "lessons": 126,
   "skills": 23,
   "version": "2026-12-11.12",
-  "content_sha256": "0910d9fb217b1768fb3f53485ad2e9ba0cb816666ba9c8f60e1f24993c93e6b1",
-  "file_sha256": "a6a67fcd61b396ebb5de45c539876c3a8a6f4e76b737572629c5bb508aa18085",
-  "inputs_sha256": "af7b2c54c3e8f2842d966f8ca66c87e58344d991df44750b2eb5681df326fbcc"
+  "content_sha256": "071af169295a4895002d5fb87e73370602da2cdead79486317ecb43b62424b6a",
+  "file_sha256": "87a88d79f90e156b667cafd5f79c0f54326afd5209726ac3dfde79db22e4a92c",
+  "inputs_sha256": "6ce42a2e975e682704f608f9d8a56804199d3cbfaa2c465458c688dbce3f4203"
  },
- "manifest_digest": "9259b71f86cd1af1e932857c5f8a2c2bcde8f5d5438ccfd26b4067b5bdacab69",
+ "manifest_digest": "007ce04a6ec60084414ea97b651684f48fc5f30f36fe0e100bd81b311d191ec7",
  "gate": null
 }

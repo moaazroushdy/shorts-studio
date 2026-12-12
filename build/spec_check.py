@@ -79,6 +79,19 @@ def _audit_script_ast(script_path):
     return fails
 
 
+def _length_bands():
+    """Lane -> (floor, ceiling) from skills/rules.json; the same record gate.py reads."""
+    p = Path(__file__).resolve().parent.parent / "skills" / "rules.json"
+    try:
+        lib = json.loads(p.read_text(encoding="utf-8"))
+        for r in lib["rules"]:
+            if r.get("id") == "gate.length_s_by_lane":
+                return {k: (float(v[0]), float(v[1])) for k, v in r["value"].items()}
+    except Exception:
+        pass
+    return {"push": (15.0, 60.0), "comparison": (10.0, 60.0), "story": (60.0, 120.0)}
+
+
 def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True, lane=None):
     spec_path = Path(spec_path)
     if not spec_path.exists():
@@ -115,11 +128,22 @@ def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True,
             except Exception:
                 _lane = None
     _lane = str(_lane or "push").strip().lower()
-    if _lane not in ("push", "comparison"):
-        chk("lane is push or comparison", False, f"{_lane!r} is not a lane")
-        _lane = "push"
-    _lane_floor = 10.0 if _lane == "comparison" else 15.0
-    chk(f"duration in {_lane_floor:g}..60s ({_lane} lane)", _lane_floor <= dur <= 60.0, f"{dur}s")
+    # The lanes and their bands live in skills/rules.json (gate.length_s_by_lane), so the pre-render
+    # contract and the gate cannot drift apart. An UNLISTED lane is an error, not a push film: the
+    # old fallback silently gave a story film the push floor of 15 s and its 60 s ceiling, which is
+    # exactly the refusal a new lane must not be able to hide behind.
+    _bands = _length_bands()
+    if _lane not in _bands:
+        chk(f"lane is one of {', '.join(sorted(_bands))}", False,
+            f"{_lane!r} is not a lane; known lanes are {', '.join(sorted(_bands))}")
+        _lane_ok = False
+        _lane_floor, _lane_ceil = 0.0, 1e9
+    else:
+        _lane_ok = True
+        _lane_floor, _lane_ceil = _bands[_lane]
+        chk(f"lane is one of {', '.join(sorted(_bands))}", True, _lane)
+    chk(f"duration in {_lane_floor:g}..{_lane_ceil:g}s ({_lane} lane)",
+        _lane_ok and _lane_floor <= dur <= _lane_ceil, f"{dur}s")
     chk("canvas 1080x1920", spec.get("canvas") == [1080, 1920], f"{spec.get('canvas')}")
     dl = spec.get("details_law") or {}
     missing_dl = [k for k in ("environmental_pressure", "micro_actions", "motif", "final_image")
@@ -259,7 +283,7 @@ def main():
     ap.add_argument("--profile", default=None)
     ap.add_argument("--script", default=None)
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--lane", default=None, choices=("push", "comparison"),
+    ap.add_argument("--lane", default=None, choices=tuple(sorted(_length_bands())),
                     help="which lane the film is in; decides the length floor (default: the spec's lane, else push)")
     a = ap.parse_args()
     ok, fails, report = check_spec(a.spec, a.profile, a.script, write_badge=True, lane=a.lane)

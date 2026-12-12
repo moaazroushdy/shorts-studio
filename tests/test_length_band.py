@@ -33,6 +33,12 @@ CASES = [
 
 
 def main():
+    # the pre-render contract reads the same rule, so a lane cannot pass spec_check and fail the gate
+    import spec_check
+    bands = spec_check._length_bands()
+    for lane, want in (("push", (15.0, 60.0)), ("comparison", (10.0, 60.0)), ("story", (60.0, 120.0))):
+        assert lane in bands, f"spec_check does not know the {lane} lane"
+        assert tuple(bands[lane]) == want, f"spec_check's {lane} band is {bands[lane]}, expected {want}"
     band_story = gate.length_band(T, "story")
     band_default = gate.length_band(T, "default")
     assert band_story == (60.0, 120.0), f"story band is {band_story}, expected (60, 120)"

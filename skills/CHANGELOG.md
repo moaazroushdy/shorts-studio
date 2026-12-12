@@ -1,3 +1,24 @@
+## 2026-12-12 - the story lane is a lane everywhere, and a baseline can be measured
+
+Two faults that would have stopped the story lane dead, both fixed and both tested.
+
+**1. The lane existed in the gate and nowhere else.** `build/spec_check.py` still refused any lane
+but push or comparison ("'story' is not a lane"), so the new length band was unreachable: the
+pre-render contract refused the film before the gate ever read it. The lanes and their bands now
+come from one record, `gate.length_s_by_lane` (push 15-60, comparison 10-60, story 60-120, default
+15-60), which both spec_check and gate.py read. And an UNLISTED lane is now an error rather than a
+silent push film: spec_check names the known lanes and fails, gate.py adds a failing check, and
+`--lane documentary` is refused by argparse. The old fallback ran a film through the push lane's
+checks and its 15-60 s band for reasons that had nothing to do with the film.
+
+**2. A source with no baseline could not be evaluated at all.** `evaluate.py` refuses a film whose
+source has no entry in `workflows/studio-pipeline/source-measures.json`, and those three entries
+were hand-written from captured frames with no command that produced them - so any film copying a
+source nobody had studied had ten unmeasurable axes. `build/source_baseline.py` now measures the
+entry from the source's own file at three timestamps (figure_weight, edge_density, palette_bins,
+using the definitions the file already carries) and writes it with `--write`. Measured on the
+source's own frames, never on a screenshot cropped to fit a page.
+
 ## 2026-12-12 - the story lane gets its own length band
 
 **The rule.** `gate.length_s_by_lane` = {"default": [15, 60], "story": [60, 120]}. The length check

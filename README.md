@@ -76,7 +76,7 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 | lessons, each tied to the teardown that produced it | 126 |
 | skills | 23 |
 | library version | 2026-12-11.12 |
-| library content digest | `0910d9fb217b` |
+| library content digest | `071af169295a` |
 | gate | not run in this tree: `python3 studio demo` writes `out/film7_en.gate.json` |
 
 <!-- stats:end -->

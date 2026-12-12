@@ -355,13 +355,21 @@
   {
    "id": "gate.length_s_by_lane",
    "value": {
-    "default": [
+    "push": [
      15,
+     60
+    ],
+    "comparison": [
+     10,
      60
     ],
     "story": [
      60,
      120
+    ],
+    "default": [
+     15,
+     60
     ]
    },
    "unit": "s",

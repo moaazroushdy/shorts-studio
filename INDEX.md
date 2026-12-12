@@ -25,7 +25,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 3. The motion | 1 |
 | 4. The build | 16 |
 | 5. The cut and the sound | 2 |
-| 6. The verdict | 12 |
+| 6. The verdict | 14 |
 | 7. After the film | 5 |
 | The crew and the line | 6 |
 | Records and library | 14 |
@@ -117,6 +117,8 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/qa-gate/check.py`](skills/qa-gate/check.py) | The rhythm and hook gate measured instead of eyeballed: frame energy, first caption time, caption count, emphasis count. Needs only ffmpeg and numpy. | film.mp4 --first-caption --caption-count --emphasis-count → the numbers and an exit code | you want the rhythm numbers without the full gate. **Not** for: as the delivery gate: gate.py is | optional |
 | [`skills/success-factors/SKILL.md`](skills/success-factors/SKILL.md) | A hundred factors that make shorts work, each a rule with the check that proves it, scored by group. A factor that cannot be checked is reported unchecked, never as a pass. | the encoded film → a score by group with failures named by id | planning, and again before delivery. **Not** for: as a substitute for the gate: it is the checklist above it | optional |
 | [`skills/virality-and-algorithm/SKILL.md`](skills/virality-and-algorithm/SKILL.md) | The critic: reads a finished film against measured patterns from videos above 13M and can fail a film the gate and the grader both passed. Every claim about the algorithm needs a named source. | the finished film → a written critique, or a pass | after the technical gate, before packaging. **Not** for: as data: no retention or click-through number is available to us | optional |
+| [`build/source_baseline.py`](build/source_baseline.py) | Measure a source's baseline (figure weight, edge density, palette) from its own file and write it into source-measures.json, so evaluate.py can judge a film against a source nobody had studied. | the source's mp4 and its id → an entry in workflows/studio-pipeline/source-measures.json | before evaluating any film whose source has no baseline. **Not** for: a screenshot cropped to fit a page: a cropped capture inflates every vertical share | **mandatory** |
+| [`tests/test_length_band.py`](tests/test_length_band.py) | Pins the lane length bands and their refusals, both ways, and checks that spec_check and gate read the same rule. | skills/rules.json → pass or a named failure | after any change to a lane's band, or to how a lane is chosen. **Not** for: measuring a film | **mandatory** |
 
 ## 7. After the film
 

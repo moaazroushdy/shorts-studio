@@ -1562,6 +1562,44 @@
     "when": "أى فيلم فيه كلام على الشاشة"
    },
    "overlaps": []
+  },
+  {
+   "id": "build-source-baseline-py",
+   "stage": "verdict",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "build/source_baseline.py",
+   "en": {
+    "what": "Measure a source's baseline (figure weight, edge density, palette) from its own file and write it into source-measures.json, so evaluate.py can judge a film against a source nobody had studied.",
+    "inputs": "the source's mp4 and its id",
+    "outputs": "an entry in workflows/studio-pipeline/source-measures.json",
+    "when": "before evaluating any film whose source has no baseline",
+    "not": "for a screenshot cropped to fit a page: a cropped capture inflates every vertical share"
+   },
+   "ar": {
+    "what": "قياس خط الأساس للمصدر من ملفه وكتابته، عشان التقييم يشتغل على أى مصدر جديد.",
+    "when": "قبل تقييم فيلم مصدره مش مقاس"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "tests-length-band",
+   "stage": "verdict",
+   "kind": "test",
+   "status": "mandatory",
+   "file": "tests/test_length_band.py",
+   "en": {
+    "what": "Pins the lane length bands and their refusals, both ways, and checks that spec_check and gate read the same rule.",
+    "inputs": "skills/rules.json",
+    "outputs": "pass or a named failure",
+    "when": "after any change to a lane's band, or to how a lane is chosen",
+    "not": "for measuring a film"
+   },
+   "ar": {
+    "what": "اختبار حدود الطول لكل لين، نجاح وفشل، واتفاق spec_check مع gate.",
+    "when": "بعد أى تغيير فى حدود لين"
+   },
+   "overlaps": []
   }
  ],
  "gaps": [
