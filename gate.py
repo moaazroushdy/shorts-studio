@@ -299,8 +299,6 @@ def main():
     # push lane's checks and its 15-60 s band, so a lane nobody had declared passed or failed for
     # reasons that had nothing to do with the film.
     lane_known = lane in LANES
-    chk("lane is one of " + ", ".join(sorted(LANES)), lane_known,
-        lane if lane_known else f"{lane!r} is not a lane; known lanes are {', '.join(sorted(LANES))}")
     chk_lane = lambda: None
     struct_desc = str(((plan or {}).get("source_video") or {}).get("structure", "")).lower()
     is_continuous_cmp = ("counter comparison" in struct_desc) or ("0 hard cuts" in struct_desc) or ("0-cut" in struct_desc)
@@ -309,6 +307,9 @@ def main():
 
     def chk(name, ok, detail):
         checks.append({"check": name, "pass": bool(ok), "detail": detail})
+
+    chk("lane is one of " + ", ".join(sorted(LANES)), lane_known,
+        lane if lane_known else f"{lane!r} is not a lane; known lanes are {', '.join(sorted(LANES))}")
 
     chk("vertical 9:16, phone-native", r["vertical_9x16"] and p["height"] >= T["min_height_px"],
         f'{p["width"]}x{p["height"]}')
