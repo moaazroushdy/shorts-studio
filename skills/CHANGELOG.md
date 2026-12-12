@@ -1,3 +1,36 @@
+## 2026-12-12 - the still check asks the wrong question, and a check that a flicker can pass
+
+**The story lane gets an actor measure.** A 70 s story film failed the still check at moving area
+0.0013 against a 0.005 floor while a body crossed the frame over eight seconds, the set swayed, and
+the film had three cuts and a full-frame payoff. The pixel share is the wrong question for a
+two-character scene: a body crossing the frame leaves most of the picture untouched.
+
+So the story lane now asks whether an ACTOR moved. `gate.actor_still_window()` reads the kinematics
+log - the joints we actually drew - and reports the longest stretch in which no joint moves more
+than `gate.still_actor_floor_px` (2 px between 0.2 s samples), compared to `gate.max_still_s` (3 s).
+No kinematics log is a miss, not a pass. The pixel rule is untouched for every other lane.
+
+**The audit that came with it, and it is the important half.** I measured what the pixel measures
+can and cannot be fooled by, on a static frame re-encoded with per-frame grain:
+
+| grain (sigma) | longest still | moving area in that window | motion_energy |
+|---|---|---|---|
+| none | 9.97 s | - | 0.001 |
+| 8 | 5.97 s | 0.0000 | 0.040 |
+| 12 | 5.97 s | 0.0000 | 0.198 |
+| 20 | 5.97 s | 0.0004 | 0.672 |
+
+Two findings. **Grain cannot beat the still check** - the histogram threshold adapts, and even
+sigma 20 reads as still. But **high-contrast texture jitter does**, because the measure counts any
+pixel that changes far above the grain floor, wherever it is: a set that redraws its bricks every
+frame moves more pixels than an actor does. That is a false pass in EVERY lane, not just the story
+lane, and the actor measure is the answer wherever we own the joints. And **`motion_energy` is
+inflated by grain alone** (0.001 to 0.672 from noise with nothing moving), so any check that reads
+motion energy - the comparison lane's `motion_ok >= 0.30` branch among them - can be passed by a
+renderer that dithers. Recorded here rather than fixed tonight; the fix is to measure motion energy
+through the same histogram threshold as moving area, which is a change to measure.py and needs its
+own regression.
+
 ## 2026-12-12 - source parity is a comparison-lane check, not a law
 
 `spec_check.py` held every film to its source's runtime, cut count, panel layout, payoff position

@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-12 16:50 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-12 17:20 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `3c9607efeee26eab495e6d053ed019edd3bf710b6111d1d5a7e6864f7784cf5e`**
+**Library digest: `b78827a115a0dd52f0cd42d5910c2c3559a00f5850f13f54572027eed7db700a`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 75 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -48,17 +48,17 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 
 | file | lines | sha256 | last changed |
 | --- | --- | --- | --- |
-| CHANGELOG.md | 318 | `35021d22954fb3c284e35c896647ef7c66c11890d10341ba1f3e03bf999cafcb` | 2026-12-12 16:50 |
+| CHANGELOG.md | 351 | `5b51aaf9c385da58b83aa2d78cd2eef36005eedd6ed685d2430515177ddf572c` | 2026-12-12 17:20 |
 | build_rules.py | 114 | `a851c77778bfaa0c8768db8135d2e52f27109a35340e46ea7a196cff58cbdc0a` | 2026-12-11 23:20 |
 | build_manifest.py | 154 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 23:20 |
-| gate_rules.src.json | 381 | `7435926c78d1c3a1f2404af8b6f888ce4f71eb26a295afd7d32ce5b0d8ffbd4f` | 2026-12-12 16:44 |
-| rules.json | 1783 | `87a88d79f90e156b667cafd5f79c0f54326afd5209726ac3dfde79db22e4a92c` | 2026-12-12 16:44 |
+| gate_rules.src.json | 389 | `0b29d48d68a6caf4a4553ba1393348b2b38d0c6eb62cececee57e64adfdd11f1` | 2026-12-12 17:18 |
+| rules.json | 1791 | `d3519688bd88bce5391e205a803ffb07cbf1ee09060d85acea26db3a2b5cc2cf` | 2026-12-12 17:18 |
 
 ## Every file, with its hash
 
 | file | lines | bytes | sha256 | last changed |
 | --- | --- | --- | --- | --- |
-| CHANGELOG.md | 318 | 33704 | `35021d22954fb3c284e35c896647ef7c66c11890d10341ba1f3e03bf999cafcb` | 2026-12-12 16:50 |
+| CHANGELOG.md | 351 | 35868 | `5b51aaf9c385da58b83aa2d78cd2eef36005eedd6ed685d2430515177ddf572c` | 2026-12-12 17:20 |
 | agent-design/SKILL.md | 78 | 4040 | `f5bf1fb86dea0b6ca8c865f8cd8e6bed1b1099d6a777cdcf4b717633dd5b5e31` | 2026-12-11 23:20 |
 | art-direction/GAP-STUDY.md | 104 | 6332 | `8dff709da0f097e81a8e51d9b7872f481c2abb726de37c38eb4c7a22ac2060b2` | 2026-12-11 23:20 |
 | art-direction/references/proportions.ar.md | 104 | 7387 | `2ec86c2ce03200547b80e6670bdc77903c971a758e2f66431e34da6f148e54fa` | 2026-12-11 23:37 |
@@ -86,7 +86,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | edit-and-rhythm/references/cut-templates.md | 38 | 2010 | `e6b3f9fa6837e6a5b92a34a582827ec1099d6428e8ca9c6c624307f6cd934daf` | 2026-12-11 23:20 |
 | edit-and-rhythm/references/dead-air.md | 68 | 3664 | `b1f11e448d271853abb9ec3ce2407701c8b94d1dff19c212550cfe73f351d2b8` | 2026-12-11 23:20 |
 | frame-layout/SKILL.md | 32 | 4173 | `840abc06e3834ab4d38579a3da99dd28d1037c07dea40a67f33ff6bdec72dd37` | 2026-12-11 23:37 |
-| gate_rules.src.json | 381 | 16262 | `7435926c78d1c3a1f2404af8b6f888ce4f71eb26a295afd7d32ce5b0d8ffbd4f` | 2026-12-12 16:44 |
+| gate_rules.src.json | 389 | 17228 | `0b29d48d68a6caf4a4553ba1393348b2b38d0c6eb62cececee57e64adfdd11f1` | 2026-12-12 17:18 |
 | lighting/SKILL.md | 56 | 4905 | `7dd7198cb49574b5b07794c16c156b37fe3d7df9cd1f8d3c1fe488be21d0134d` | 2026-12-11 23:20 |
 | marketing-and-distribution/SKILL.md | 33 | 6599 | `23cfa8c126ff4633ccd81ee10bb7746e280517f20a3df3a8f0bec32791e5ff29` | 2026-12-11 23:20 |
 | movement-and-animation/SKILL.md | 146 | 14485 | `61b6df094ed0e80d04422f1ea30a99a11dfe9b145dda258bc7c96c366aafc63c` | 2026-12-11 23:20 |
@@ -101,7 +101,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | qa-gate/references/readability-tests.md | 31 | 1934 | `6ca857506c198489474ce2c7c070f8bbb902ee2a3ba1b48952cb2253b20a338d` | 2026-12-11 23:20 |
 | references/README.md | 35 | 2308 | `ba4aea1b8bb1d1476717b1aa0f0321227ae34a9238714c785bdca65d1aae0f40` | 2026-12-11 23:20 |
 | render-pipeline/SKILL.md | 94 | 4229 | `da0db949324aa871fdea6f29385424b88e0c5f0574743883f71bcccb4ce3c30c` | 2026-12-11 23:20 |
-| rules.json | 1783 | 81007 | `87a88d79f90e156b667cafd5f79c0f54326afd5209726ac3dfde79db22e4a92c` | 2026-12-12 16:44 |
+| rules.json | 1791 | 81973 | `d3519688bd88bce5391e205a803ffb07cbf1ee09060d85acea26db3a2b5cc2cf` | 2026-12-12 17:18 |
 | scene-description/SKILL.md | 85 | 6938 | `b7df3fb36256584e4cb80b9b78aec67d0a7f6cf27c5255f9501048c0f026e190` | 2026-12-11 23:20 |
 | sound-and-music/SKILL.md | 61 | 4856 | `3fb78f4fe4777cf346e0aec65a3446833aa7c34fd106245f57d4a6c86ded6791` | 2026-12-11 23:20 |
 | sound-and-music/evals/evals.json | 24 | 1002 | `79e1fb1def6d73fc49eeae0244414f7725265439329533146ec74287e53c866e` | 2026-12-11 23:20 |

@@ -376,6 +376,14 @@
    "skill": "story-and-hook",
    "lanes": "the plan's lane decides which band applies; a lane with no entry uses default",
    "why": "The 15-60 s band is a distribution rule for one-idea films: shorter and there is no room for a setup and a payoff, longer and the one idea is padded. It is wrong in both directions for the story lane, which is a different format: a story with a turn and an arithmetic cannot land in fifteen seconds without the opposite padding, and the owner's floor for it is one minute. So the story lane gets 60-120 s: his floor of 60, and a 120 s ceiling so the film stays a Short. Every other lane keeps 15-60 s unchanged. The band lives here, keyed by lane, so the length check reads the band that belongs to the film instead of one number for everything."
+  },
+  {
+   "id": "gate.still_actor_floor_px",
+   "value": 2.0,
+   "unit": "px",
+   "skill": "movement-and-animation",
+   "lanes": "read by the story lane's still check",
+   "why": "The story lane asks whether an ACTOR moves, not what share of the frame changes. The pixel share is the wrong question for a two-character scene: a body crossing the frame over eight seconds leaves most of the picture untouched, while a set that redraws its texture with jitter every frame moves pixels everywhere and clears the floor without anything happening. Measured on 12 Dec 2026: a static frame with per-frame grain up to sigma 20 still reads as still (moving share 0.0004), but a static frame with high-contrast texture jitter clears 0.005 - so the pixel rule cannot tell a moving set from a moving actor. The kinematics log can: it is the joints we drew. This floor is the smallest joint displacement that counts as an actor moving, between two logged samples 0.2 s apart."
   }
  ]
 }

@@ -24,6 +24,59 @@ PLANS = str(STUDIO_DIR / "build" / "plans")
 SPECS = str(STUDIO_DIR / "build" / "specs")
 
 
+def actor_still_window(kin_path, floor_px):
+    """Longest stretch in which no actor's joint moves more than floor_px between samples.
+
+    The story lane's still check. Pixels cannot answer "did an actor move": a redrawn set moves every
+    pixel and a body crossing the frame touches few. The kinematics log is what we actually drew.
+    Returns (longest_seconds, start_seconds) or (None, None) when there is no log to read.
+    """
+    if not os.path.exists(kin_path):
+        return None, None
+    try:
+        with open(kin_path, encoding="utf-8") as fh:
+            frames = json.load(fh)
+    except Exception:
+        return None, None
+    if isinstance(frames, dict):
+        frames = frames.get("frames") or []
+    if len(frames) < 2:
+        return None, None
+    joints = ("hip", "shoulder", "head", "kneeF", "kneeB", "footF", "footB", "handF", "handB")
+    prev = frames[0]
+    quiet, runs, start = [], [], None
+    for fr in frames[1:]:
+        moved = False
+        by_actor = {x.get("id"): x for x in (prev.get("actors") or [])}
+        for act in (fr.get("actors") or []):
+            a0 = by_actor.get(act.get("id"))
+            if not a0:
+                moved = True
+                break
+            for j in joints:
+                p0, p1 = a0.get(j), act.get(j)
+                if not p0 or not p1:
+                    continue
+                if abs(p1[0] - p0[0]) > floor_px or abs(p1[1] - p0[1]) > floor_px:
+                    moved = True
+                    break
+            if moved:
+                break
+        quiet.append((float(fr.get("t", 0.0)), not moved))
+        prev = fr
+    for t, is_quiet in quiet:
+        if is_quiet and start is None:
+            start = t
+        elif not is_quiet and start is not None:
+            runs.append((start, t)); start = None
+    if start is not None and quiet:
+        runs.append((start, quiet[-1][0]))
+    if not runs:
+        return 0.0, 0.0
+    longest = max(runs, key=lambda r: r[1] - r[0])
+    return round(longest[1] - longest[0], 2), round(longest[0], 2)
+
+
 def length_band(T, lane):
     """The runtime band that belongs to this film's lane.
 
@@ -60,7 +113,7 @@ LIB_INFO = {
 }
 
 NEEDED = [
-    "gate.length_s", "gate.length_s_by_lane", "gate.min_height_px", "gate.hook_motion_s", "gate.hook_caption_s",
+    "gate.length_s", "gate.length_s_by_lane", "gate.still_actor_floor_px", "gate.min_height_px", "gate.hook_motion_s", "gate.hook_caption_s",
     "gate.max_still_s", "gate.max_gap_s", "gate.max_caption_dwell_s", "gate.caption_max_chars",
     "gate.poster_ink_pct", "gate.safe_bottom_pct", "gate.min_subject_contrast",
     "gate.min_text_contrast", "gate.lufs", "gate.peak_dbfs", "gate.clipped_share_max",
@@ -346,9 +399,21 @@ def main():
     chk(f"picture moving within {T['hook_motion_s']}s",
         (v.get("first_motion_s") is not None and v["first_motion_s"] <= T["hook_motion_s"]),
         f'first motion {v.get("first_motion_s")}s')
-    chk(f"no still picture over {T['max_still_s']}s", v["longest_still_s"] <= T["max_still_s"],
-        f'longest still {v["longest_still_s"]}s at {v["longest_still_at_s"]}s; '
-        f'moving area inside that window {v.get("still_window_moving_share")} (still = under 0.005)')
+    if lane == "story":
+        # The story lane's still check asks the question the pixel share cannot: did an ACTOR move.
+        _kin = os.path.splitext(a.mp4)[0] + ".kinematics.json"
+        _as, _at = actor_still_window(_kin, float(T["still_actor_floor_px"]))
+        chk(f"story lane: an actor moves at least every {T['max_still_s']}s (joints, not pixels)",
+            _as is not None and _as <= T["max_still_s"],
+            f"longest window with no joint moving over {T['still_actor_floor_px']}px: {_as}s at {_at}s"
+            if _as is not None else
+            "no kinematics log beside the film: the actor measure cannot run, and unmeasured is a miss")
+    if lane != "story":
+        # every other lane keeps the pixel rule exactly as it was; the story lane asks the actor
+        # question above, because the pixel share cannot tell a moving set from a moving body
+        chk(f"no still picture over {T['max_still_s']}s", v["longest_still_s"] <= T["max_still_s"],
+            f'longest still {v["longest_still_s"]}s at {v["longest_still_at_s"]}s; '
+            f'moving area inside that window {v.get("still_window_moving_share")} (still = under 0.005)')
 
     if is_continuous_cmp:
         # Source-calibrated motion, measured by one function on both sides (measure._clean_pass).
