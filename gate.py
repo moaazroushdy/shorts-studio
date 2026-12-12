@@ -24,6 +24,24 @@ PLANS = str(STUDIO_DIR / "build" / "plans")
 SPECS = str(STUDIO_DIR / "build" / "specs")
 
 
+def length_band(T, lane):
+    """The runtime band that belongs to this film's lane.
+
+    A single band for every film was wrong once the story lane existed: a story with a turn and an
+    arithmetic cannot land in fifteen seconds, and a one-idea film padded past a minute is padded.
+    The bands live in gate.length_s_by_lane, keyed by lane, and a lane with no entry falls back to
+    "default" - so adding a lane is a rule change with a reason, not a code change.
+    """
+    bands = T.get("length_s_by_lane") or {}
+    band = bands.get(str(lane or "").strip().lower()) or bands.get("default") or T["length_s"]
+    return float(band[0]), float(band[1])
+
+
+def length_ok(T, lane, dur):
+    lo, hi = length_band(T, lane)
+    return lo <= dur <= hi
+
+
 def load_library(path):
     with open(path, "rb") as fh:
         raw = fh.read()
@@ -42,7 +60,7 @@ LIB_INFO = {
 }
 
 NEEDED = [
-    "gate.length_s", "gate.min_height_px", "gate.hook_motion_s", "gate.hook_caption_s",
+    "gate.length_s", "gate.length_s_by_lane", "gate.min_height_px", "gate.hook_motion_s", "gate.hook_caption_s",
     "gate.max_still_s", "gate.max_gap_s", "gate.max_caption_dwell_s", "gate.caption_max_chars",
     "gate.poster_ink_pct", "gate.safe_bottom_pct", "gate.min_subject_contrast",
     "gate.min_text_contrast", "gate.lufs", "gate.peak_dbfs", "gate.clipped_share_max",
@@ -314,7 +332,9 @@ def main():
                 f"{dur}s vs source {src_len}s from profiles/{_src0.get('id')}.json "
                 f"(lane floor {T['comparison_min_length_s']}s){_extra}")
     else:
-        chk(f"length {T['length_s'][0]}-{T['length_s'][1]}s", T["length_s"][0] <= dur <= T["length_s"][1], f"{dur}s")
+        _lo, _hi = length_band(T, lane)
+        chk(f"length {_lo:g}-{_hi:g}s for the {lane or 'default'} lane", length_ok(T, lane, dur),
+            f"{dur}s")
     chk(f"picture moving within {T['hook_motion_s']}s",
         (v.get("first_motion_s") is not None and v["first_motion_s"] <= T["hook_motion_s"]),
         f'first motion {v.get("first_motion_s")}s')

@@ -1,3 +1,22 @@
+## 2026-12-12 - the story lane gets its own length band
+
+**The rule.** `gate.length_s_by_lane` = {"default": [15, 60], "story": [60, 120]}. The length check
+reads the band that belongs to the film's lane instead of one number for everything; a lane with no
+entry falls back to `default`. `gate.length_s` (15-60) is unchanged and still the band every other
+lane is held to.
+
+**Why.** The 15-60 band is a distribution rule for one-idea films, and its reason stands. It is
+wrong in both directions for a story lane: a one-idea film padded past a minute is a padded film,
+and a story with a turn and an arithmetic cannot land in fifteen seconds without the opposite
+padding. The owner's floor for the story lane is his own words - not less than a minute - and the
+two-minute ceiling is so the film stays a Short.
+
+**Proved both ways.** `tests/test_length_band.py` pins the bands and the refusals: 70 s story
+passes, 60 s and 120 s pass (inclusive), 40 s and 59.9 s story fail, 121 s fails, a 70 s comparison
+film still fails, a 40 s one still passes, and an unset lane uses the default band without
+inheriting the story one. Ten cases, all passing. A rule with only a passing fixture is a rule
+nobody has proved refuses anything.
+
 ## 2026-12-12 - the thin figure, the scoreboard, and a check that was measuring the wrong ground
 
 **What changed.** He asked twice for the thin line figure, so film10 draws it again: thin capsule

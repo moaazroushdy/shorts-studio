@@ -351,6 +351,23 @@
    "why": "Tolerance on the 0-cut change-point check in the comparison lane. That check is a SELF-CONSISTENCY check, not a parity check: it compares the picture's measured change points to the number of state_changes the plan declares, and the source's own change points have not been measured for any of films 10 to 12, whose profiles carry calibrated_motion: null because no frames of those sources were captured. It catches a film that drifts from its own claim. It cannot catch a claim that is wrong about the source, and it must be named that way wherever its result is reported.",
    "skill": "qa-gate",
    "kind": "threshold"
+  },
+  {
+   "id": "gate.length_s_by_lane",
+   "value": {
+    "default": [
+     15,
+     60
+    ],
+    "story": [
+     60,
+     120
+    ]
+   },
+   "unit": "s",
+   "skill": "story-and-hook",
+   "lanes": "the plan's lane decides which band applies; a lane with no entry uses default",
+   "why": "The 15-60 s band is a distribution rule for one-idea films: shorter and there is no room for a setup and a payoff, longer and the one idea is padded. It is wrong in both directions for the story lane, which is a different format: a story with a turn and an arithmetic cannot land in fifteen seconds without the opposite padding, and the owner's floor for it is one minute. So the story lane gets 60-120 s: his floor of 60, and a 120 s ceiling so the film stays a Short. Every other lane keeps 15-60 s unchanged. The band lives here, keyed by lane, so the length check reads the band that belongs to the film instead of one number for everything."
   }
  ]
 }
