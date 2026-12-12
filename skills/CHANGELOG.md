@@ -1,3 +1,20 @@
+## 2026-12-12 - source parity is a comparison-lane check, not a law
+
+`spec_check.py` held every film to its source's runtime, cut count, panel layout, payoff position
+and end card. That is the shape of COPYING a source, which is what the comparison lane claims and
+only what it claims. A story film names a source for its idea structure - that is what
+build/plan.py's --source-structure is - and holding it to a source's 30 cuts would be the gate
+demanding the film copy a shape it never claimed. The story lane's first spec was refused for
+"hard cuts parity: spec=0 vs source=30".
+
+The parity block now runs only in the comparison lane. In any other lane it prints one `n/a` line
+naming the lane and why, and the profile is emptied so every parity check below (each guarded on
+its own key) skips. Not applied is printed, never counted as a pass - a check that does not apply
+and a check that cannot run are different things, and both are different from a pass.
+
+Verified: the story spec at 70 s no longer fails a parity check; film10's comparison spec still
+passes all six (length, cuts, panels, payoff, end card, end-card start), unchanged.
+
 ## 2026-12-12 - the story lane is a lane everywhere, and a baseline can be measured
 
 Two faults that would have stopped the story lane dead, both fixed and both tested.

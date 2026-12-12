@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-12 16:44 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-12 16:50 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `007ce04a6ec60084414ea97b651684f48fc5f30f36fe0e100bd81b311d191ec7`**
+**Library digest: `3c9607efeee26eab495e6d053ed019edd3bf710b6111d1d5a7e6864f7784cf5e`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 75 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -48,7 +48,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 
 | file | lines | sha256 | last changed |
 | --- | --- | --- | --- |
-| CHANGELOG.md | 301 | `b85765df7185bf43e218b1587dce890ab08b962987e9a2046064dcc7bc5aeb49` | 2026-12-12 16:44 |
+| CHANGELOG.md | 318 | `35021d22954fb3c284e35c896647ef7c66c11890d10341ba1f3e03bf999cafcb` | 2026-12-12 16:50 |
 | build_rules.py | 114 | `a851c77778bfaa0c8768db8135d2e52f27109a35340e46ea7a196cff58cbdc0a` | 2026-12-11 23:20 |
 | build_manifest.py | 154 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-11 23:20 |
 | gate_rules.src.json | 381 | `7435926c78d1c3a1f2404af8b6f888ce4f71eb26a295afd7d32ce5b0d8ffbd4f` | 2026-12-12 16:44 |
@@ -58,7 +58,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 
 | file | lines | bytes | sha256 | last changed |
 | --- | --- | --- | --- | --- |
-| CHANGELOG.md | 301 | 32560 | `b85765df7185bf43e218b1587dce890ab08b962987e9a2046064dcc7bc5aeb49` | 2026-12-12 16:44 |
+| CHANGELOG.md | 318 | 33704 | `35021d22954fb3c284e35c896647ef7c66c11890d10341ba1f3e03bf999cafcb` | 2026-12-12 16:50 |
 | agent-design/SKILL.md | 78 | 4040 | `f5bf1fb86dea0b6ca8c865f8cd8e6bed1b1099d6a777cdcf4b717633dd5b5e31` | 2026-12-11 23:20 |
 | art-direction/GAP-STUDY.md | 104 | 6332 | `8dff709da0f097e81a8e51d9b7872f481c2abb726de37c38eb4c7a22ac2060b2` | 2026-12-11 23:20 |
 | art-direction/references/proportions.ar.md | 104 | 7387 | `2ec86c2ce03200547b80e6670bdc77903c971a758e2f66431e34da6f148e54fa` | 2026-12-11 23:37 |

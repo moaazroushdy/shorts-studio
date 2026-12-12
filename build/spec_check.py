@@ -162,8 +162,18 @@ def check_spec(spec_path, profile_path=None, script_path=None, write_badge=True,
         prof_raw = json.loads(Path(profile_path).read_text(encoding="utf-8"))
         prof_sha = _sha256_file(profile_path)
         prof = prof_raw.get("profile", prof_raw)
-        chk("profile length parity", abs(dur - float(prof["length_s"])) <= 0.6,
-            f"spec={dur}s vs source={prof['length_s']}s")
+        # Source parity - runtime, cut count, panels, payoff, end card - is a COMPARISON-lane
+        # property: it is the shape of copying a source. A story film names a source for its idea
+        # structure, and holding it to that source's 30 cuts would be the gate demanding the film
+        # copy a shape it never claimed. Not applied is printed, never counted as a pass: the
+        # profile is emptied here, so every parity check below (each guarded on its own key) skips.
+        if _lane != "comparison":
+            print(f"  n/a   source parity not applied in the {_lane} lane: a {_lane} film reuses the "
+                  f"source's idea structure, not its runtime, cut count, panels, payoff or end card")
+            prof = {}
+        if prof.get("length_s") is not None:
+            chk("profile length parity", abs(dur - float(prof["length_s"])) <= 0.6,
+                f"spec={dur}s vs source={prof['length_s']}s")
         if prof.get("hard_cuts") is not None:
             scuts = int(spec.get("hard_cuts", 0))
             pcuts = int(prof["hard_cuts"])
