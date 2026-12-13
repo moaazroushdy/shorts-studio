@@ -1,5 +1,5 @@
 {
- "version": "2026-12-13.1",
+ "version": "2026-12-13.1-shorts",
  "note": "Authored threshold rules for gate.py. Edit here, then run skills/build_rules.py to regenerate skills/rules.json. gate.py refuses to run if a rule it needs is missing from rules.json.",
  "rules": [
   {
