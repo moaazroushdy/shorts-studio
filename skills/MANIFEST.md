@@ -6,7 +6,7 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-13 13:53 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-13 13:54 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
 **Library digest: `b16dd40bc05c8c6292a27aee11e400bdf36c56df248ab8de6b61454f61354a8c`**
 
@@ -35,7 +35,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | marketing-and-distribution | 1 | 33 | `23cfa8c126ff` | 2026-12-13 04:38 | Title, thumbnail frame, description, hashtags, channel handle and posting packaging for a short. Load it after the film is cut and before anything is  |
 | movement-and-animation | 5 | 289 | `61b6df094ed0` | 2026-12-13 04:42 | Make motion believable and correct: pose to pose, contacts, weight, easing, anticipation, follow-through, and how a body moves when it is tired, heavy |
 | production-design | 2 | 95 | `2fc8d0d72c3f` | 2026-12-13 04:38 | Build the world of the film: the set, the props, the scale, the layout and where the eye lands. Load it after the script and before the shot list, and |
-| qa-gate | 4 | 123 | `8ab5fc8dd73f` | 2026-12-13 04:38 | The last gate before a film goes to the client. Load it before every delivery and after any change to a film. It runs the measured checks on the encod |
+| qa-gate | 4 | 123 | `8ab5fc8dd73f` | 2026-12-13 13:53 | The last gate before a film goes to the client. Load it before every delivery and after any change to a film. It runs the measured checks on the encod |
 | references | 1 | 35 | `-` | 2026-12-13 04:38 |  |
 | render-pipeline | 1 | 94 | `da0db949324a` | 2026-12-13 04:38 | Build the film file: deterministic frames from a single timeline, Arabic-correct captions, audio mux, encode and delivery specs. Load it when writing  |
 | scene-description | 1 | 85 | `b7df3fb36256` | 2026-12-13 04:38 | The shot spec. Write every shot so a renderer or another person can build it without guessing: what is on screen, where every figure and prop is, the  |
@@ -101,7 +101,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | movement-and-animation/references/motion-levers.md | 23 | 1417 | `584e6b07cce74c3016943beb372fb6a2c0ea2093262139b76bab5edb6c360d67` | 2026-12-13 04:38 |
 | production-design/SKILL.md | 50 | 4567 | `2fc8d0d72c3f4b707c4949dc9724af789c216add06d937dfa0f046855cf21ba6` | 2026-12-13 04:38 |
 | production-design/references/depth-layers.md | 45 | 2653 | `7fdc817fb883f907500613b5a916924e97f0aafed404cfd465b940b87d779c64` | 2026-12-13 04:38 |
-| qa-gate/SKILL.md | 8 | 562 | `8ab5fc8dd73f76f7590628a551425ace24be8d88582702b13bb8feb8b40bb078` | 2026-12-13 04:38 |
+| qa-gate/SKILL.md | 8 | 562 | `8ab5fc8dd73f76f7590628a551425ace24be8d88582702b13bb8feb8b40bb078` | 2026-12-13 13:53 |
 | qa-gate/check.py | 60 | 2736 | `e8f41e27ab4670d2b9e40d6be82c252d6f38a1e432f78daef2dfe37826fd4d6b` | 2026-12-13 04:38 |
 | qa-gate/evals/evals.json | 24 | 890 | `d92e38027c42b4329e77b7b2db85b956605205a233b1dee2ec0df2ac82b90145` | 2026-12-13 04:38 |
 | qa-gate/references/readability-tests.md | 31 | 1934 | `6ca857506c198489474ce2c7c070f8bbb902ee2a3ba1b48952cb2253b20a338d` | 2026-12-13 04:38 |

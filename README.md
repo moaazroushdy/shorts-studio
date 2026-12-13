@@ -2,6 +2,8 @@
 
 # The stickman studio
 
+**Install the commit hook once per clone:** `git config core.hooksPath .githooks`. It refuses a commit that changes a file under `skills/` without regenerating `skills/MANIFEST.md`.
+
 **What you get:** a short vertical film you can defend before you post it. It either clears a gate
 that measures the encoded file against a video that already worked, or it is refused with the number
 that failed and the file it failed against.
