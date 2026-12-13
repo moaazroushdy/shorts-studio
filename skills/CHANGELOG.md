@@ -1,3 +1,36 @@
+## v1.1.13 (2026-12-13) - every rule now says where it came from
+
+**The library carries evidence marks.** Ported from `Roushdy-Hegazy/animation-studio` (MIT, forked to
+`moaazroushdy/animation-studio` on 13 Dec), where every rule is marked `[مصدر]` a named source,
+`[ممارسة]` a working rule, or `[فرضية]` a guess, and the unproven claims are collected in one register.
+The rule is `skills/studio-standard/references/evidence-tags.md`, and `studio-standard` section 11 states
+it as house law: a rule with no mark is not ready, and a `[فرضية]` never becomes a gate threshold.
+
+`build_rules.py` now writes an `evidence` mark on every rule in `rules.json` and prints the counts each
+build. This build: **144 [ممارسة], 1 [مصدر], 30 [غير مصنّف]** out of 175. The 126 teardown lessons are
+`[ممارسة]` by construction, because each one already names the film it was read off. The 49 authored
+thresholds were classified from their own stated reason, and the 30 that state no basis are marked
+untagged and listed at build rather than assumed to be proven. The only `[مصدر]` is
+`gate.min_text_contrast`, whose reason names WCAG AA.
+
+**A contradiction this found, and it is why the exercise was worth doing.**
+`skills/story-and-hook/SKILL.md` section 2 stated "about 1.7 seconds" to decide and "70%+ three-second
+retention is the reach threshold" as fact, while `skills/virality-and-algorithm/references/
+shorts-metrics.md` section 1 says those very bands are unverified and must not be quoted to him as fact.
+Both were in the library and both were being read. Section 2 now carries the mark `[فرضية]`, keeps the
+behaviour the numbers produce, and points at the new evidence file. `UNVERIFIED.md` at the repo root is
+the register: nine lines, each naming the file, the claim and what would settle it.
+
+**New skills and references.** `3d-to-ai-pipeline` (block-out before generation: ControlNet, IP-Adapter,
+LoRA, and a table of what actually runs on this machine). `virtue-staging` (a value as a contest between
+two countable behaviours, which answers `production-skills`' correct objection that a virtue premise is
+a poster). `story-and-hook/references/attention-evidence.md` and `pixar-and-disney-sources.md`,
+`virality-and-algorithm/references/emotion-and-sharing.md`, `movement-and-animation/references/acting.md`.
+
+All of them were rewritten for this lane, not copied: the children's material (age bands, colour
+psychology for 3-6, participation beats, a two-voice minimum) stayed in the fork, because this lane makes
+silent films for adults. Each ported file ends with an Origin note saying what was dropped.
+
 ## 2026-12-12 - the still check asks the wrong question, and a check that a flicker can pass
 
 **The story lane gets an actor measure.** A 70 s story film failed the still check at moving area

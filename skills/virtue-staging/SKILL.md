@@ -1,0 +1,86 @@
+---
+name: virtue-staging
+description: Stage a value as a contest between two poles a viewer can count, instead of a slogan. The golden mean with its sources, the test that tells a stageable value from a poster, and how it lands in a silent film with a counter. Load it when the film's idea is a virtue or a behaviour ("discipline", "patience", "leadership") rather than an event.
+---
+# A value is a contest, not a slogan
+
+## 1. Why this skill exists
+
+`production-skills` has a rule that is right and is also a trap: *"If it is a virtue ('be consistent'),
+it is a poster."* Correct, as written. A film whose idea is a noun has nothing to watch.
+
+But most of this channel's subjects are exactly those nouns: discipline, patience, leadership, hope.
+The way out is not to avoid them. It is to make the value **two behaviours that can be counted against
+each other**, so the film argues instead of instructing. This studio already measures that shape as its
+strongest: two stacked panels, one counter running to 100, the same unit on both sides. [ممارسة]
+(source: jpj3u8o8pv0, 13,932,201 views, read 11 Dec 2026)
+
+## 2. The idea and its sources
+
+- **Aristotle, Nicomachean Ethics, Book II**: a virtue is a mean between excess and deficiency
+  (courage between cowardice and recklessness), and the mean is "relative to us", fixed by the
+  situation, not by arithmetic. https://plato.stanford.edu/entries/aristotle-ethics/ [مصدر]
+- **Aristotle, Book IV ch. 7**: truthfulness is the mean between boastfulness and mock-modesty.
+  https://standardebooks.org/ebooks/aristotle/nicomachean-ethics/f-h-peters/text/book-4 [مصدر]
+- **Miskawayh, Tahdhib al-Akhlaq**: character is acquired by habit, the virtues are means between two
+  vices, and justice holds the rest together. https://www.muslimphilosophy.com/ip/rep/H042 [مصدر: مدخل]
+- **Al-Ghazali, Ihya'**: good character is a mean between two extremes, and training the self corrects
+  an excess. https://www.ghazali.org/ihya/english/ihya-vol3-C2.htm [مصدر]
+
+**One honesty note carried over from the source repo:** "honest, not a liar and not naive" is the
+owner's working definition of a virtue, not Aristotle's. Where a pole pair comes from the owner rather
+than from a text, the skill says so. [ممارسة]
+
+## 3. The test that separates a film from a poster
+
+A value is stageable only if all four are true:
+
+1. **Two behaviours, not two adjectives.** "Discipline vs motivation" is two adjectives. "Trains on the
+   days he does not feel it vs waits to feel it" is two behaviours, and each one can be shown in a frame.
+2. **One countable unit.** Reps, days, tries, calls, minutes. The same unit on both panels. If you cannot
+   name the unit, the film has no argument and will become a voiceover.
+3. **A cost that is visible on the object or the body.** The pile of unopened mail, the empty row on the
+   calendar, the body that gives out. Not a face that looks sad, and never a narrator saying "he was
+   tired". [ممارسة]
+4. **The middle is situational.** The film shows the two poles; the winning behaviour is the one that
+   fits this situation, not the halfway point on a number line. "Half the training" is not the mean.
+
+If a value fails test 1 or 2, it is a poster: put it on the end card, not in the film.
+
+## 4. How it lands in a silent film
+
+- **The counter is the argument.** Two panels, one unit, numbers moving. No caption line needed to say
+  which side is which. [ممارسة]
+- **One line at most, and it is the echo, not the lesson.** "The days you don't feel it, those are the
+  days" works. "Discipline is the key to success" is a poster line and belongs nowhere.
+- **No sentence that names the virtue.** If the word appears on screen, the film has stopped showing it.
+  The end card may carry it, once, as a verdict.
+- **The loser is not a villain.** The pole the film argues against must be a behaviour the viewer
+  recognises in himself, or the film is smug and gets scrolled.
+- **The three-beat shape:** pole A in action, pole B in action, the count that separates them. Then the
+  verdict. That is 20-30 s and it is the same shape as `story-and-hook`'s but/therefore, with the
+  numbers doing the "therefore".
+
+## 5. Where it plugs in
+
+| Skill | What it takes from here |
+| --- | --- |
+| `story-and-hook` | The one line becomes `<behaviour A> vs <behaviour B>, and the count says which one pays`. |
+| `creative-script` | The premise still comes from a named, measured source video, never from a proverb. A virtue is the subject, not the premise. |
+| `scene-description` | Two panels, one unit, counter start and end per panel, in frames. |
+| `gate.py` | Nothing yet. A preaching-line check on the caption would be the honest addition; it does not exist and is not claimed. [فرضية] |
+
+## 6. The failure this prevents
+
+The measured failure on this channel is a film he could not follow: *"عجبنى شوية بس برده مافهمتش حاجة"*.
+A virtue film fails the same way when the value is asserted in text and nothing is counted. The counter
+is what makes it legible muted, at phone size, in one viewing. That is the bar in `studio-standard` §1,
+not a new one.
+
+## Origin
+
+Adapted from `Roushdy-Hegazy/animation-studio` (MIT, forked 13 Dec 2026)
+`02-story-authoring/skills/virtues-golden-mean/`, which was written for children's episodes with age
+bands, a ten-virtue table and a `story_check.py`. The philosophy sources are kept; the children's
+material, the age bands and the sketch references are not, because this lane makes silent films for
+adults and has its own gate. Rewritten around the counter, which is this lane's measured structure.

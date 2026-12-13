@@ -19,16 +19,16 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 
 | stage | entries |
 | --- | --- |
-| Start here | 6 |
-| 1. The idea and the script | 6 |
+| Start here | 7 |
+| 1. The idea and the script | 9 |
 | 2. The look | 10 |
-| 3. The motion | 1 |
-| 4. The build | 16 |
+| 3. The motion | 2 |
+| 4. The build | 17 |
 | 5. The cut and the sound | 2 |
-| 6. The verdict | 14 |
+| 6. The verdict | 15 |
 | 7. After the film | 5 |
 | The crew and the line | 6 |
-| Records and library | 14 |
+| Records and library | 15 |
 
 ## Start here
 
@@ -40,17 +40,21 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`AGENTS.md`](AGENTS.md) | The entry point written for a model, not a person: the flow in order, the mandatory defaults and thresholds, which file owns which stage, the commands, and what a change must not break. | INDEX.json → a runnable order of operations | an AI opens the repo. **Not** for: the reasoning behind a rule: follow the link to the skill | **mandatory** |
 | [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) | Permanent engineering memory: the measure-first law, the seven stages, how to analyse a reference, the anti-failure rules (dead air, rolling props, foot planting, label cleanliness, Arabic packaging), and the pre-render and post-render self-check. | none → the order and the traps | before building or auditing any film. **Not** for: as the bar itself: the bar is studio-standard and the gate | **mandatory** |
 | [`LICENCES.md`](LICENCES.md) | What is licensed and what is not: CC0 starter audio, SIL and Bitstream fonts, no code licence yet, profiles are measurements not copies. | none → a licence answer | before redistributing anything. **Not** for: anything else | optional |
+| [`skills/studio-standard/references/evidence-tags.md`](skills/studio-standard/references/evidence-tags.md) | The three evidence marks every rule carries ([مصدر] source, [ممارسة] practice, [فرضية] hypothesis), what each costs to write, the rule that a hypothesis never becomes a gate threshold, and how the marks sit on the subject marks the teardown lessons already use. | none → a mark on every rule, and a registered list of what is not proven | writing or reviewing any rule, threshold or claim. **Not** for: the unproven claims themselves: those are in UNVERIFIED.md | **mandatory** |
 
 ## 1. The idea and the script
 
 | file | what it does | inputs → outputs | when / when not | status |
 | --- | --- | --- | --- | --- |
-| [`skills/studio-standard/SKILL.md`](skills/studio-standard/SKILL.md) | The house bar. The clarity bar in his own words, the five craft standards C1-C5, the ten non-negotiables, the crew table (which role skill to load when), the conflict rules, and the file layout a film is built in. Every other skill defers to it. | none → the bar a film is judged against | first, before any other studio skill. **Not** for: craft detail: it names the role skill to load instead | **mandatory** |
+| [`skills/studio-standard/SKILL.md`](skills/studio-standard/SKILL.md) | The house bar. The clarity bar in his own words, the five craft standards C1-C5, the ten non-negotiables, the evidence tags, the crew table (which role skill to load when), the conflict rules, and the file layout a film is built in. Every other skill defers to it. | none → the bar a film is judged against | first, before any other studio skill. **Not** for: craft detail: it names the role skill to load instead | **mandatory** |
 | [`skills/story-and-hook/SKILL.md`](skills/story-and-hook/SKILL.md) | The writer and first director: the one-line idea, the first-second hook, but/therefore structure, beat timings for 20-60 s, caption line rules, and episode writing for a series. | a measured source and its structure → idea line, hook, beat sheet, caption script | before any asset exists. **Not** for: where the premise comes from: that is creative-script's source law | **mandatory** |
 | [`skills/creative-script/SKILL.md`](skills/creative-script/SKILL.md) | Where the premise comes from and how the line is said: the source law (a named, measured video, never an invented premise), the structure table taken from teardowns, and the Egyptian Arabic line. | a torn-down source video id and views → the premise, the structure to reuse, the line | the film is new and has no premise yet. **Not** for: beats, timings and captions: story-and-hook owns those | optional |
 | [`skills/scene-description/SKILL.md`](skills/scene-description/SKILL.md) | The shot spec: one JSON object per shot with every number in frames and every object in coordinates, written before the build file, so nothing is improvised at the keyboard. | the script and the plan → build/specs/<film>.spec.json | after the plan, before the render. **Not** for: prose description: a spec that needs a guess is not finished | **mandatory** |
 | [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | The standing brief, owned by studio-standard: the two lanes, his bar in his words, what he keeps and what he never gets, and the voice. | none → a brief a film can contradict or obey | before writing a line or choosing a frame. **Not** for: the Arabic tells list, which is separate | **mandatory** |
 | [`skills/creative-script/references/ar-ai-tells.md`](skills/creative-script/references/ar-ai-tells.md) | The Egyptian Arabic AI-tell blacklist, owned by creative-script, and the machine copy the gate reads (creative-script/references/ar-ai-tells.src.json, named by gate.ar_ai_tells_file). House craft, not teardown evidence, so it is never cited as a numbered lesson. | an Arabic line → a rewrite or a pass | every caption, title and on-screen line. **Not** for: as evidence with a view count | **mandatory** |
+| [`skills/virtue-staging/SKILL.md`](skills/virtue-staging/SKILL.md) | Stage a value as a contest between two countable behaviours instead of a slogan: the golden mean with Aristotle, Miskawayh and al-Ghazali, the four-part test that separates a stageable value from a poster, and how it lands in a silent film on a counter. | a subject that is a noun (discipline, patience, leadership) → two behaviours, one unit, a counter, and a verdict line | the film's idea is a value rather than an event. **Not** for: a film with an event as its idea: story-and-hook owns that | optional |
+| [`skills/story-and-hook/references/attention-evidence.md`](skills/story-and-hook/references/attention-evidence.md) | The studies behind the hook rules, each with its mark: curiosity as an information gap, the 2025 meta-analysis that found no Zeigarnik memory advantage, repetition and participation, and the fast-pacing warning. States which of the section's numbers are hypotheses. | none → a defensible sentence about the first second, and the limits of each claim | quoting a number about attention, or arguing about the hook. **Not** for: the hook rules themselves: story-and-hook owns those | optional |
+| [`skills/story-and-hook/references/pixar-and-disney-sources.md`](skills/story-and-hook/references/pixar-and-disney-sources.md) | The studio story method with sources: Lasseter's three pillars, the eight Coats points this lane uses and the fact that the 22 rules are her notes not Pixar's, the Braintrust and the story reel, and what does not transfer from a feature to a 30 s film. | none → a structural decision with a source behind it | a film feels structurally wrong after the but/therefore test. **Not** for: the beat timings: story-and-hook owns those | optional |
 
 ## 2. The look
 
@@ -72,6 +76,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | file | what it does | inputs → outputs | when / when not | status |
 | --- | --- | --- | --- | --- |
 | [`skills/movement-and-animation/SKILL.md`](skills/movement-and-animation/SKILL.md) | Motion that a body could do: pose to pose, contacts, weight, easing, anticipation, follow-through, and the idle. | the poses and the timing → motion with no float and no slide | whenever something moves in the film. **Not** for: the cut (edit-and-rhythm) | **mandatory** |
+| [`skills/movement-and-animation/references/acting.md`](skills/movement-and-animation/references/acting.md) | The performance layer for a faceless figure: body then eye then mouth, the line of action as the whole performance, the hold, appeal, and what not to ask a stick figure to feel. With the acting sources and the caveat that a face alone does not carry an emotion. | a beat and a figure → a pose, a line of action, a hold and a blink that say what the figure thinks | a shot moves correctly but reads as empty. **Not** for: the mechanics of the motion: movement-and-animation owns those | optional |
 
 ## 4. The build
 
@@ -93,6 +98,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`audio-library/`](audio-library/) | Eight starter sounds and a bed, CC0, generated for this repo, plus aliases.json mapping production paths onto them so a fresh clone renders. | none → sound a new clone can use | rendering without a production library. **Not** for: the production mix: point STUDIO_AUDIO_LIB at the real library | optional |
 | [`fonts/`](fonts/) | Noto Sans Arabic Black/Bold/Regular and DejaVu Sans Bold, with their licence texts. Arabic shaping needs libraqm plus these. | none → type that shapes Arabic correctly | always. **Not** for: to add a fourth family: one family, two weights is the rule | optional |
 | [`build/camera.py`](build/camera.py) | The one camera model: reads the plan's shot and returns the rows the renderer draws from, and measures the same cues back out of a finished frame. | the plan's camera block, a frame → bar/ground/cast rows, figure height, depth scale; measured cues | every film with a camera block, and every check that measures one. **Not** for: choosing the angle | **mandatory** |
+| [`skills/3d-to-ai-pipeline/SKILL.md`](skills/3d-to-ai-pipeline/SKILL.md) | Fix pose, camera, lens and light in a block-out before generating a frame, then let the generation follow it: ControlNet depth/canny/pose, IP-Adapter, LoRA, Blender to depth, the per-shot checklist, and an honest table of what runs on this machine and what needs a GPU or Blender. | an approved character sheet and a shot from the spec → a block-out JSON, its control images, and one generated frame that matches them | a shot is generated rather than drawn, or a figure drifts between shots. **Not** for: a drawn shot, or for motion: that is render-pipeline and movement-and-animation | optional |
 
 ## 5. The cut and the sound
 
@@ -119,6 +125,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/virality-and-algorithm/SKILL.md`](skills/virality-and-algorithm/SKILL.md) | The critic: reads a finished film against measured patterns from videos above 13M and can fail a film the gate and the grader both passed. Every claim about the algorithm needs a named source. | the finished film → a written critique, or a pass | after the technical gate, before packaging. **Not** for: as data: no retention or click-through number is available to us | optional |
 | [`build/source_baseline.py`](build/source_baseline.py) | Measure a source's baseline (figure weight, edge density, palette) from its own file and write it into source-measures.json, so evaluate.py can judge a film against a source nobody had studied. | the source's mp4 and its id → an entry in workflows/studio-pipeline/source-measures.json | before evaluating any film whose source has no baseline. **Not** for: a screenshot cropped to fit a page: a cropped capture inflates every vertical share | **mandatory** |
 | [`tests/test_length_band.py`](tests/test_length_band.py) | Pins the lane length bands and their refusals, both ways, and checks that spec_check and gate read the same rule. | skills/rules.json → pass or a named failure | after any change to a lane's band, or to how a lane is chosen. **Not** for: measuring a film | **mandatory** |
+| [`skills/virality-and-algorithm/references/emotion-and-sharing.md`](skills/virality-and-algorithm/references/emotion-and-sharing.md) | What the research says about why something spreads, with its marks: arousal beats positivity, STEPPS, MAYA, YouTube's own statement that the system has no subject preference, and the caveat that the study is on news articles, not video. | none → which emotion to aim at, and what cannot be claimed from it | judging a premise for shareability. **Not** for: as a prediction of reach: shorts-metrics owns the honest position | optional |
 
 ## 7. After the film
 
@@ -159,6 +166,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`check_package.py`](check_package.py) | Verifies a package can reproduce its own verdict: every local import and every file gate.py loads by path must be inside it. | a zip → pass or the missing module named | before shipping the repo as a package. **Not** for: the working tree | optional |
 | [`PACKAGE-CONTENTS.md`](PACKAGE-CONTENTS.md) | A snapshot of what a package contained on 2026-12-11 17:08. Kept as the delivery record, not as a description of the repo: its README size is already wrong. | none → a historical inventory | you need what was shipped that day. **Not** for: to learn what is in the repo now: skills/MANIFEST.md is the live inventory | deprecated |
 | [`skills/references/README.md`](skills/references/README.md) | A pointer, not a library: the table of where each shared reference file lives now, one owner per rule. It holds no rules itself. | none → the path of any shared reference | you remember a reference file by name but not which skill owns it. **Not** for: to read a rule: follow the path | optional |
+| [`UNVERIFIED.md`](UNVERIFIED.md) | The register of claims this studio makes that no source here settles: the claim, the file it appears in, and what would settle it. Includes the retention figures story-and-hook stated as fact and shorts-metrics.md forbids. | every rule marked [فرضية], and every borrowed number → one line per unproven claim, and the evidence that would retire it | before quoting any number about viewers, retention or reach. **Not** for: as a list of things to delete: it is the queue for the next measurement | **mandatory** |
 
 ## Where two things overlap, and who wins
 

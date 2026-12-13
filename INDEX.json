@@ -175,14 +175,14 @@
    "status": "mandatory",
    "file": "skills/studio-standard/SKILL.md",
    "en": {
-    "what": "The house bar. The clarity bar in his own words, the five craft standards C1-C5, the ten non-negotiables, the crew table (which role skill to load when), the conflict rules, and the file layout a film is built in. Every other skill defers to it.",
+    "what": "The house bar. The clarity bar in his own words, the five craft standards C1-C5, the ten non-negotiables, the evidence tags, the crew table (which role skill to load when), the conflict rules, and the file layout a film is built in. Every other skill defers to it.",
     "inputs": "none",
     "outputs": "the bar a film is judged against",
     "when": "first, before any other studio skill",
     "not": "for craft detail: it names the role skill to load instead"
    },
    "ar": {
-    "what": "سقف البيت: الوضوح بكلامه، الخمس معايير C1-C5، العشر قواعد غير القابلة للتفاوض، وجدول الطاقم.",
+    "what": "سقف البيت: الوضوح بكلامه، الخمس معايير C1-C5، العشر قواعد غير القابلة للتفاوض، وجدول الطاقم. وعلامات المصدر/الممارسة/الفرضية.",
     "when": "أول حاجة قبل أى مهارة تانية"
    },
    "overlaps": [
@@ -1598,6 +1598,158 @@
    "ar": {
     "what": "اختبار حدود الطول لكل لين، نجاح وفشل، واتفاق spec_check مع gate.",
     "when": "بعد أى تغيير فى حدود لين"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "evidence-tags",
+   "stage": "start",
+   "kind": "reference",
+   "status": "mandatory",
+   "file": "skills/studio-standard/references/evidence-tags.md",
+   "en": {
+    "what": "The three evidence marks every rule carries ([مصدر] source, [ممارسة] practice, [فرضية] hypothesis), what each costs to write, the rule that a hypothesis never becomes a gate threshold, and how the marks sit on the subject marks the teardown lessons already use.",
+    "inputs": "none",
+    "outputs": "a mark on every rule, and a registered list of what is not proven",
+    "when": "writing or reviewing any rule, threshold or claim",
+    "not": "for the unproven claims themselves: those are in UNVERIFIED.md"
+   },
+   "ar": {
+    "what": "التلات علامات اللى كل قاعدة بتشيلها: مصدر، ممارسة، فرضية، وتكلفة كل واحدة، وإن الفرضية ما بتبقاش رقم بوابة.",
+    "when": "وقت كتابة أو مراجعة أى قاعدة أو رقم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "unverified",
+   "stage": "records",
+   "kind": "doc",
+   "status": "mandatory",
+   "file": "UNVERIFIED.md",
+   "en": {
+    "what": "The register of claims this studio makes that no source here settles: the claim, the file it appears in, and what would settle it. Includes the retention figures story-and-hook stated as fact and shorts-metrics.md forbids.",
+    "inputs": "every rule marked [فرضية], and every borrowed number",
+    "outputs": "one line per unproven claim, and the evidence that would retire it",
+    "when": "before quoting any number about viewers, retention or reach",
+    "not": "as a list of things to delete: it is the queue for the next measurement"
+   },
+   "ar": {
+    "what": "سجل الادعاءات اللى الاستوديو بيقولها ومفيش مصدر بيحسمها: الادعاء، والملف اللى فيه، وإيه اللى هيحسمه.",
+    "when": "قبل ما نقول أى رقم عن المشاهدين أو الاستمرار"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "3d-to-ai-pipeline",
+   "stage": "build",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/3d-to-ai-pipeline/SKILL.md",
+   "en": {
+    "what": "Fix pose, camera, lens and light in a block-out before generating a frame, then let the generation follow it: ControlNet depth/canny/pose, IP-Adapter, LoRA, Blender to depth, the per-shot checklist, and an honest table of what runs on this machine and what needs a GPU or Blender.",
+    "inputs": "an approved character sheet and a shot from the spec",
+    "outputs": "a block-out JSON, its control images, and one generated frame that matches them",
+    "when": "a shot is generated rather than drawn, or a figure drifts between shots",
+    "not": "for a drawn shot, or for motion: that is render-pipeline and movement-and-animation"
+   },
+   "ar": {
+    "what": "تثبيت الوضعية والكاميرا والعدسة والإضاءة فى block-out قبل توليد أى كادر، وبعدها التوليد يتبع الـ block-out، وجدول صريح بإيه اللى بيشتغل على الجهاز ده.",
+    "when": "لقطة بتتولّد مش بتترسم، أو الشخصية بتتغيّر بين اللقطات"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "virtue-staging",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "optional",
+   "file": "skills/virtue-staging/SKILL.md",
+   "en": {
+    "what": "Stage a value as a contest between two countable behaviours instead of a slogan: the golden mean with Aristotle, Miskawayh and al-Ghazali, the four-part test that separates a stageable value from a poster, and how it lands in a silent film on a counter.",
+    "inputs": "a subject that is a noun (discipline, patience, leadership)",
+    "outputs": "two behaviours, one unit, a counter, and a verdict line",
+    "when": "the film's idea is a value rather than an event",
+    "not": "for a film with an event as its idea: story-and-hook owns that"
+   },
+   "ar": {
+    "what": "عرض القيمة كمنافسة بين سلوكين معدودين مش كشعار، بمصادره، والاختبار اللى بيفرّق بين قيمة قابلة للتمثيل وبوستر.",
+    "when": "فكرة الفيلم قيمة مش حدث"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "attention-evidence",
+   "stage": "idea",
+   "kind": "reference",
+   "status": "optional",
+   "file": "skills/story-and-hook/references/attention-evidence.md",
+   "en": {
+    "what": "The studies behind the hook rules, each with its mark: curiosity as an information gap, the 2025 meta-analysis that found no Zeigarnik memory advantage, repetition and participation, and the fast-pacing warning. States which of the section's numbers are hypotheses.",
+    "inputs": "none",
+    "outputs": "a defensible sentence about the first second, and the limits of each claim",
+    "when": "quoting a number about attention, or arguing about the hook",
+    "not": "for the hook rules themselves: story-and-hook owns those"
+   },
+   "ar": {
+    "what": "الدراسات اللى ورا قواعد الخطّاف، كل واحدة بعلامتها، ومنها إن مفيش دليل على ميزة ذاكرة للحلقة المفتوحة.",
+    "when": "وقت الاقتباس برقم عن الانتباه"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "pixar-and-disney-sources",
+   "stage": "idea",
+   "kind": "reference",
+   "status": "optional",
+   "file": "skills/story-and-hook/references/pixar-and-disney-sources.md",
+   "en": {
+    "what": "The studio story method with sources: Lasseter's three pillars, the eight Coats points this lane uses and the fact that the 22 rules are her notes not Pixar's, the Braintrust and the story reel, and what does not transfer from a feature to a 30 s film.",
+    "inputs": "none",
+    "outputs": "a structural decision with a source behind it",
+    "when": "a film feels structurally wrong after the but/therefore test",
+    "not": "for the beat timings: story-and-hook owns those"
+   },
+   "ar": {
+    "what": "طريقة الاستوديوهات الكبيرة بمصادرها، ونقط كواتس اللى المسار ده بيستخدمها، وإن الـ٢٢ قاعدة مش قواعد بيكسار الرسمية.",
+    "when": "لما الفيلم يبان غلط فى البنية"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "emotion-and-sharing",
+   "stage": "verdict",
+   "kind": "reference",
+   "status": "optional",
+   "file": "skills/virality-and-algorithm/references/emotion-and-sharing.md",
+   "en": {
+    "what": "What the research says about why something spreads, with its marks: arousal beats positivity, STEPPS, MAYA, YouTube's own statement that the system has no subject preference, and the caveat that the study is on news articles, not video.",
+    "inputs": "none",
+    "outputs": "which emotion to aim at, and what cannot be claimed from it",
+    "when": "judging a premise for shareability",
+    "not": "as a prediction of reach: shorts-metrics owns the honest position"
+   },
+   "ar": {
+    "what": "البحث فى أسباب الانتشار بعلاماته: الإثارة العاطفية أهم من الإيجابية، وSTEPPS، وMAYA، وكلام يوتيوب نفسه.",
+    "when": "وقت الحكم على فكرة الفيلم"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "acting",
+   "stage": "motion",
+   "kind": "reference",
+   "status": "optional",
+   "file": "skills/movement-and-animation/references/acting.md",
+   "en": {
+    "what": "The performance layer for a faceless figure: body then eye then mouth, the line of action as the whole performance, the hold, appeal, and what not to ask a stick figure to feel. With the acting sources and the caveat that a face alone does not carry an emotion.",
+    "inputs": "a beat and a figure",
+    "outputs": "a pose, a line of action, a hold and a blink that say what the figure thinks",
+    "when": "a shot moves correctly but reads as empty",
+    "not": "for the mechanics of the motion: movement-and-animation owns those"
+   },
+   "ar": {
+    "what": "طبقة التمثيل لشخصية من غير وش: الجسم بعدين العين بعدين البوق، وخط الحركة هو الأداء كله، والثبات، وإيه اللى ما ينفعش نطلبه من استيك مان.",
+    "when": "لقطة بتتحرك صح بس حاسّة فاضية"
    },
    "overlaps": []
   }

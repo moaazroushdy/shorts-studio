@@ -11,7 +11,7 @@ For an explainer, "someone" can be an object or a system: *a message wants to re
 Test: read the line to someone who has not seen the brief. They must be able to say what is different at the end. If they say "it's about Kafka", the line is a topic, not an idea.
 One film, one idea. A second idea is a second film. This is the single most common cause of "I did not understand it": two half-ideas sharing 30 seconds.
 ## 2. The hook: the first second
-The viewer decides in about 1.7 seconds and 70%+ three-second retention is the reach threshold. So the first second is not an intro, it is the film's most valuable real estate.
+The viewer decides in the first second or two. The figures usually quoted for it (about 1.7 s to decide, 70%+ three-second retention as the reach threshold) are a borrowed industry band with no source we can name: **[فرضية]**, registered in `/UNVERIFIED.md`, never quoted to him as fact and never wired into a gate. What is not a guess is the behaviour they produce: the first second is not an intro, it is the film's most valuable real estate. The evidence behind this section, and what it does not support, is in `references/attention-evidence.md`.
 Rules, in order of force:
 1. **Frame 0 is a composed image with the subject already in it.** Not black, not a logo, not a title card. It is the thumbnail.
 2. **Something is already moving in frame 1**, or an object enters, or the key text lands. A static first frame gets scrolled.
