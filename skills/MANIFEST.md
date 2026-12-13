@@ -6,21 +6,22 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-13 08:48 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-13 13:53 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `c51260d379a27c8e9198a8a5207a96b6da8ad7dd5cf9185b258fcb8d68352c89`**
+**Library digest: `b16dd40bc05c8c6292a27aee11e400bdf36c56df248ab8de6b61454f61354a8c`**
 
-Digest = sha256 over the sorted `<path> <sha256>` lines of the 82 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
+Digest = sha256 over the sorted `<path> <sha256>` lines of the 83 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
 Every file in every skill directory is hashed, helper scripts included (`qa-gate/check.py` and anything beside it). Compiled artifacts (`__pycache__/`, `*.pyc`) are skipped.
 
-## Skills (27)
+## Skills (28)
 
 | skill | files | lines | skill sha256 | last changed | what it covers |
 | --- | --- | --- | --- | --- | --- |
 | 3d-to-ai-pipeline | 1 | 77 | `0032307d8096` | 2026-12-13 04:41 | Lock pose, camera and light in a block-out before any image is generated, then let the generation follow it. The technique behind 3D-guided image gene |
 | agent-design | 1 | 78 | `f5bf1fb86dea` | 2026-12-13 04:38 | Design the production crew as agents: who owns what artifact, in what order, with what input and output format, and how the work is checked between st |
 | art-direction | 5 | 1148 | `-` | 2026-12-13 04:38 |  |
+| attention-and-curiosity | 1 | 298 | `f03b3abf3aa2` | 2026-12-13 13:53 | Why a stranger stops, stays, and finishes a stickman Short: the science of curiosity (information gap), attention mechanics, Frame 0 / first-1.5s hook |
 | camera-angles | 1 | 55 | `f292d18562f9` | 2026-12-13 04:38 | Read the camera angle off a source film, write it into the plan as numbers, and refuse a shot whose rendered frame does not match it. Load it before a |
 | character-design | 2 | 106 | `257419e83587` | 2026-12-13 04:49 | Draw a cast that reads at phone size and acts with its whole body: proportions, silhouette, faces, expression range, one drawing family. Load it befor |
 | cinematography | 3 | 144 | `1187d33aad64` | 2026-12-13 04:38 | Decide where the camera stands, what it sees and how it moves, for every shot of a 2D or code-rendered film. Load it when writing a shot list or when  |
@@ -68,6 +69,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | art-direction/references/proportions.json | 590 | 14365 | `cdcf31be6db96d19c9476154175e004d04583d81a22f7db58f88367fedee810d` | 2026-12-13 04:38 |
 | art-direction/references/proportions.md | 298 | 18460 | `d7e82929a138cfe6689868d1d24a14a072e3f9a5511125363b8c9c3b667d5b00` | 2026-12-13 04:38 |
 | art-direction/references/proportions.svg | 52 | 6437 | `109acc66b022ae6ef9913f40d0f329081a3913fb6528d27be92ebf748d8a0f54` | 2026-12-13 04:38 |
+| attention-and-curiosity/SKILL.md | 298 | 26066 | `f03b3abf3aa2a2c2147e9af996e9e341d0b1d6e4703072adfcd83065ec19ef39` | 2026-12-13 13:53 |
 | build_manifest.py | 154 | 6386 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-13 04:38 |
 | build_rules.py | 158 | 6995 | `ccdd941113c4a9963241ea607a621a4c9679511297579067f558ed6cc3ced37a` | 2026-12-13 04:43 |
 | camera-angles/SKILL.md | 55 | 6058 | `f292d18562f964c59cfe8aae3473ea33eec4f833099b513f81035108560c66ca` | 2026-12-13 04:38 |
