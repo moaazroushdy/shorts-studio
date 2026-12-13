@@ -41,7 +41,7 @@ That single arc does more for "I understood it" than any single beautiful frame.
 
 ## 3. Text contrast, measured not eyeballed
 
-- Body and caption text: **≥4.5:1** against its backing; 7:1 for small text. These are **WCAG
+- Body and caption text: **≥4.5:1** against its backing (WCAG AA, and the only ratio the gate enforces: `gate.min_text_contrast`). 7:1 for small text is the WCAG **AAA** target and is **optional**: no check reads it, so it is a preference, not a rule. These are **WCAG
   contrast ratios**, measured between a glyph and what sits behind it. They are not the frame's
   light ratio, which is the different quantity `lighting` owns (brightest against darkest in the
   frame, 3:1 to 15:1 by job). The 3:1 in this file is large-text legibility; the 3:1 there is light.

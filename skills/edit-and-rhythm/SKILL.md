@@ -10,6 +10,7 @@ An edit is a series of decisions about when to change. Rhythm is the pattern tho
 Contributes to studio-standard: gates G2, G3, factors P1, P2, M10.
 
 ## 1. Shot length
+**The owner's rule, in his words (5 Dec 2026): "hook in first 2 s, short lines, change every ~3 s."** [مصدر - Moaz, 5 Dec 2026] The 1.5-3 s band below and the three-second state-change rule are that sentence made checkable. Where this file and his sentence disagree, his sentence wins.
 
 | Style | Average shot | Cuts per minute |
 |---|---|---|
