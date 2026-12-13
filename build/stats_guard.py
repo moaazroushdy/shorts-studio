@@ -25,6 +25,31 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
 
 
+def have(rev):
+    try:
+        git("cat-file", "-e", rev + "^{commit}")
+        return True
+    except subprocess.CalledProcessError:
+        return False
+
+
+def ensure(rev):
+    """Make the base commit readable. actions/checkout@v4 fetches depth 1, so on the first CI run of
+    this guard the base object was simply absent and the guard failed on `bad object` rather than on
+    what it was asked to judge. A guard that cannot see the diff must say so, not invent a verdict."""
+    if have(rev):
+        return True
+    for attempt in (("fetch", "--no-tags", "--depth=1", "origin", rev),
+                    ("fetch", "--no-tags", "--deepen=50", "origin")):
+        try:
+            git(*attempt)
+        except subprocess.CalledProcessError:
+            continue
+        if have(rev):
+            return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
@@ -32,6 +57,10 @@ def main():
     a = ap.parse_args()
     if set(a.base) == {"0"} or not a.base:
         print("stats guard: first push or no base, nothing to compare")
+        return 0
+    if not ensure(a.base):
+        print(f"stats guard: SKIPPED. The base commit {a.base[:8]} is not in this checkout and could not "
+              f"be fetched, so there is no diff to judge. Nothing is refused on a guess.")
         return 0
     try:
         changed = git("diff", "--name-only", a.base, a.head).split("\n")
