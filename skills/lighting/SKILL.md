@@ -20,6 +20,7 @@ The subject must differ from what is behind it by **value or hue**, at phone siz
 - Hue second: never two similar mid-tones touching.
 - Test: convert a frame to grayscale. If the subject merges into the background, the shot fails regardless of colour.
 ## 3. Contrast ratios, by job
+**These are light ratios**, brightest against darkest inside the frame: how much of the picture is lit and how much is not. They are not the contrast ratio of text against its backing, which is a WCAG number owned by `colour-and-grade` (4.5:1 for body text, 3:1 for large text). The number 3:1 appears in both files and means two different measurements: here it is light, there it is legibility. Do not carry one into the other.
 | Job | Ratio (brightest : darkest in frame) | Feel |
 |---|---|---|
 | Explain, read, teach | 3:1 to 5:1 | clear, flat-ish, nothing hidden |

@@ -14,6 +14,10 @@ Decide the family once:
 - **Head**: shape and how the face sits in it.
 ## 2. Proportions that read
 For a stickman-family cast: **4 to 4.5 heads tall**, long single-line torso and limbs, small oval hands and feet. That proportion reads as an adult at any size. A 2.5-head chibi reads as a child or a mascot, which is a different film.
+The other figure this studio draws is not this one: the faceless 3D-shaded capsule mannequin of the
+comparison lane has its own proportions, about 5.4-5.7 heads tall, set out in section 7. The two casts
+never share a film and neither proportion transfers to the other.
+
 At 1080 wide, the head is roughly 90-120px in a full-body shot. Anything under 40px tall for a character means the face is gone: do not write an expression beat for a character that small.
 ## 3. Silhouette and staging
 - Each character has a dominant silhouette difference (shared with costume-and-wardrobe).

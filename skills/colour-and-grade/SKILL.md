@@ -41,7 +41,10 @@ That single arc does more for "I understood it" than any single beautiful frame.
 
 ## 3. Text contrast, measured not eyeballed
 
-- Body and caption text: **≥4.5:1** against its backing; 7:1 for small text.
+- Body and caption text: **≥4.5:1** against its backing; 7:1 for small text. These are **WCAG
+  contrast ratios**, measured between a glyph and what sits behind it. They are not the frame's
+  light ratio, which is the different quantity `lighting` owns (brightest against darkest in the
+  frame, 3:1 to 15:1 by job). The 3:1 in this file is large-text legibility; the 3:1 there is light.
 - If the text sits on the picture, give it a backing: a solid plate, a scrim, or a 3px stroke. Do not rely on luck.
 - Measure it: sample the text pixels and the backing pixels from the encoded frame, compute the ratio. Two decimals. If you cannot measure it, you cannot claim it.
 - On a phone in daylight, 4.5:1 is the floor, not the target.
