@@ -1,3 +1,5 @@
+> **The lane moved.** On 13 Dec 2026 the stick-man lane moved to [studio-stick-man-wow](https://github.com/moaazroushdy/studio-stick-man-wow); this copy is kept for history, so do not start new work here.
+
 # The stickman studio
 
 **What you get:** a short vertical film you can defend before you post it. It either clears a gate
