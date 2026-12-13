@@ -95,6 +95,8 @@ Three consequences, and they are the point of the whole thing:
 1. **A `[فرضية]` never becomes a gate threshold.** A gate refuses a film on a `[مصدر]` or a `[ممارسة]` measured here, or it refuses nothing.
 2. **A borrowed number keeps its borrow.** Measured on another channel, on adults, or on news articles is `[ممارسة]` at best, and it names what it was measured on.
 3. **What is not proven is registered, not deleted.** It goes in `/UNVERIFIED.md` with the file it appears in and what would settle it.
+**A rule can also lose the thing it is a rule about.** Three times in two nights (11-12 Dec 2026): a pace constant quoted without the lane it was measured in, a 3.5 s shot floor stated without the population it was measured on, and a generated stats file edited by hand without its generator. Each sentence was true where it was written and false where it was read. So a rule names its subject in the same sentence as its number, and a file that is generated says so at the top and is never written by hand.
+
 The subject marks the teardown lessons already carry (`[presentation]`, `[caption]`, `[qa]`, `(source: <id>, N views)`) are one axis. This is the second. Full rule, and the worked example of a rule that carries both: `references/evidence-tags.md`.
 
 ## Lessons from teardowns
