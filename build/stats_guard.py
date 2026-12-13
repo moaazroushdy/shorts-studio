@@ -15,8 +15,14 @@ Inputs, from make_stats.py: the rule library (skills/, which is where rules.json
 skills live) and the generator itself.
 """
 import argparse
+import io
+import json
 import subprocess
 import sys
+import urllib.request
+import zipfile
+
+MARKER = "stats guard: SKIPPED"
 
 INPUTS = ("skills/", "build/make_stats.py")
 
@@ -50,17 +56,76 @@ def ensure(rev):
     return False
 
 
+def api(path, token):
+    req = urllib.request.Request("https://api.github.com" + path,
+                                 headers={"Authorization": "Bearer " + token,
+                                          "Accept": "application/vnd.github+json",
+                                          "User-Agent": "stats-guard"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def previous_skips(repo, token, branch, current_run, look_back=3):
+    """How many of the runs immediately before this one also skipped, newest first, stopping at the
+    first one that did not. Returns (count, note). Any failure returns (None, reason): the counter
+    never invents a number."""
+    try:
+        runs = json.loads(api(f"/repos/{repo}/actions/runs?branch={branch}&per_page={look_back + 2}", token))
+        seen = 0
+        for run in runs.get("workflow_runs", []):
+            if str(run["id"]) == str(current_run) or run.get("status") != "completed":
+                continue
+            try:
+                blob = api(f"/actions/runs/{run['id']}/logs", token)
+                with zipfile.ZipFile(io.BytesIO(blob)) as z:
+                    hit = any(MARKER in z.read(n).decode("utf-8", "replace")
+                              for n in z.namelist() if n.endswith(".txt"))
+            except Exception as e:
+                return None, f"could not read the log of run {run['id']}: {e}"
+            if not hit:
+                return seen, "counted"
+            seen += 1
+            if seen >= look_back:
+                break
+        return seen, "counted"
+    except Exception as e:
+        return None, f"could not list runs: {e}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
     ap.add_argument("--head", default="HEAD")
+    ap.add_argument("--repo", default=None, help="owner/name, for counting earlier skips")
+    ap.add_argument("--token", default=None, help="GITHUB_TOKEN, read-only, only for that count")
+    ap.add_argument("--branch", default="main")
+    ap.add_argument("--run-id", default=None)
     a = ap.parse_args()
     if set(a.base) == {"0"} or not a.base:
         print("stats guard: first push or no base, nothing to compare")
         return 0
     if not ensure(a.base):
-        print(f"stats guard: SKIPPED. The base commit {a.base[:8]} is not in this checkout and could not "
-              f"be fetched, so there is no diff to judge. Nothing is refused on a guess.")
+        reason = (f"the base commit {a.base[:8]} is not in this checkout and could not be fetched, so "
+                  f"there is no diff to judge")
+        # A skip is a claim that could not be checked, so it is labelled, not dropped. The annotation
+        # puts it on the run page and in the checks summary: the run is not green because the guard was
+        # silent, it is green with a visible mark that the guard did not look.
+        print(f"::warning title=stats guard skipped::{MARKER}. {reason}. Nothing is refused on a guess.")
+        print(f"{MARKER}. {reason}.")
+        count, note = (None, "no --repo/--token given")
+        if a.repo and a.token:
+            count, note = previous_skips(a.repo, a.token, a.branch, a.run_id)
+        if count is None:
+            print(f"::warning title=stats guard could not count earlier skips::"
+                  f"the guard could not tell how many earlier runs skipped ({note}). Treat the guard as "
+                  f"unverified until this is fixed.")
+            return 0
+        if count >= 1:
+            print(f"::error title=stats guard skipped twice in a row::"
+                  f"This is the second consecutive skip ({count} before this run). One skip is an unusual "
+                  f"base commit; two is a broken fetch, and a guard that never looks is not a guard.",
+                  file=sys.stderr)
+            return 1
         return 0
     try:
         changed = git("diff", "--name-only", a.base, a.head).split("\n")

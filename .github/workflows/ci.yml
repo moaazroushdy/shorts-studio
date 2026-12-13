@@ -39,7 +39,11 @@ jobs:
         # could then never pass, and 30 runs failed over 33 hours with nobody told. This asks the one
         # question that would have caught it in the first minute: did the file have any right to change?
         if: github.event_name == 'push'
-        run: python3 build/stats_guard.py --base "${{ github.event.before }}" --head "${{ github.sha }}"
+        run: |
+          python3 build/stats_guard.py \
+            --base "${{ github.event.before }}" --head "${{ github.sha }}" \
+            --repo "${{ github.repository }}" --token "${{ github.token }}" \
+            --run-id "${{ github.run_id }}"
 
       - name: Library fields in the numbers match (no render needed)
         # The half of the drift check that needs no render, so a hand-edited site/stats.json fails in
