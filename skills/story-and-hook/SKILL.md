@@ -162,3 +162,13 @@ Scope: the live-action Arabic sales lane only. Three films measured (V-yHcgYqV_w
 - [staging] Keep seam text clear of progress bars, keep panel labels clear of props and UI bottom 15%, and place the Overthinker facing left toward his board with his back turned on the untouched right-side stone so zero props overlap. (source: jpj3u8o8pv0, 13932201 views)
 - [hook] The hook is two seconds, and the only measured feed curve we hold puts the common swipe at 1.2 to 1.3 s with 94.5 percent still watching at 1 s, so both the picture and the first words have to land inside that. The gate enforces it as motion within 0.5 s and the first caption within 0.8 s: those are the instrument, not the rule. (source: Kuaishou-play-logs-via-R, 30 Oct 2026)
 - [script] Three parallel counters on one locked stage, one per temperament, carry a 50 s story with no narration: single digits for the one who quits, tens of thousands for the one who does not, and the picture argues the whole case before the film asks its question in words at the end. Frame 0 already shows a body hanging from the bar and a number, so the premise needs no title card. (source: MBghiGJ6Gso, 33M views)
+
+
+## Legendary ads merger (2026-12-14)
+Mandatory companion: skills/legendary-viral-shorts/SKILL.md — all 20
+ads-legendary sub-skills distilled into this pipeline (hook law,
+desire ladder, offer/CTA, visual direction, directing, competitor
+teardown, SEO packaging, distribution, cross-upload measurement).
+Load it at idea, packaging, plan and gate stages; its declarations
+(legendary.hook / curiosity_gap / packaging / cta_offer / competitor)
+are gate-checked and undeclared is a refusal.

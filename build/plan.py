@@ -26,7 +26,7 @@ STUDIO_DIR = Path(__file__).resolve().parent.parent
 SKILLS = str(STUDIO_DIR / "skills")
 RULES = os.environ.get("STUDIO_RULES", os.path.join(SKILLS, "rules.json"))
 PLANS = str(STUDIO_DIR / "build" / "plans")
-REQUIRED_SKILLS = ("story-and-hook", "edit-and-rhythm")
+REQUIRED_SKILLS = ("story-and-hook", "edit-and-rhythm", "legendary-viral-shorts")
 
 
 def main():
@@ -41,6 +41,19 @@ def main():
     ap.add_argument("--source-views", required=True, help="that video's view count, as measured")
     ap.add_argument("--source-structure", default="",
                     help="the idea structure being reused: the turn, the payoff shape")
+    # Legendary ads merger declarations (2026-12-14): gate.py checks these.
+    ap.add_argument("--hook-s", type=float, default=None, help="second the hook lands (gate: <=1.5s)")
+    ap.add_argument("--hook-mechanism", default="", choices=("", "pain", "enemy", "identity", "number", "curiosity", "contrast", "story"))
+    ap.add_argument("--curiosity-question", default="", help="the visible question, with ?")
+    ap.add_argument("--curiosity-withheld", default="", help="the answer the film withholds")
+    ap.add_argument("--title", default="", help="publish title, 35-50 chars")
+    ap.add_argument("--thumbnail-hook", default="", help="thumbnail hook text, <=4 words, no title duplication")
+    ap.add_argument("--frame0", default="", help="Frame 0 description, one line")
+    ap.add_argument("--cta", default="", help="one CTA verb phrase")
+    ap.add_argument("--offer", default="", help="entry offer / next tap the CTA points at")
+    ap.add_argument("--competitor-ref", default="", help="proven reference logged (id/url + measured views)")
+    ap.add_argument("--competitor-mechanism", default="", help="mechanism reused from the reference")
+    ap.add_argument("--competitor-gap", default="", help="gap taken that the reference does not cover")
     ap.add_argument("--out", default=PLANS)
     a = ap.parse_args()
 
@@ -150,6 +163,24 @@ def main():
         },
         "created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
+    _leg = {}
+    if a.hook_s is not None or a.hook_mechanism:
+        _leg["hook"] = {"t_s": a.hook_s, "text": a.hook.strip(), "mechanism": a.hook_mechanism}
+    if a.curiosity_question.strip() or a.curiosity_withheld.strip():
+        _leg["curiosity_gap"] = {"question": a.curiosity_question.strip(),
+                                 "withheld": a.curiosity_withheld.strip()}
+    if a.title.strip() or a.thumbnail_hook.strip() or a.frame0.strip():
+        _leg["packaging"] = {"title": a.title.strip(),
+                             "thumbnail_hook": a.thumbnail_hook.strip(),
+                             "frame0": a.frame0.strip()}
+    if a.cta.strip() or a.offer.strip():
+        _leg["cta_offer"] = {"cta": a.cta.strip(), "offer": a.offer.strip()}
+    if a.competitor_ref.strip() or a.competitor_mechanism.strip() or a.competitor_gap.strip():
+        _leg["competitor"] = {"reference": a.competitor_ref.strip(),
+                              "mechanism": a.competitor_mechanism.strip(),
+                              "gap": a.competitor_gap.strip()}
+    if _leg:
+        plan["legendary"] = _leg
     os.makedirs(a.out, exist_ok=True)
     dest = os.path.join(a.out, a.film + ".plan.json")
     # Re-running the plan for a film that already has one must not destroy what the plan does not
