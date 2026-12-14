@@ -1,15 +1,15 @@
 {
  "generated_by": "build/make_stats.py",
  "rules": {
-  "total": 175,
-  "thresholds": 49,
-  "lessons": 126,
-  "skills": 23,
-  "version": "2026-12-11.12",
-  "content_sha256": "4f7b7f77ee55aa485ee81f1731a5dc037d0554b6c3e0140e763171ce8a5608be",
-  "file_sha256": "d3519688bd88bce5391e205a803ffb07cbf1ee09060d85acea26db3a2b5cc2cf",
-  "inputs_sha256": "a67434cb69fb1bb153539d12dd1a63cb7196ed95594a7e2b491fa4d858944555"
+  "total": 241,
+  "thresholds": 56,
+  "lessons": 185,
+  "skills": 28,
+  "version": "2026-12-13.2-shorts",
+  "content_sha256": "f7f0885a7b0b27c1ec488171e8f7f35af4202e97fdca51d405c5f4e640ef05c5",
+  "file_sha256": "31a6c3a4aa00aa98ef82954ba4300da677ba664ca1d230c7962fd5473d45024a",
+  "inputs_sha256": "ff81c204ee0b5f3057d5a6deb7ea193880cbdd455bfa09481750467dc8f2cfbf"
  },
- "manifest_digest": "b78827a115a0dd52f0cd42d5910c2c3559a00f5850f13f54572027eed7db700a",
+ "manifest_digest": "894d38649dcd8715caee1dc14d4c39c284676c468f14645cc1ec0c46e9c9aefa",
  "gate": null
 }

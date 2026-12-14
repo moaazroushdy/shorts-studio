@@ -63,3 +63,13 @@ Then movement-and-animation owns how it moves, and the gate decides whether it i
 ## Lessons from teardowns
 - [script] Build every short backward from its visual payoff line, keep language at 5th-grade simplicity, and end immediately after payoff or loop into frame 0. (source: jpj3u8o8pv0, 13932201 views)
 - [script] Never state the lesson before demonstrating the contrast; pair a visible failing attempt against the winning answer and cut all filler setup. (source: p9O7gTVIf6Q, 43M views)
+
+## Emotional voice storytelling (2026-12-14)
+Mandatory companion: skills/emotional-voice-storytelling/SKILL.md — the
+voice reacts with feeling while telling the story: emotion-arc mapping
+per beat, character-emotion description while speaking (inner state,
+body, breath, pace, pitch, volume, pauses, emphasis), voice-direction
+sheet, brain-immersion mechanics, 7/7 QC. Load it at script, plan,
+audio and gate stages; its declarations (voice.lane / voice.emotion_arc /
+voice.sheet / voice.peak) are gate-checked and undeclared is a refusal.
+Silent films carry the same arc through captions, music and foley.

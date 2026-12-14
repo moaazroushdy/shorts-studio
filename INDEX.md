@@ -24,7 +24,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 2. The look | 10 |
 | 3. The motion | 2 |
 | 4. The build | 17 |
-| 5. The cut and the sound | 2 |
+| 5. The cut and the sound | 3 |
 | 6. The verdict | 15 |
 | 7. After the film | 5 |
 | The crew and the line | 6 |
@@ -106,6 +106,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | --- | --- | --- | --- | --- |
 | [`skills/edit-and-rhythm/SKILL.md`](skills/edit-and-rhythm/SKILL.md) | The cut: shot length by style, holds, what a transition means, the beat grid, and the type scale that survives a phone. | the rendered shots → a cut with a rhythm | joining shots, or a film feels rushed or endless. **Not** for: the camera move (cinematography) or the sound (sound-and-music) | **mandatory** |
 | [`skills/sound-and-music/SKILL.md`](skills/sound-and-music/SKILL.md) | Three layers (bed, foley, punctuation), the cue map built from the animation's action timestamps, silence as a tool, and -14 LUFS. | the animation timing → a cue map and a mix | every film with sound. **Not** for: a silent film: silence is inside his range | optional |
+| [`skills/emotional-voice-storytelling/SKILL.md`](skills/emotional-voice-storytelling/SKILL.md) | Emotional voice storytelling (2026-12-14): best 20 storytellers + best 20 storytelling books, emotion-arc mapping per beat, character-emotion description while speaking (inner state, body, breath, pace, pitch, volume, pauses, emphasis), voice-direction sheet for TTS/VO/synth and silent-lane translation, brain-immersion mechanics, 7/7 QC. Mandatory at script, plan, audio and gate; three gate-checked declarations. | script beats, character inner states, lane (vo/silent/mixed) → voice plan declarations, voice-direction sheet, 7/7 QC verdict | every film, beside creative-script, performance-and-emotion and sound-and-music. **Not** for: naming feelings the picture already shows; oxytocin as proven magic (labelled contested) | **mandatory** |
 
 ## 6. The verdict
 
