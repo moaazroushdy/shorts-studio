@@ -277,3 +277,91 @@ Probability ranges unchanged in kind: ads 5–15% viral (cold distribution),
 Boss already published — outcome inside its honest band, not a failure of
 the gate. A gate that sometimes says 63 and the video stalls is WORKING;
 a gate that says 100% is marketing.
+
+## 7. Emotion system — نظام المشاعر (v2.1, user order 2026-12-15 05:31)
+
+User: all variables, not just words — colors, contrast, lighting, speech
+style, emotions in the video are very important; dedicated emotion system:
+color–emotion matching + voice emotion changing with the emotion arc.
+
+### Evidence (labelled, honest effect sizes)
+- **Color–emotion (a, association not magic):** systematic review of 132
+  studies 1895–2022 (Jonauskaite & Mohr, Psychonomic Bulletin & Review):
+  light = positive, dark = negative; red = high-arousal power (love AND
+  anger); yellow/orange = positive high arousal; blue/green/white =
+  positive low arousal (calm/trust); grey = negative low arousal; black =
+  negative high arousal. Saturation ↑ arousal/power, desaturation ↓.
+  Caveat: mostly association studies, many-to-many, culture moderates —
+  color supports the beat, it never carries it alone. Small-to-medium
+  effects; anyone promising "red = +40% sales" is folklore (d).
+- **Voice prosody (a):** high arousal = higher pitch mean/variability,
+  intensity, speech rate, vocal effort; valence is harder (joy and fear
+  both raise pitch) — direction comes from words+face+music together.
+  Older listeners weight pitch differently (Frontiers 2016) — relevant
+  for Haj Mahmoud persona: clear intensity/rate changes beat subtle pitch.
+- **Contrast/lighting (a/c):** hook contrast ≥7:1 for Frame-0 readability
+  is an accessibility/legibility floor; lighting temperature/brightness
+  shift is the visual emotion arc (dim/desaturated pain → bright/warm
+  payoff) — measurable in mean luma/saturation per beat, not vibes.
+- **Speech style (c, persona-bound):** dialect, formality, sentence
+  length, direct address («ابعتها لأبوك») — scored under word power +
+  persona, and its delivery under voice emotion here. Links:
+  emotional-voice-storytelling (voice-direction sheet),
+  arabic-ai-voice-pronunciation (spoken spelling), visual-neuroscience-
+  framing (60/30/10, safe zones).
+
+### Emotion arc sheet (mandatory per video, per beat)
+For every beat (2–5s): target emotion · valence (−5..+5) · arousal
+(0..10) · color palette/light (hue family, saturation, luma direction) ·
+voice direction (pitch/rate/intensity/pause vs baseline) · face/body ·
+music (tempo/mode/instrument entry-exit) · caption emphasis.
+Arc law: start in recognisable pain/tension, ONE clear turn, end higher
+valence than start (relief/pride/awe) unless declared tragedy/comedy
+lever; arousal peaks at hook, turn, and payoff — flat arousal = flat
+retention. Emotion must CHANGE at the turn in at least 3 channels
+(color/light, voice, music, face) within ±0.5s of each other.
+
+### Color–emotion matching table (starting point, culture-check)
+| Beat emotion | Color/light | Voice | Music |
+|---|---|---|---|
+| Pain, stuck, shame | desaturated, dim, grey/blue-grey, low contrast on subject | slow, low intensity, longer pauses | sparse single instrument, minor, low |
+| Anger at problem/injustice | red accent (10% rule), hard contrast | faster, louder, clipped | percussive entry |
+| Curiosity/tension | dark bg + one saturated accent | whisper→rise, pause before reveal | held note, silence gap |
+| Hope/turn | saturation/luma rising, warm light enters | rate/intensity rising, smile audible | instrument added, tempo up |
+| Pride/awe/payoff | bright warm, orange/gold accent, full saturation | full voice, quotable line slow-clear | resolve major, fingerprint sting |
+| Calm trust (pharmacy/doctor) | blue/green/white, soft even light | steady, warm, unhurried | soft bed under dialogue |
+Brand/product color is the 10% accent that survives every beat
+(fingerprint), emotion colors move around it — never recolor the product.
+
+### Measurable emotion-alignment score (12 pts in rubric v2.1)
+Per beat, 0–2 each channel aligned with target emotion: color/light,
+voice prosody, face/body, music, words/caption, arc position (change at
+turn). Beat score /12 → video score = mean weighted by beat duration,
+hook+turn+payoff beats ×1.5. Measure from render: mean luma/saturation
+per beat (ffmpeg signalstats), voice pitch/rate/intensity per line
+(relative to speaker baseline, never pitch-shifted fake voices), music
+entry/exit times; face/words judged with frame+line evidence.
+Misalignment examples that lose points: sad words + cheerful music;
+payoff line in flat voice; bright saturated pain beat; red everywhere
+(no accent hierarchy); emotion change in picture but voice unchanged.
+Threshold: emotion score <6/12 = fix before publish even if total ≥75;
+<4/12 = reject (audience feels the lie before they name it).
+
+### Rubric v2.1 weights (supersede v2, total 100)
+Hook visual/VVSA 15 · Word power 12 · **Emotion alignment 12** ·
+Retention design 10 · Persona fit 10 · Share/save/comment quality 12 ·
+Satisfaction/payoff honesty 8 · Novelty/fingerprint 6 · Packaging 7 ·
+Measured pacing/production 4 · Distribution/context 4.
+
+### Rescore under v2.1
+- **Mepatendo 78 → 76:** arc designed strong (dim stairs → warm market,
+  cane-tap fingerprint, pride line) but rendered Flow voice emotion is
+  unverified per line and first-half sadness is low-arousal long; emotion
+  ≈8/12 planned, pending listen-check of final render. Still ≥75.
+- **Mepapple 77 → 75:** red-apple accent + pale→bright arc strong;
+  deduction: symptom-list beat emotion flat/clinical, voice turn must be
+  verified. Borderline publish — fix-one-variable candidate: voice lift
+  at «طاقتي رجعت لعيالي».
+- **Boss vs Leader 63 → 64:** visual emotion (red aura anger vs calm
+  discipline) is its strongest channel; no voice/words channel to align,
+  so ceiling is structural. Fix remains Frame-0 change + quotable line.
