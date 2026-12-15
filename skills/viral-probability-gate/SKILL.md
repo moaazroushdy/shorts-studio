@@ -169,3 +169,111 @@ change 1.25s (late: hook reset missing, matches VVSA 64.5% with APV 125%:
 loop strong, swipe-stop weak). Film10 33s — change median 0.625s, static
 max 3.625s (one dead stretch to fix). Ads (direct): shot median
 1.52s/1.97s, change median 0.875s, static max 1.13s/1.25s, spec 5/5.
+
+## 5. Word power — قوة الكلام (v2, user order 2026-12-15 05:31)
+
+User: "قوة الكلام وتأثيره على الجمهور… السكور يبقى دقيق وواقعي،
+ماينفعش تقول فيرال 100% ومايفيرلش… حط كل المتغيرات اللي في الدنيا اللي
+تخلي الفيديو يفيرل أو لأ، اللي يخلي الناس تحب تشوفه للآخر ويوتيوب
+يدفعه." Words are now scored explicitly, not folded into "hook".
+
+### Evidence for word power (labelled)
+- **Emotion arousal (a, with caveat):** Berger & Milkman 2012 (JMR, ~7k
+  NYT articles): awe/anger/anxiety shared more, sadness less; practical
+  value and interest also positive. Caveat: the 2011 incidental-arousal
+  experiment failed two larger 2024 replications — score the emotion the
+  CONTENT evokes, never assume any excitement transfers.
+- **Curiosity gap (a, right-size only):** Loewenstein 1994 information-gap;
+  Kang et al. 2009 curiosity peaks at ~50% confidence (inverted-U);
+  Upworthy 8,977 headline tests (Aubin Le Quéré & Matias 2025): too vague
+  and too concrete both lose — the gap must be the right size, topic named,
+  one wanted fact withheld, payoff delivered. Clickbait debt kills
+  satisfaction (below).
+- **Specificity/concreteness (a/b):** concrete numbers and named details
+  process fluently and feel measured/trustworthy vs vague quantifiers;
+  but words framing a number persuade too (MIT/AER "Numbers Tell, Words
+  Sell") — pair the number with its human meaning, never inflate either.
+- **Identity/self-recognition (a/b):** sharing signals who I am and helps a
+  named person (STEPPS social currency + practical value); "ابعتها لأبوك
+  اللي بيقول أنا تمام وهو ماسك ركبته" works because the recipient is
+  recognisable in one clause.
+- **Clarity/fluency (a/c):** proposition understood in ≤3s; Kallaway's 4
+  hook deaths (delay, confusion, irrelevance, disinterest) are mostly
+  word failures. Dialect spelling as spoken (arabic-ai-voice-pronunciation)
+  is a clarity variable, not decoration.
+- **Spoken rhythm/quotability (c):** short breaths 6–10 words, a line a
+  viewer can repeat in comments («لسه فيّا حيل يا ولاد») = comment fuel
+  and fingerprint in words.
+
+### Word-power sub-rubric (15 pts, every line quoted as evidence)
+| Sub-factor | Pts | 10/10 looks like | Kill signal |
+|---|---|---|---|
+| Hook sentence | 3 | Tension + stakes + foreshadow in one spoken line ≤3s | "في الفيديو ده هنتكلم عن…" delay |
+| Specificity | 2.5 | Named person/place/number/price, concrete image | "حاجة هتغير حياتك" vague |
+| Emotion (content-evoked) | 2.5 | Awe/pride/anger-at-problem/relief arc, not flat sadness | Low-arousal pity with no turn |
+| Curiosity, right-size | 2 | Topic clear, ONE wanted fact withheld, paid off | Vague tease or full spoiler |
+| Identity | 2 | Viewer/recipient recognises self in one clause | "للجميع" nobody |
+| Clarity/fluency | 1.5 | Dialect as spoken, zero jargon, ≤3s proposition | Formal MSA to village persona |
+| Rhythm/quotability | 1.5 | Breath lines, one repeatable fingerprint line | Long written sentences read aloud |
+
+## 6. Complete variable map — كل المتغيرات (audit before scoring)
+
+Score only what the map lists; anything not listed is a missing-variable
+bug to add here first. Mark each: controllable / influenceable / luck.
+
+| Domain | Variables | Control |
+|---|---|---|
+| Words/copy | hook sentence, specificity, emotion, curiosity size, identity, clarity, rhythm, CTA wording, title words | controllable |
+| Story/content | stakes, escalation But/Therefore, novelty of angle, payoff size & timing, honesty of promise, series potential | controllable |
+| Persona/audience | persona fit, generation/dialect, pain intensity, market size of niche, wrong-viewer early exit | controllable |
+| Packaging | Frame 0 readability, title promise, thumbnail/cover, first caption line | controllable |
+| Production | measured pacing, state-change interval, audio quality/voice emotion, caption safe zones/typography, product fidelity | controllable |
+| Platform signals (predicted) | VVSA proxy, APV/retention shape, satisfaction (valued watch time, surveys — YouTube official), likes/reach, sends/reach (Meta official), saves, comment quality (named-recipient, debate, repeat-line), subs/follows per 1k | influenceable |
+| Engagement quality | share to named person > generic share; save for utility; comment contest with two camps; reply engine by creator in first hours | influenceable |
+| Distribution/context | seed audience match, upload time vs persona, trend/sound relevance, competition that day, channel history/niche consistency, reused-content risk, paid seed budget & targeting (ads) | influenceable/luck |
+| Luck/residual | which seed viewers, competing viral that hour, algorithm wave variance (Salganik) | luck — this is why probability is a range with a 35% cap |
+
+YouTube push logic (official): Shorts ranked by chose-to-view vs swipe,
+then avg view duration / % viewed, then likes + post-watch surveys;
+satisfaction/valued watch time over raw watch time. People loving it to
+the end = retention shape + payoff honesty + satisfaction; YouTube pushing
+= those signals relative to similar videos for similar viewers. No weight
+is published — anyone quoting exact weights is inventing.
+
+### Revised rubric v2 (100, supersedes §2 weights)
+Hook visual/VVSA proxy 15 · **Word power 15** · Retention design 12 ·
+Persona fit 12 · Share/save/comment quality 12 · Satisfaction & payoff
+honesty 8 · Novelty/fingerprint 8 · Packaging 8 · Measured pacing &
+production 5 · Distribution/context 5. Verdicts unchanged (≥75 publish,
+60–74 fix one, <60 reject, no paid spend <75). Distribution/context can
+never rescue a <60 content score — context multiplies, it does not create.
+
+### Calibration honesty v2
+- Never 100%, never a point estimate: range + base rate + definition.
+- Wider range when: new niche/persona, no channel history, paid seed
+  untested, trend-dependent. Narrower only with own logged outcomes.
+- Validate: log prediction BEFORE publish; at 48h/14d record VVSA, APV,
+  sends/1k, saves/1k, comment quality, subs/1k, outcome vs range; Brier
+  score after 30–50; if ranges miss systematically, widen — do not
+  quietly move thresholds.
+- Missing-variable audit each month: compare top/bottom decile outcomes,
+  name any variable that separated them but is not in §6, add it with
+  evidence label, re-score last 10 videos to check it would have helped.
+
+### Rescore 2026-12-15 under v2 (explains change vs v1)
+- **Mepatendo 80 → 78:** word power strong (identity line + contest +
+  quotable fingerprint ≈13/15) but first-half emotion is low-arousal
+  sadness until the turn, and distribution/context (cold page, no seed
+  audience yet) now counted honestly at 2/5. Still ≥75 publish/test.
+- **Mepapple 79 → 77:** identity/specificity strong (130ج, formula),
+  curiosity right-size; deduction: symptom list risks medical-claim
+  reading (satisfaction/honesty watch), context 2/5. Still ≥75.
+- **Boss vs Leader 67 → 63:** identity contrast strong in title/visual,
+  but word power thin (no quotable line, no named-recipient share line),
+  comment quality un-designed; matches real data (VVSA 64.5%, APV 125%):
+  loop/satisfaction fine, swipe-stop + share weak. Fix one variable:
+  Frame-0 state change ≤1s + repeatable line.
+Probability ranges unchanged in kind: ads 5–15% viral (cold distribution),
+Boss already published — outcome inside its honest band, not a failure of
+the gate. A gate that sometimes says 63 and the video stalls is WORKING;
+a gate that says 100% is marketing.
