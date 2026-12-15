@@ -283,3 +283,11 @@ run `shorts-stuck-diagnosis` — shown-in-feed → VVSA → engaged views →
 APV/curve shape → satisfaction, classify by its diagnosis tree, and
 fix exactly one variable in the next film. Mandatory in the daily
 analytics loop; our measured bottleneck is swipe-stop, not retention.
+
+## 12. Loa Vert / @artgrowthclub system (teardown 2026-12-16, 49 videos + 155-reel audit)
+- Retention by action (mandatory brief field): hero performs an unresolved physical task (push/carry/build/balance) parallel to the idea; object and idea resolve in the same final beat. No destruction bait.
+- Contrast-proof Frame 0: same premise, two outcomes, numbers visible muted <1s; counters ours/sourced/labelled only.
+- Search-question mining feeds ideas: 10-15 niche keywords -> exact viewer questions -> answer on-screen + caption.
+- Fingerprint lock: white figure, trait colour, red/orange glow, verdict + slogan recognisable without channel name.
+- One next step only: one choice question OR one keyword in pinned comment, matched to channel promise.
+- Portfolio discipline: ~1 in 5 hits 2x median is normal; sequel winners one-variable, kill/rework losers, reuse winning format not caption. No virality promises.
