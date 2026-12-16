@@ -60,12 +60,45 @@ A topic is chosen in this order, and the brief has to show the work:
 4. **Fits the lesson.** The keyword chooses the wording and the angle; it does not invent the lesson. If the demand points at a topic the channel has nothing true to say about, the topic is wrong, not the source.
 5. **Recorded in the brief.** The brief carries a `## Demand` block naming the keyword, the source id, the value, and the `read_at`. A brief whose topic has no Demand block is a draft, and nothing downstream starts from a draft.
 
+## Two questions, not one
+
+The pull answers two different questions, and this skill keeps them apart instead of blurring them into one ranking. Merged in from `skills/search-demand` on 16 Dec 2026, which asked the same two and was folded into this file.
+
+| question | asked at | what decides it |
+|---|---|---|
+| **Which episode is this?** | the brief, before the script | the in-niche terms, carried by a measured source, that the channel has something true to say about |
+| **Which words does the title lead with?** | the package, before the upload | a phrase from the same file, in the spelling the file measured, that the finished film actually pays off |
+
+They are not the same phrase and often should not be. A film about a seller losing a deal is about one thing; the phrase a viewer types to find it is usually another. Choosing the subject from demand and then titling it with the subject's own words is how a title ends up a sentence nobody searches for.
+
+Two rules follow, and they are the ones worth remembering:
+
+- **A phrase the film cannot pay off is the wrong phrase however high it ranks.** The title promises; the first frame has to start paying within a second. Picking `البيع على امازون` for a thirty-second film about closing on a time is a promise the film breaks immediately, and a broken promise costs more than a quiet topic.
+- **Keywords do not make a film get watched.** They raise the odds that the subject is one somebody wants, and name it in words people type. The opening second decides whether it travels: on this channel the stay rate was 69.3% on the one film the feed served against 2.9-29.2% on the rest, and average view duration was 0:13 on both the 2.8K film and the 92-view film. Both sentences belong in the brief together.
+
 ## How it enters the film
 
 - **Title:** uses the keyword **exactly as autocomplete spells it**. Autocomplete is the one place that shows the spelling people type, so "ازاي ابيع" and "إزاي أبيع" are not interchangeable; use the measured spelling, and if the title needs a different spelling, say why in the brief.
 - **Hook line:** the first line answers the question the keyword asks. If the keyword is "اعتراضات العملاء وكيفية الرد عليها", the hook is about one specific objection, not about sales in general.
 - **Caption:** the same phrase, kept inside the 42-character caption limit. If it does not fit, shorten it; do not swap it for a synonym nobody typed.
 - **Related queries** are the raw material for the second and third films on a topic: they are phrases Google says sit next to this one, so a series can be planned from one measured term instead of one guess per episode.
+
+## Check the title before the script is written
+
+```bash
+python3 skills/keyword-trends/check_title.py \
+  --demand signals/keywords/2026-12-16.json \
+  --title "اقناع العميل بالشراء؟ الرد اللي بيقفل البيعة"
+```
+
+It takes the leading words of the title, up to the first `؟`, `?`, `|`, `:` or dash, and answers three things: is that phrase in the demand file at all, does the file flag it as inside the niche, and is it spelled the way the file measured it. A PASS prints the matched keyword, its rank, its `rank_basis` and the `read_at` of the read behind it, so the brief cites the same row.
+
+- **`FAIL`: the leading words are not in the demand file.** The phrase is a guess. Pull with a seed in those words, or lead with a phrase the file measured; it prints the in-niche phrases the file does have.
+- **`FAIL`: outside the niche.** The file flagged the term off-niche. Demand for a different channel is not demand for this one. `--allow-off-niche` exists for the case where the brief says why.
+- **`spelling differs`.** A normalized match with a different spelling. Autocomplete is the only place that shows the spelling people type, so use the measured one or say in the brief why not.
+- **Exit 2** means the check could not run: no demand file, or nothing in it. A check that cannot run is not a pass.
+
+What it cannot do: prove the film delivers the phrase. That stays a written judgement in the brief, and no gate can see it.
 
 ## What this cannot measure, and what to do instead
 

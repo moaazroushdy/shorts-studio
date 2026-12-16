@@ -1722,15 +1722,34 @@
    "status": "mandatory",
    "file": "skills/keyword-trends/SKILL.md",
    "en": {
-    "what": "What people are actually typing on YouTube today, from four free sources, each labelled with what it measures and what it does not: Google autocomplete, Google Trends on the YouTube Search property, Google's daily trending feeds, and Studio Research. It picks the topic and the spelling of the title and hook, and it reports an unreadable source as not measured instead of estimating.",
+    "what": "What people are actually typing on YouTube today, from four free sources, each labelled with what it measures and what it does not: Google autocomplete, Google Trends on the YouTube Search property, Google's daily trending feeds, and Studio Research. It picks the topic and the spelling of the title and hook, keeps the topic question and the title question apart instead of blurring them into one ranking, and checks a proposed title against the file. It reports an unreadable source as not measured instead of estimating.",
     "inputs": "seeds.json and niche.json for the lane, a geo, and optionally a supplement file holding the reads made in the browser",
-    "outputs": "signals/keywords/<date>.json: ranked in-niche keywords, each with its source, value, rank_basis and read_at",
-    "when": "stage 1b, after the source film is measured and before the plan is written",
+    "outputs": "signals/keywords/<date>.json: ranked in-niche keywords, each with its source, value, rank_basis and read_at; and check_title.py, a PASS or FAIL on a proposed title against that file",
+    "when": "stage 1b, after the source film is measured and before the plan is written; and again at packaging, when the title is set",
     "not": "for absolute search volume, which no free source returns; for anything behind a paywall; or for choosing a topic the channel has nothing true to say about"
    },
    "ar": {
-    "what": "إيه اللي الناس بتكتبه فعلاً النهاردة على يوتيوب، من أربع مصادر مجانية، كل واحد مكتوب بيقيس إيه ومش بيقيس إيه: أوتوكومبليت جوجل، وترندز على خاصية YouTube Search، وقوائم الترند اليومية، وResearch في ستوديو. هو اللي يختار الموضوع وإملاء العنوان والهوك، وأي مصدر مش مقروء بيتكتب not_measured بدل ما يتقدّر.",
-    "when": "المرحلة 1b، بعد قياس الفيلم المرجعي وقبل كتابة الخطة"
+    "what": "إيه اللي الناس بتكتبه فعلاً النهاردة على يوتيوب، من أربع مصادر مجانية، كل واحد مكتوب بيقيس إيه ومش بيقيس إيه: أوتوكومبليت جوجل، وترندز على خاصية YouTube Search، وقوائم الترند اليومية، وResearch في ستوديو. هو اللي يختار الموضوع وإملاء العنوان والهوك، وبيفصل سؤال الموضوع عن سؤال العنوان بدل ما يخلطهم في ترتيب واحد، وبيفحص العنوان المقترح على الملف. وأي مصدر مش مقروء بيتكتب not_measured بدل ما يتقدّر.",
+    "when": "المرحلة 1b، بعد قياس الفيلم المرجعي وقبل كتابة الخطة؛ وبعدها وقت تحديد العنوان"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "keyword-trends-check",
+   "stage": "idea",
+   "kind": "script",
+   "status": "mandatory",
+   "file": "skills/keyword-trends/check_title.py",
+   "en": {
+    "what": "The title check: takes the leading words of a proposed title and proves they appear in the dated demand file, are flagged inside the niche, and are spelled the way the file measured them. A PASS prints the matched keyword with its rank, rank_basis and read_at, so the brief cites the same row.",
+    "inputs": "signals/keywords/<date>.json and a proposed title",
+    "outputs": "PASS or FAIL with the matched keyword and its evidence; exit 2 when the check cannot run",
+    "when": "at packaging, before the title is set, and before a script is written on a phrase nobody measured",
+    "not": "for proving the film delivers the phrase: that is a judgement in the brief and no gate can see it"
+   },
+   "ar": {
+    "what": "فحص العنوان: بياخد أول كلمات العنوان المقترح ويتأكد إنها موجودة في ملف الطلب بتاريخه، وإنها جوّه النيش، ومكتوبة بالإملاء اللي الملف قاسه. لو PASS بيطبع الكلمة وترتيبها وسبب الترتيب ووقت القراءة عشان الـbrief يستشهد بنفس السطر.",
+    "when": "وقت تحديد العنوان، وقبل ما يتكتب سكريبت على عبارة محدش قاسها"
    },
    "overlaps": []
   },
