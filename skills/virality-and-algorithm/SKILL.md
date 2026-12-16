@@ -32,3 +32,6 @@ No retention, completion or click-through number is available to us from outside
 - [measurement] Every number we quote names its metric and its read date, because a public view counts from the first frame since 24 Aug 2026 and is not comparable with anything counted before it (source: YouTube-blog, 19 Aug 2026)
 - [measurement] Loops do not count as engaged views, so nothing in a film is designed for replays: the only lever is the first seconds (source: YouTube-Help, read 11 Dec 2026)
 - [rhythm] No cut-cadence rule: a controlled experiment on a talking-head clip found higher pacing reduced completion and that the edge of disruptive cuts shrinks as their frequency rises, so pace is judged by the gate and the measured source, never by a slogan (source: Marketing-Trends-Congres, N=242)
+
+## Symptom→Cause→Fix metrics discipline (2026-12-16)
+Use `symptom-cause-fix-diagnostics` for post-publish reads: shown/CTR/stayed for Views, comments/1k engaged for Tension, likes/1k engaged for Relevance, saves/1k for Teach, shares-sends/1k reached for Feel Seen, follows/1k engaged + profile conversion for Identity, qualified actions for Buyers. Separate paid/organic/platform/format; below sample floor = INCONCLUSIVE-SAMPLE.
