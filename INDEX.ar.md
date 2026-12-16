@@ -20,7 +20,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | المرحلة | عدد المداخل |
 | --- | --- |
 | ابدأ من هنا | 7 |
-| ١. الفكرة والنص | 9 |
+| ١. الفكرة والنص | 10 |
 | ٢. الشكل | 10 |
 | ٣. الحركة | 2 |
 | ٤. البناء | 17 |
@@ -49,6 +49,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/studio-standard/SKILL.md`](skills/studio-standard/SKILL.md) | سقف البيت: الوضوح بكلامه، الخمس معايير C1-C5، العشر قواعد غير القابلة للتفاوض، وجدول الطاقم. وعلامات المصدر/الممارسة/الفرضية. |  | أول حاجة قبل أى مهارة تانية | **إلزامي** |
 | [`skills/story-and-hook/SKILL.md`](skills/story-and-hook/SKILL.md) | الكاتب والمخرج الأول: الفكرة فى سطر، الخطّاف فى أول ثانية، البيت شيت، وقواعد الكابشن. |  | قبل أى أصل | **إلزامي** |
 | [`skills/creative-script/SKILL.md`](skills/creative-script/SKILL.md) | منين جت الفكرة وإزاى تتقال: قانون المصدر (فيديو مسمى ومقاس، مفيش فكرة مخترعة) والسطر بالمصرى. |  | فيلم جديد ولسه مفيش فكرة | اختياري |
+| [`skills/search-demand/SKILL.md`](skills/search-demand/SKILL.md) | منين يجي الموضوع لما مفيش حد بيدور عليه: سحب بتاريخ من اقتراحات يوتيوب وجوجل وتريندز مصر، والجدول اللى الـbrief بيختار منه الموضوع، والعبارة اللى العنوان بيبدأ بيها، وفحص بيثبت إن كلام العنوان الأول اتقاس فعلاً. مجاني، بدون مفتاح. |  | قبل ما تتكتب فكرة الفيلم، وقبل ما يتحدد العنوان | **إلزامي** |
 | [`skills/scene-description/SKILL.md`](skills/scene-description/SKILL.md) | مواصفة اللقطة: JSON لكل لقطة بأرقام بالإطارات وإحداثيات، بتتكتب قبل كود البناء. |  | بعد الخطة وقبل الرندر | **إلزامي** |
 | [`skills/studio-standard/references/brand-context.md`](skills/studio-standard/references/brand-context.md) | البريف الدائم، ملك studio-standard: المسارين، سقفه بكلامه، اللى بيحتفظ بيه واللى عمره ما بياخده، والصوت. |  | قبل أى سطر أو أى فريم | **إلزامي** |
 | [`skills/creative-script/references/ar-ai-tells.md`](skills/creative-script/references/ar-ai-tells.md) | بلاك ليست علامات الذكاء الاصطناعى فى المصرى، ملك creative-script، والنسخة اللى البوابة بتقراها جوه نفس المجلد. |  | كل كابشن وعنوان وسطر على الشاشة | **إلزامي** |
@@ -175,6 +176,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | --- | --- | --- | --- |
 | `skills/studio-standard/SKILL.md` | workflows/studio-pipeline/GATES.md | كل واحد بيملك ليسته: studio-standard للسقف (C1-C5)، وGATES.md لللى بيتنفّذ (G0-G8) | كانوا بيتشاركوا حروف G، والـG4 كان يعنى الحرفة فى ملف وتدقيق الحركة فى التانى. studio-standard بقى بيرقّم معاييره C1-C5 وبيقولها، فالحرف بقى معناه واحد. |
 | `skills/creative-script/SKILL.md` | story-and-hook | creative-script للفكرة وصياغتها، وstory-and-hook للبنية والتوقيت | الاتنين بيوصفوا الفكرة فى سطر؛ creative-script شايلة قانون المصدر اللى الخطة والبوابة بيفرضوه، وstory-and-hook شايلة الإيقاع والبيتات. |
+| `skills/search-demand/SKILL.md` | creative-script | search-demand للطلب والعنوان، وcreative-script للفكرة وصياغتها | creative-script بتاخد الفكرة من فيديو مقاس، وده معناه إن فيلم نجح مش إن في ناس بتدور على الموضوع. search-demand النص التاني للقرار. |
 | `skills/camera-angles/SKILL.md` | skills/cinematography/SKILL.md | cinematography chooses the angle and the move; camera-angles reads the source's angle, writes it as numbers and holds the render to them | a shot can be well chosen and still be drawn from the wrong side, which is what happened to film10 for three runs |
 | `skills/frame-layout/SKILL.md` | skills/drawing-and-colour/SKILL.md | drawing-and-colour owns the faces and the mass; frame-layout owns where words sit and how big they get | type scale and body weight were being traded against each other with no rule to arbitrate |
 
