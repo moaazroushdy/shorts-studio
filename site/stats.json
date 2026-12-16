@@ -7,9 +7,9 @@
   "skills": 37,
   "version": "2026-12-13.2-shorts",
   "content_sha256": "f7f0885a7b0b27c1ec488171e8f7f35af4202e97fdca51d405c5f4e640ef05c5",
-  "file_sha256": "b160d6a0ee2b637fad7fb42fc6e1c5089dd7f3954cf5c71f9ad064c2effae558",
-  "inputs_sha256": "b59c731c3b8c86c185341ef5a21755ba1412bd548f71d4a478a6274c45b5cf10"
+  "file_sha256": "d3c6b76fb80d4822bb20a44b8042cf79e81b09c164cdc4d42b03c50c1e349d58",
+  "inputs_sha256": "411dfefff20802218dc598e16d0a8f0f506870a8ed0e1385654b97af0d2338c0"
  },
- "manifest_digest": "6dbc76d7f0ba422dfaa7b5cab569e602d6e4e4bcf5ba7148649443ecb1243dc2",
+ "manifest_digest": "67135869e0da645dc148bdbafd87b8918a6314b72dc47a4a137946705a1ec675",
  "gate": null
 }

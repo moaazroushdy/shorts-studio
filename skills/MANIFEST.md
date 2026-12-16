@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Path: `skills/<name>/SKILL.md`, relative to the repository root. This is the only copy of the skills.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-16 12:32 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-16 12:34 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `6dbc76d7f0ba422dfaa7b5cab569e602d6e4e4bcf5ba7148649443ecb1243dc2`**
+**Library digest: `67135869e0da645dc148bdbafd87b8918a6314b72dc47a4a137946705a1ec675`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 107 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -48,7 +48,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | render-pipeline | 1 | 94 | `da0db949324a` | 2026-12-16 12:30 | Build the film file: deterministic frames from a single timeline, Arabic-correct captions, audio mux, encode and delivery specs. Load it when writing  |
 | retention-by-action | 1 | 78 | `19a61399a86c` | 2026-12-16 12:30 | Retention-by-action viral system studied from Loa Vert @artgrowthclub (2026-12-16): an unresolved visible task carries attention while the idea is del |
 | scene-description | 1 | 85 | `b7df3fb36256` | 2026-12-16 12:30 | The shot spec. Write every shot so a renderer or another person can build it without guessing: what is on screen, where every figure and prop is, the  |
-| search-demand | 2 | 564 | `f8aac61d27fe` | 2026-12-16 12:32 | Choose the film's subject from what people in Egypt actually type into YouTube and Google, and choose the phrase the title leads with, from one dated  |
+| search-demand | 2 | 566 | `e951e8e8771a` | 2026-12-16 12:34 | Choose the film's subject from what people in Egypt actually type into YouTube and Google, and choose the phrase the title leads with, from one dated  |
 | shorts-stuck-diagnosis | 1 | 133 | `d2f34530653e` | 2026-12-16 12:30 | Diagnose YouTube Shorts stuck at ~1K / low views by metrics, not superstition. Seed-audience waves, VVSA (viewed vs swiped away / stayed to watch), re |
 | sound-and-music | 3 | 155 | `750c1ec4d25f` | 2026-12-16 12:30 | Design the sound of a film: the bed, the foley on every visible action, the silences, and the mix levels. Load it for every film with sound, and when  |
 | story-and-hook | 6 | 392 | `639acaf640a1` | 2026-12-16 12:30 | Write the idea, the hook, the beat sheet and the caption script for a short film, and rewrite a film that a viewer did not understand. Load it before  |
@@ -67,7 +67,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | build_rules.py | 158 | `ccdd941113c4a9963241ea607a621a4c9679511297579067f558ed6cc3ced37a` | 2026-12-16 12:30 |
 | build_manifest.py | 154 | `14d42e70d9e9662e09f646eb294e884fded0d3f97687402e6dbadd37ab44ef98` | 2026-12-16 12:30 |
 | gate_rules.src.json | 542 | `ad41089208ea1c2b4a314838b6b8f651b07121a772b93a0e6f0980ced74d902d` | 2026-12-16 12:30 |
-| rules.json | 2996 | `b160d6a0ee2b637fad7fb42fc6e1c5089dd7f3954cf5c71f9ad064c2effae558` | 2026-12-16 12:32 |
+| rules.json | 2996 | `d3c6b76fb80d4822bb20a44b8042cf79e81b09c164cdc4d42b03c50c1e349d58` | 2026-12-16 12:34 |
 
 ## Every file, with its hash
 
@@ -138,9 +138,9 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | references/README.md | 35 | 2308 | `ba4aea1b8bb1d1476717b1aa0f0321227ae34a9238714c785bdca65d1aae0f40` | 2026-12-16 12:30 |
 | render-pipeline/SKILL.md | 94 | 4229 | `da0db949324aa871fdea6f29385424b88e0c5f0574743883f71bcccb4ce3c30c` | 2026-12-16 12:30 |
 | retention-by-action/SKILL.md | 78 | 4197 | `19a61399a86c95ae0b87b08a62cd472a44e8b95433f21c03841ccec8bc9d126b` | 2026-12-16 12:30 |
-| rules.json | 2996 | 133708 | `b160d6a0ee2b637fad7fb42fc6e1c5089dd7f3954cf5c71f9ad064c2effae558` | 2026-12-16 12:32 |
+| rules.json | 2996 | 133708 | `d3c6b76fb80d4822bb20a44b8042cf79e81b09c164cdc4d42b03c50c1e349d58` | 2026-12-16 12:34 |
 | scene-description/SKILL.md | 85 | 6938 | `b7df3fb36256584e4cb80b9b78aec67d0a7f6cf27c5255f9501048c0f026e190` | 2026-12-16 12:30 |
-| search-demand/SKILL.md | 159 | 13115 | `f8aac61d27feca844903136b128d66a1bf499657ec0489f1b7e1172d7d352827` | 2026-12-16 12:32 |
+| search-demand/SKILL.md | 161 | 14274 | `e951e8e8771a19504b612dd93927131f9fd18be2dcda20b9cc25c8a2c3371752` | 2026-12-16 12:34 |
 | search-demand/pull_search_demand.py | 405 | 17209 | `ae31369ebd8544599ffae3b17669d150667baa82c872526cae224ca5cace8978` | 2026-12-16 12:32 |
 | shorts-stuck-diagnosis/SKILL.md | 133 | 8242 | `d2f34530653e8b746be718df33cee234d38726f8fbdc98829795279b39d6a506` | 2026-12-16 12:30 |
 | sound-and-music/SKILL.md | 71 | 5947 | `750c1ec4d25f80b28d4116da928c1341380c1098f2925816b89d1e6aab31be26` | 2026-12-16 12:30 |
