@@ -13,6 +13,7 @@ One idea, one line, one source. A film is built from a measured reference video:
 | # | stage | command | passes when |
 |---|---|---|---|
 | 1 | measure the source | `python3 build/deconstruct.py --mp4 <ref>.mp4 --id <id> --scaffold-spec build/specs/<film>.spec.json --film <film>` | `profiles/<id>.json` exists with `views`, `views_measured`, `length_s` |
+| 1b | pull today's demand | `python3 skills/keyword-trends/pull.py --seeds skills/keyword-trends/seeds.json --niche skills/keyword-trends/niche.json --geo EG --out signals/keywords/<date>.json` | the file exists, and every source in it is `measured` or carries the reason it is not |
 | 2 | plan | `python3 build/plan.py --film <film> --idea "..." --hook "..." --source-video <id> --source-views <n> --source-structure "..." --cite <skill>/L<n>,...` | `build/plans/<film>.plan.json` names a measured source and the rule ids it used |
 | 3 | author the spec | write `build/specs/<film>.spec.json` (see `skills/scene-description/SKILL.md`) | every shot has every number; nothing left to improvise |
 | 4 | check the spec | `python3 build/spec_check.py --spec build/specs/<film>.spec.json --profile profiles/<id>.json --script build/<film>.py` | 0 errors |
@@ -22,6 +23,8 @@ One idea, one line, one source. A film is built from a measured reference video:
 | 8 | score | `python3 build/score.py --profile profiles/<id>.json --film out/<film>.mp4 --captions <n> --payoff <s> --end-card-text "..."` | the scorecard, read out loud |
 | 9 | density | `python3 build/density_check.py` | edge density and palette at or above the source baseline; bright-run reported |
 | 10 | package | `skills/marketing-and-distribution/SKILL.md` | title, thumbnail frame, description, tags, each citing a teardown |
+
+**The demand file is the only evidence a title or a hook may stand on.** `--hook` uses a phrase that appears in `signals/keywords/<date>.json`, spelled as it appears there, and the plan says which source measured it. A phrase no source measured is refused at review; `skills/keyword-trends/SKILL.md` says what each source measures and what it cannot. Copy `seeds.example.json` and `niche.example.json` to `seeds.json` and `niche.json` and set them for the lane before the first run.
 
 A check that cannot run is not a pass. If a gate has no baseline or no input, it returns a refusal that says what it could not measure.
 
@@ -43,7 +46,6 @@ Thresholds are not copied here, because a copy drifts. The authority is `skills/
 | the bar | `skills/studio-standard/SKILL.md` |
 | idea, hook, beats, captions | `skills/story-and-hook/SKILL.md` |
 | where the premise comes from | `skills/creative-script/SKILL.md` |
-| the subject, and the phrase the title leads with | `skills/search-demand/SKILL.md` |
 | the shot spec | `skills/scene-description/SKILL.md` |
 | the frame, the cast, the set, the camera, the light | `skills/drawing-and-colour`, `character-design`, `production-design`, `cinematography`, `lighting`, `colour-and-grade` |
 | motion | `skills/movement-and-animation/SKILL.md` |

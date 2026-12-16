@@ -242,33 +242,6 @@
    ]
   },
   {
-   "id": "search-demand",
-   "stage": "idea",
-   "kind": "skill",
-   "status": "mandatory",
-   "file": "skills/search-demand/SKILL.md",
-   "en": {
-    "what": "Where the subject comes from when nobody is searching for it: a dated pull of YouTube autocomplete, Google autocomplete and Google Trends for Egypt, the ranking table the brief chooses a topic from, the phrase the title leads with, and a check that proves the title's leading words were actually measured. Free, no key, standard library only.",
-    "inputs": "8-15 seed phrases in the viewer's words, or an existing pull file",
-    "outputs": "build/search-demand/<film>-<date>.json, a ## Demand block in the plan, and a PASS/FAIL on the title phrase",
-    "when": "at step 2 beside creative-script before the idea line, and at step 10 before the title is set",
-    "not": "for the hook, the first frame or the story: it raises the odds the subject is wanted and names it in words people type, and it makes no film get watched"
-   },
-   "ar": {
-    "what": "منين يجي الموضوع لما مفيش حد بيدور عليه: سحب بتاريخ من اقتراحات يوتيوب وجوجل وتريندز مصر، والجدول اللى الـbrief بيختار منه الموضوع، والعبارة اللى العنوان بيبدأ بيها، وفحص بيثبت إن كلام العنوان الأول اتقاس فعلاً. مجاني، بدون مفتاح.",
-    "when": "قبل ما تتكتب فكرة الفيلم، وقبل ما يتحدد العنوان"
-   },
-   "overlaps": [
-    {
-     "with": "creative-script",
-     "winner": "search-demand owns the demand evidence and the title phrase, creative-script owns the premise and the wording",
-     "why": "creative-script takes the premise from a measured source video; that says a film worked, not that anybody is looking for this subject. search-demand is the second half of the same decision.",
-     "winner_ar": "search-demand للطلب والعنوان، وcreative-script للفكرة وصياغتها",
-     "why_ar": "creative-script بتاخد الفكرة من فيديو مقاس، وده معناه إن فيلم نجح مش إن في ناس بتدور على الموضوع. search-demand النص التاني للقرار."
-    }
-   ]
-  },
-  {
    "id": "scene-description",
    "stage": "idea",
    "kind": "skill",
@@ -1739,6 +1712,25 @@
    "ar": {
     "what": "طريقة الاستوديوهات الكبيرة بمصادرها، ونقط كواتس اللى المسار ده بيستخدمها، وإن الـ٢٢ قاعدة مش قواعد بيكسار الرسمية.",
     "when": "لما الفيلم يبان غلط فى البنية"
+   },
+   "overlaps": []
+  },
+  {
+   "id": "keyword-trends",
+   "stage": "idea",
+   "kind": "skill",
+   "status": "mandatory",
+   "file": "skills/keyword-trends/SKILL.md",
+   "en": {
+    "what": "What people are actually typing on YouTube today, from four free sources, each labelled with what it measures and what it does not: Google autocomplete, Google Trends on the YouTube Search property, Google's daily trending feeds, and Studio Research. It picks the topic and the spelling of the title and hook, and it reports an unreadable source as not measured instead of estimating.",
+    "inputs": "seeds.json and niche.json for the lane, a geo, and optionally a supplement file holding the reads made in the browser",
+    "outputs": "signals/keywords/<date>.json: ranked in-niche keywords, each with its source, value, rank_basis and read_at",
+    "when": "stage 1b, after the source film is measured and before the plan is written",
+    "not": "for absolute search volume, which no free source returns; for anything behind a paywall; or for choosing a topic the channel has nothing true to say about"
+   },
+   "ar": {
+    "what": "إيه اللي الناس بتكتبه فعلاً النهاردة على يوتيوب، من أربع مصادر مجانية، كل واحد مكتوب بيقيس إيه ومش بيقيس إيه: أوتوكومبليت جوجل، وترندز على خاصية YouTube Search، وقوائم الترند اليومية، وResearch في ستوديو. هو اللي يختار الموضوع وإملاء العنوان والهوك، وأي مصدر مش مقروء بيتكتب not_measured بدل ما يتقدّر.",
+    "when": "المرحلة 1b، بعد قياس الفيلم المرجعي وقبل كتابة الخطة"
    },
    "overlaps": []
   },
