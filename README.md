@@ -78,7 +78,7 @@ The live page, at [moaazroushdy.github.io/shorts-studio](https://moaazroushdy.gi
 | rules in the library | 254 |
 | thresholds a film has to clear | 59 |
 | lessons, each tied to the teardown that produced it | 195 |
-| skills | 53 |
+| skills | 56 |
 | library version | 2026-12-13.2-shorts |
 | library content digest | `0152ff400c3b` |
 | gate on `out/film7_en.mp4` | 35 of 45 checks passed, **REFUSED** |
