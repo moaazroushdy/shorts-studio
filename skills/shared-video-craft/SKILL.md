@@ -14,3 +14,20 @@
 - Ads: منتج بطل بمقياس طبيعي، امتثال، CTA واحد.
 - Documentary: مصادر/أرشيف مرخص، خط زمني، حقائق مستقلة.
 لا تخصص يخفض بوابة مشتركة.
+
+## Process-first opening (owner rule 2026-12-18)
+كل فيديو يبدأ بصناعة الحاجة والجهد والحالة الخام غير المكتملة عشان
+الناس تقدّر الشغل، والنتيجة المصقولة مكافأة في النهاية لا في Frame 0.
+التفاصيل والبوابة G7 في `retention-by-action`؛ الستيكمان: الشخصية
+وسط الجهد والشيء غير مكتمل، ومنتج/موقع/Closa: كواليس حقيقية أولًا.
+
+## Seed audience & waves (2026-12-18)
+أول جمهور يختاره يوتيوب يقرر التوسع: seed_viewer مكتوب قبل السكربت،
+تغليف يفهمه غريب صامت <1s، إشارات VVSA/engaged/APV/رضا بالمقام،
+وتدقيق تسميم seed شهريًا. السكيلز: youtube-seed-audience،
+wave-expansion-packaging، retention-satisfaction-signals،
+seed-poisoning-audit — إلزامية في كل ريبو فيديو بلا تخفيض بوابة.
+
+
+## Presentation Opening Gate (owner 2026-12-18)
+Mandatory `presentation-opening-video` skill before script/render: first 2 seconds, muted, stranger knows topic + stakes + open question (دخلة جامدة from legendary-presentations). No title/logo/agenda/definition first. Declaration + Gates G-OPEN-1..6; fail = rework opening.
