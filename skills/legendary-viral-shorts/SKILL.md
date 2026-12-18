@@ -310,3 +310,35 @@ analytics loop; our measured bottleneck is swipe-stop, not retention.
   (`beat-sync-editing`); dance films follow `anime-dance-route` (original
   character/music rights, clean loop). Persona, viral-probability, Arabic
   veto and all sections above remain mandatory, unlowered.
+
+## 14. Process-first opening (owner rule 2026-12-18)
+
+Start every film showing the making/process/effort so the viewer
+appreciates the work; the polished result is the end reward, never
+Frame 0. Full rule, lane translation, `process_opening` declaration
+and Gate G7 live in `retention-by-action` — mandatory beside section
+12. Hook template added: process/contrast ("6 hours to make this /
+the making got 35x the result" — numbers measured/sourced only).
+Stickman lane: character mid-effort with unfinished object in Frame 0,
+verdict withheld; creator/product/site lane: real raw making first.
+Declared exception only for a measured reference structure that opens
+end-state first. Evidence (b): Logan Forsyth examples 1.4M vs 620K
+and 6.6M vs 188K, not a controlled experiment — test process-first
+vs result-first on VVSA/APV/shares/saves.
+
+## 15. Seed audience & wave expansion (owner order 2026-12-18)
+YouTube tests each film on a seed audience likely to enjoy it, then
+expands in colder waves only if they stay, complete and are satisfied
+(a, Sherman/Beaupre). A strong film given to the wrong first hundred
+dies. Mandatory beside sections 12-14: `youtube-seed-audience`
+(seed_viewer declaration, S1-S5), `wave-expansion-packaging`
+(stranger/CCN test, W1-W5), `retention-satisfaction-signals`
+(VVSA→engaged→APV/curve→satisfaction per engaged view),
+`seed-poisoning-audit` (niche/language/length scatter, monthly).
+No fixed seed size or VVSA threshold is platform-published; judge vs
+channel median, sample floor, one variable. Packaging trio now also
+passes the stranger test: understood muted <1s by a new viewer.
+
+
+## Presentation Opening Gate (owner 2026-12-18)
+Mandatory `presentation-opening-video` skill before script/render: first 2 seconds, muted, stranger knows topic + stakes + open question (دخلة جامدة from legendary-presentations). No title/logo/agenda/definition first. Declaration + Gates G-OPEN-1..6; fail = rework opening.
