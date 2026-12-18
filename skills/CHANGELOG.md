@@ -1,3 +1,33 @@
+## 2026-12-18 (seed audience & wave expansion)
+
+**What changed.** Owner order: skill so YouTube picks first viewers who
+will watch to the end, then the next hundred. Four new skills:
+youtube-seed-audience (seed_viewer declaration S1-S5),
+wave-expansion-packaging (stranger/CCN W1-W5),
+retention-satisfaction-signals (VVSA/engaged/APV/satisfaction),
+seed-poisoning-audit (scatter/language/length, monthly). Wired into
+legendary-viral-shorts section 15, shared-video-craft and
+shorts-stuck-diagnosis; mirrors in custom-skills. Evidence: YouTube
+Help/Creator Insider Sherman 2023 + Beaupre 2026 (a), Hoyos/Kallaway/
+Galloway/MrBeast practitioner (b). No published seed size/threshold;
+judge vs channel median. No rule lowered; no gate code changed.
+
+## 2026-12-18 (process-first opening) - show the making first
+
+**What changed.** Owner order after the Logan Forsyth reel teardown:
+start videos showing the making/process/effort so people appreciate
+the work; polished result is the end reward, never Frame 0. Rule,
+lane translation (stickman character mid-effort/unfinished object vs
+real behind-the-scenes for creator/product/site), `process_opening`
+declaration and Gate G7 added to retention-by-action; wired into
+legendary-viral-shorts section 14, story-and-hook and
+shared-video-craft, with identical mirrors in custom-skills.
+Evidence labelled (b): process 1.4M vs result 620K, BTS 6.6M vs
+188K — practitioner examples, not a controlled experiment; test
+process-first vs result-first on VVSA/APV/shares/saves. Declared
+exception only for a measured reference structure opening end-state
+first. No existing rule lowered; no gate code changed in this entry.
+
 ## 2026-12-14 (emotional voice storytelling) - voice that feels the story
 
 **What changed.** User order: add a very important skill so the voice
@@ -57,128 +87,138 @@ gap. Plans must now cite at least one legendary-viral-shorts lesson
 (build/plan.py + gate.py). No existing rule lowered; older films
 refuse the new checks until re-planned, recorded not faked.
 
-## v1.1.13 (2026-12-13) - every rule now says where it came from
+## 2026-12-12 (MindFrame playbook) - case-study lessons into pipeline, skills and gate
 
-**The library carries evidence marks.** Ported from `Roushdy-Hegazy/animation-studio` (MIT, forked to
-`moaazroushdy/animation-studio` on 13 Dec), where every rule is marked `[مصدر]` a named source,
-`[ممارسة]` a working rule, or `[فرضية]` a guess, and the unproven claims are collected in one register.
-The rule is `skills/studio-standard/references/evidence-tags.md`, and `studio-standard` section 11 states
-it as house law: a rule with no mark is not ready, and a `[فرضية]` never becomes a gate threshold.
+**What changed.** A user-pasted case study of MindFrame Animation
+(@mindframeanim) was distilled into 28 compiled lessons across
+story-and-hook (7), shorts-playbook (6), marketing-and-distribution
+(3), frame-layout (2), sound-and-music (2), virality-and-algorithm
+(2), creative-script (2), depth-texture-3d (1), character-design (1),
+edit-and-rhythm (1) and video-deconstruction (1, plus a
+creator-playbook lens section), one lesson in the custom
+viral-thumbnails skill, and a new AGENT_PLAYBOOK.md section 5
+(packaging first, three-promises check before render, format
+rotation, precision cadence, funnel-not-orphans, trait roster).
+Evidence is labelled (b) creator-reported throughout: the case
+study's subscriber/view numbers are its claims, not our measurements,
+and no lesson presents them as verified.
 
-`build_rules.py` now writes an `evidence` mark on every rule in `rules.json` and prints the counts each
-build. This build: **144 [ممارسة], 1 [مصدر], 30 [غير مصنّف]** out of 175. The 126 teardown lessons are
-`[ممارسة]` by construction, because each one already names the film it was read off. The 49 authored
-thresholds were classified from their own stated reason, and the 30 that state no basis are marked
-untagged and listed at build rather than assumed to be proven. The only `[مصدر]` is
-`gate.min_text_contrast`, whose reason names WCAG AA.
+**Gate.** Four new checks, thresholds in gate_rules.src.json
+(gate.first_payoff_max_s 5.0, gate.first_payoff_max_pct 15.0,
+gate.caption_max_words 6, gate.frame1_text_max_s 0.5), all required
+in gate.py NEEDED so none can pass vacuously:
+- first payoff lands early - plan-declared first_payoff {t_s, what},
+  t_s <= max(5s, 15% of runtime); undeclared refuses.
+- captions are thoughts, not sentences - measured word count over the
+  caption schedule parsed from the build source.
+- closing comment-bait question declared - plan-declared
+  closing_question {where: verdict|description|pinned_comment, text}.
+- counters/labels live from frame 1 - measured first text in the
+  labels draw log when one exists, else plan-declared frame1; the
+  detail names which evidence decided.
+build/plan.py gained optional --first-payoff-s/--first-payoff-what,
+--closing-question/--closing-question-where and --frame1-counters so
+new films declare these at plan time.
 
-**A contradiction this found, and it is why the exercise was worth doing.**
-`skills/story-and-hook/SKILL.md` section 2 stated "about 1.7 seconds" to decide and "70%+ three-second
-retention is the reach threshold" as fact, while `skills/virality-and-algorithm/references/
-shorts-metrics.md` section 1 says those very bands are unverified and must not be quoted to him as fact.
-Both were in the library and both were being read. Section 2 now carries the mark `[فرضية]`, keeps the
-behaviour the numbers produce, and points at the new evidence file. `UNVERIFIED.md` at the repo root is
-the register: nine lines, each naming the file, the claim and what would settle it.
+**What did not move.** No existing threshold was lowered or removed.
+Every pre-existing plan lacks first_payoff and closing_question
+declarations, so every existing film newly refuses those two checks
+until its plan declares them - that is the honest state, recorded
+here rather than grandfathered. The case study's blood-drop stakes
+signal is rejected for this channel (stakes are physical cost plus
+the balance philosophy, not gore decoration), and its flat-black
+stage is reconciled with depth-texture-3d as a readability floor:
+depth serves the white-on-black silhouette or it comes out.
 
-**New skills and references.** `3d-to-ai-pipeline` (block-out before generation: ControlNet, IP-Adapter,
-LoRA, and a table of what actually runs on this machine). `virtue-staging` (a value as a contest between
-two countable behaviours, which answers `production-skills`' correct objection that a virtue premise is
-a poster). `story-and-hook/references/attention-evidence.md` and `pixar-and-disney-sources.md`,
-`virality-and-algorithm/references/emotion-and-sharing.md`, `movement-and-animation/references/acting.md`.
+**Why.** The lessons are the operating system behind the references
+this studio already replicates; leaving them in a pasted document
+would make them taste. Compiled into skills and gated where
+measurable, they bind the next film - starting with the cart film -
+the same way every other rule here binds.
 
-All of them were rewritten for this lane, not copied: the children's material (age bands, colour
-psychology for 3-6, participation beats, a two-voice minimum) stayed in the fork, because this lane makes
-silent films for adults. Each ported file ends with an Origin note saying what was dropped.
+## 2026-12-12 (thumbnail v2) - viral-thumbnail-design skill: priority order, contradictions resolved, elite workflow
 
-## 2026-12-12 - the still check asks the wrong question, and a check that a flicker can pass
+**What changed.** New skill `skills/viral-thumbnail-design/SKILL.md`, registered in
+`INDEX.json` (stage: after; overlaps marketing-and-distribution, image vs words split
+declared). Built from deep research plus the owner's playbook, then restructured after
+two external reviews: order of work up front (hook + Frame 0, title, custom thumbnail,
+beauty polish), a core 10 rules before the reference sections, one governing safe-zone
+definition (the pixel box; the center 4:5 window is an approximation, not identical),
+one headline-placement rule (phi-anchored; top-center is for lane labels/counters), the
+lane exception to the golden-ratio rule stated once, and element counting that treats
+lane labels/counters as a quiet data layer. VVSA >=70% is relabelled an internal
+target, not evidence. Added: minimum-sample rule for performance conclusions, niche
+variants (motivation vs sales psychology), competitor intelligence, audience
+psychology, a pre-production scoring rubric, and a lessons bloat guard. Every rule
+keeps its evidence label (a/b/c/internal target); Test & Compare stays long-form only,
+Shorts excluded. Seven teardown lessons compile as `viral-thumbnail-design/L1..L7`.
 
-**The story lane gets an actor measure.** A 70 s story film failed the still check at moving area
-0.0013 against a 0.005 floor while a body crossed the frame over eight seconds, the set swayed, and
-the film had three cuts and a full-frame payoff. The pixel share is the wrong question for a
-two-character scene: a body crossing the frame leaves most of the picture untouched.
+## 2026-12-12 (later) - the written-spec exemption: a missing source profile is named, not faked
 
-So the story lane now asks whether an ACTOR moved. `gate.actor_still_window()` reads the kinematics
-log - the joints we actually drew - and reports the longest stretch in which no joint moves more
-than `gate.still_actor_floor_px` (2 px between 0.2 s samples), compared to `gate.max_still_s` (3 s).
-No kinematics log is a miss, not a pass. The pixel rule is untouched for every other lane.
+**What changed.** `gate.py` gained `--exemption <doc>` (auto-found as `<mp4>.exemption.json`). A
+film whose reference is the owner's written spec instead of a measured video now runs a named
+exemption document instead of a profile nobody has. The document must state the reason, name the
+spec it derives from with a sha256, and may only cover the checks that are asked of a source
+profile (`EXEMPTIBLE`). Every covered check is **re-asked of the spec and measured on the encoded
+file**: runtime against the spec's duration, the panels counted off the frame (four lit faces,
+heights 296/296/296/296, pitch 408/408/408), each declared state change looked for in the pixels,
+the header read from the draw log, the payoff read as a luma jump in its own panel.
 
-**The audit that came with it, and it is the important half.** I measured what the pixel measures
-can and cannot be fooled by, on a static frame re-encoded with per-frame grain:
+**What did not move.** No threshold. No rule. The exempted checks print `EXEMPT-PASS`, the verdict
+reads `EXEMPTED (spec-derived, not a source-parity pass)`, and the gate exits **3**, so 0 still
+means "measured against a source and passed". A stale exemption (one naming a check the run did
+not produce), a spec edited after the exemption was written, and any attempt to exempt a check
+that can be measured off the file are all refusals.
 
-| grain (sigma) | longest still | moving area in that window | motion_energy |
-|---|---|---|---|
-| none | 9.97 s | - | 0.001 |
-| 8 | 5.97 s | 0.0000 | 0.040 |
-| 12 | 5.97 s | 0.0000 | 0.198 |
-| 20 | 5.97 s | 0.0004 | 0.672 |
+**Why.** The alternative was to invent a profile: a number nobody measured, compared against a
+film nobody shot. That is the exact failure this repo exists to refuse. The exemption keeps the
+question and swaps the authority, in writing, where a reviewer can check it.
 
-Two findings. **Grain cannot beat the still check** - the histogram threshold adapts, and even
-sigma 20 reads as still. But **high-contrast texture jitter does**, because the measure counts any
-pixel that changes far above the grain floor, wherever it is: a set that redraws its bricks every
-frame moves more pixels than an actor does. That is a false pass in EVERY lane, not just the story
-lane, and the actor measure is the answer wherever we own the joints. And **`motion_energy` is
-inflated by grain alone** (0.001 to 0.672 from noise with nothing moving), so any check that reads
-motion energy - the comparison lane's `motion_ok >= 0.30` branch among them - can be passed by a
-renderer that dithers. Recorded here rather than fixed tonight; the fix is to measure motion energy
-through the same histogram threshold as moving area, which is a change to measure.py and needs its
-own regression.
+**First user.** `build/tunnels1.py` (WHO REACHES THE DIAMONDS?), four equal stacked tunnel panels
+in one locked-off shot, 32.0 s, no source video: 31/31 checks, 6 of them spec-derived, verdict
+EXEMPTED, exit 3. Render cost on this machine: 960 frames at 1080x1920 from Pillow plus the numpy
+mix in 72 s including the mix, the gate in 19 s.
 
-## 2026-12-12 - source parity is a comparison-lane check, not a law
+## 2026-12-12 - plan.md integrated, diff-first: two new skills, two new rules, twelve engine methods
 
-`spec_check.py` held every film to its source's runtime, cut count, panel layout, payoff position
-and end card. That is the shape of COPYING a source, which is what the comparison lane claims and
-only what it claims. A story film names a source for its idea structure - that is what
-build/plan.py's --source-structure is - and holding it to a source's 30 cuts would be the gate
-demanding the film copy a shape it never claimed. The story lane's first spec was refused for
-"hard cuts parity: spec=0 vs source=30".
+**What changed.** The `plan.md` bundle was diffed file by file against the tree
+and only what is genuinely better went in. Everything else was rejected with
+the reason (see the integration report, not this file).
 
-The parity block now runs only in the comparison lane. In any other lane it prints one `n/a` line
-naming the lane and why, and the profile is emptied so every parity check below (each guarded on
-its own key) skips. Not applied is printed, never counted as a pass - a check that does not apply
-and a check that cannot run are different things, and both are different from a pass.
-
-Verified: the story spec at 70 s no longer fails a parity check; film10's comparison spec still
-passes all six (length, cuts, panels, payoff, end card, end-card start), unchanged.
-
-## 2026-12-12 - the story lane is a lane everywhere, and a baseline can be measured
-
-Two faults that would have stopped the story lane dead, both fixed and both tested.
-
-**1. The lane existed in the gate and nowhere else.** `build/spec_check.py` still refused any lane
-but push or comparison ("'story' is not a lane"), so the new length band was unreachable: the
-pre-render contract refused the film before the gate ever read it. The lanes and their bands now
-come from one record, `gate.length_s_by_lane` (push 15-60, comparison 10-60, story 60-120, default
-15-60), which both spec_check and gate.py read. And an UNLISTED lane is now an error rather than a
-silent push film: spec_check names the known lanes and fails, gate.py adds a failing check, and
-`--lane documentary` is refused by argparse. The old fallback ran a film through the push lane's
-checks and its 15-60 s band for reasons that had nothing to do with the film.
-
-**2. A source with no baseline could not be evaluated at all.** `evaluate.py` refuses a film whose
-source has no entry in `workflows/studio-pipeline/source-measures.json`, and those three entries
-were hand-written from captured frames with no command that produced them - so any film copying a
-source nobody had studied had ten unmeasurable axes. `build/source_baseline.py` now measures the
-entry from the source's own file at three timestamps (figure_weight, edge_density, palette_bins,
-using the definitions the file already carries) and writes it with `--write`. Measured on the
-source's own frames, never on a screenshot cropped to fit a page.
-
-## 2026-12-12 - the story lane gets its own length band
-
-**The rule.** `gate.length_s_by_lane` = {"default": [15, 60], "story": [60, 120]}. The length check
-reads the band that belongs to the film's lane instead of one number for everything; a lane with no
-entry falls back to `default`. `gate.length_s` (15-60) is unchanged and still the band every other
-lane is held to.
-
-**Why.** The 15-60 band is a distribution rule for one-idea films, and its reason stands. It is
-wrong in both directions for a story lane: a one-idea film padded past a minute is a padded film,
-and a story with a turn and an arithmetic cannot land in fifteen seconds without the opposite
-padding. The owner's floor for the story lane is his own words - not less than a minute - and the
-two-minute ceiling is so the film stays a Short.
-
-**Proved both ways.** `tests/test_length_band.py` pins the bands and the refusals: 70 s story
-passes, 60 s and 120 s pass (inclusive), 40 s and 59.9 s story fail, 121 s fails, a 70 s comparison
-film still fails, a 40 s one still passes, and an unset lane uses the default band without
-inheriting the story one. Ten cases, all passing. A rule with only a passing fixture is a rule
-nobody has proved refuses anything.
+- **New skills:** `voice-and-captions-sync` (edge-tts voiceover + word-timed
+  RTL captions, 1.08x ceiling) and `audio-synthesis-foley` (deterministic
+  NumPy beds + foley, no external assets). Both registered in `INDEX.json`.
+  Two wrong paths in the plan's voice skill were fixed
+  (`skills/studio-standard/references/brand-context.md`,
+  `skills/creative-script/references/ar-ai-tells.md`); the foley lesson's
+  view count was corrected to the measured 36,485,928.
+- **New rules (49 total):** `gate.max_gravel_radius_px` 6.0 px and
+  `gate.max_vo_speed_ratio` 1.08x. Nothing else in the gate moved: the plan's
+  `gate.length_s` 12 s would have loosened the 15 s push floor, and its file
+  lacked 24 thresholds the tree already enforces.
+- **New engine methods in `build/studio.py`:** the 10 five-layer
+  depth-texture-3d primitives (`sky_gradient` … `rolling_wheel`) plus
+  facing-aware `character_25d` and `lerp_pt`. The plan's `character_25d`
+  needs `capsule(body_col, rim_col)`, which the tree's capsule lacked, so
+  `capsule`/`shoe` gained those two optional parameters (defaults `None`,
+  so existing films render byte-identically). Smoke-tested: all 12 methods
+  run, old `mannequin`/`morph_stone` paths unchanged.
+- **New tools:** `build/voice.py` (edge-tts, 1.08x cap enforced in code) and
+  `build/synth_audio.py` (seeded, deterministic — identical sha256 across
+  runs). Two bugs found while verifying: `voice.py --help` crashed on a bare
+  `%` in its help text (fixed with `%%`), and its temp-MP3 path could reuse
+  the output path for a non-`.wav` out (fixed).
+- **Rejected, with reasons:** plan's `spec_check.py` (flat 12 s floor, looser
+  cuts ±2 and payoff ±5.0, conditional lamp dim — the tree's lane-aware
+  version is stricter); plan's `motion_qa.py` (would reintroduce the tuple
+  crash and drop the travel-gated roll + no-slip test; its squat/pull knee
+  modes are used by no film); plan's `gate_rules.src.json` as a whole;
+  plan's `film9.py`/`film9.spec.json`/profile (older, contradicted by the
+  tree's measured profile: hard cuts 2 vs 0, views 233,974 vs 345,169,
+  payoff 75% vs 80%); plan's `depth-texture-3d` (2 lessons, wrong views
+  32,910 vs 323,054), `youtube-shorts-2026` and `video-deconstruct-architect`
+  (both duplicate tree skills that already hold the same content, better
+  sourced).
 
 ## 2026-12-12 - the thin figure, the scoreboard, and a check that was measuring the wrong ground
 
@@ -441,3 +481,19 @@ byte-identical.
 
 **One guard.** The gate raised a TypeError instead of returning a verdict when it was run without
 `--source` and the Arabic-tell list existed. It now fails that check.
+
+## v1.1.13
+
+- **New lane: `skills/2d-documentary`.** The 16:9 stick-figure documentary: five steps, seven gates,
+  the script DNA, 2D cut-out characters inside real Three.js sets, the floating camera and the
+  approved angle list, the staging clearances, the effects budgets, the delivery QA. Split into four
+  references by concern. Two of its systems are marked in the skill as written but not yet tuned on a
+  finished video: the environmental effects system and the Fast pace toolkit.
+- **New engine: `engine/2d-documentary/`.** Remotion plus `@remotion/three`, one set, one rig, one
+  beat, and a stage-clearance calculator that checks every character's distance to a wall and to its
+  neighbours by calculation rather than by eye. It renders a 6 s proof beat; it does not gate a film.
+- The vertical lane is unchanged: this adds a lane beside it, and nothing in the gate moved.
+
+
+## Presentation Opening Gate (owner 2026-12-18)
+Mandatory `presentation-opening-video` skill before script/render: first 2 seconds, muted, stranger knows topic + stakes + open question (دخلة جامدة from legendary-presentations). No title/logo/agenda/definition first. Declaration + Gates G-OPEN-1..6; fail = rework opening.
