@@ -313,3 +313,25 @@ Skill: `skills/closa-animation-only/SKILL.md` — user order: ALL Closa Studio v
 
 ## Closa Layers & Character Motion (2026-12-17)
 Skill: `skills/closa-layers-character-motion/SKILL.md` — layered scenes (background/mid/character-rig/foreground-FX/text), parallax, rigged beat-synced character movement, professional drawing standard, Closa gold/black fingerprint leads, storytelling skills (roblox-story-system, animated-story-studio, viral-stickman-shorts, emotional-voice) employed per directing stage. Gate: layers+parallax+rig+beat-sync required.
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill Climbing — every stage + final whole
+
+Core: [skills/bounded-hill-climbing/SKILL.md](skills/bounded-hill-climbing/SKILL.md). This repo uses bounded
+candidate tournaments at every meaningful stage and again on the final whole:
+diverse candidates → frozen objective + hard gates → cheap screening → diverse
+beam/Pareto → one-lever refinement → keep only measured improvement above noise →
+ledger → final-whole climb. Micro budget = 3 candidates/beam 2/1+1 rounds.
+Standard = 5–8 screened to beam 3, max 2 refinement rounds/stage + max 3 final
+rounds. Deep only by explicit owner order. Stop on target, 2 no-keep rounds,
+marginal gain/noise, evaluator disagreement, or cap — never very long loops.
+
+- **Domain:** video
+- **Stage map:** Stage 0 Viral Front Gate → idea → seed/persona → packaging → hook/script → storyboard/art → voice → edit/transition → final whole → publish/measure
+- **Every existing skill** carries a skill-specific Bounded Hill-Climb Contract.
+- **Ledger:** `docs/hill-climb-ledger.md`.
+
+**Stage 0 Viral Front Gate is mandatory before script/render:** seed viewer/persona,
+demand evidence, one promise, packaging candidates, presentation/process opening,
+hook, retention architecture, share/save/comment triggers, emotion arc, and
+calibrated score/gate. No production before pass or logged owner override.
