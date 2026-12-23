@@ -1,0 +1,226 @@
+{
+ "canvas": [
+  1080,
+  1920
+ ],
+ "captions": [
+  {
+   "t0": 0.2,
+   "t1": 2.2,
+   "text_ar": "",
+   "text_en": "THEY CLAPPED FOR HIM."
+  },
+  {
+   "t0": 2.4,
+   "t1": 3.9,
+   "text_ar": "",
+   "text_en": "NOBODY SAW THE WORK."
+  },
+  {
+   "t0": 4.0,
+   "t1": 5.6,
+   "text_ar": "",
+   "text_en": "LIGHTS OFF. CROWD GONE."
+  },
+  {
+   "t0": 5.8,
+   "t1": 7.4,
+   "text_ar": "",
+   "text_en": "HE KEPT WORKING ALONE."
+  },
+  {
+   "t0": 7.6,
+   "t1": 9.4,
+   "text_ar": "",
+   "text_en": "DAY AFTER UNSEEN DAY."
+  },
+  {
+   "t0": 9.6,
+   "t1": 11.4,
+   "text_ar": "",
+   "text_en": "ROOTS GREW IN DARKNESS."
+  },
+  {
+   "t0": 11.6,
+   "t1": 13.4,
+   "text_ar": "",
+   "text_en": "NO APPLAUSE. JUST PROGRESS."
+  },
+  {
+   "t0": 13.6,
+   "t1": 15.4,
+   "text_ar": "",
+   "text_en": "THE SPROUT BROKE THROUGH."
+  },
+  {
+   "t0": 15.6,
+   "t1": 17.6,
+   "text_ar": "",
+   "text_en": "CLOSER THAN HE THOUGHT."
+  },
+  {
+   "t0": 17.8,
+   "t1": 19.8,
+   "text_ar": "",
+   "text_en": "THE TREE KEPT RISING."
+  },
+  {
+   "t0": 20.0,
+   "t1": 22.0,
+   "text_ar": "",
+   "text_en": "HIS TURN CAME QUIETLY."
+  },
+  {
+   "t0": 22.2,
+   "t1": 24.2,
+   "text_ar": "",
+   "text_en": "SAME STAGE. NEW LIGHT."
+  },
+  {
+   "t0": 24.4,
+   "t1": 26.4,
+   "text_ar": "",
+   "text_en": "NOW THEY CLAPPED LOUDER."
+  },
+  {
+   "t0": 26.6,
+   "t1": 28.6,
+   "text_ar": "",
+   "text_en": "UNSEEN WORK BECAME VISIBLE."
+  },
+  {
+   "t0": 30.6,
+   "t1": 31.9,
+   "text_ar": "",
+   "text_en": "WHO IS WORKING UNSEEN?"
+  }
+ ],
+ "counter": {
+  "end_s": 22.2,
+  "from": 0,
+  "present": true,
+  "to": 365,
+  "unit": "UNSEEN DAYS",
+  "visible_from_s": 0.0
+ },
+ "details_law": {
+  "environmental_pressure": "Split stage: right side applause and spotlights for the SEEN star, left side a dark brick wall where the UNSEEN worker lifts a stone under one small lamp while UNSEEN DAYS ticks and APPLAUSE falls to 0",
+  "final_image": "Hero standing in new light on the same stage, arms open, louder applause, full tree with roots underground, UNSEEN DAYS 365 counter, YOU ARE CLOSER. verdict",
+  "micro_actions": "Star basks in applause while hero lifts a stone in darkness, lights die and crowd vanishes at 4.0s, hero keeps lifting alone, roots spread underground, sprout breaks through, tree rises, hero walks quietly onto the same stage and applause returns louder",
+  "motif": "Split stage vs dark wall, SEEN/UNSEEN labels, UNSEEN DAYS 0-365 counter, APPLAUSE LOUD/0/LOUDER sub-counter, stone lifting, underground roots, sprout and tree, spotlights, clapping audience silhouettes"
+ },
+ "duration_s": 34.0,
+ "end_card": {
+  "blur_dim": true,
+  "present": true,
+  "start_s": 32.0,
+  "text_ar": "",
+  "text_en": "Unseen called itself worthless. / THE SMART WAY IS THE EASY WAY. / SUBSCRIBE LIKE REMEMBER"
+ },
+ "film": "film_closer",
+ "fps": 30,
+ "hard_cuts": 0,
+ "lane": "push",
+ "motion_carriers": [
+  {
+   "carrier": "Applause stage vs dark stone-lifting grind, UNSEEN DAYS ticking, lights off crowd gone at 4.0s",
+   "panel": "main",
+   "t0": 0.0,
+   "t1": 7.6
+  },
+  {
+   "carrier": "Hero keeps lifting alone, roots spread underground in darkness, beat drop",
+   "panel": "main",
+   "t0": 5.8,
+   "t1": 15.6
+  },
+  {
+   "carrier": "Sprout breaks through, tree rises, counter nears 365",
+   "panel": "main",
+   "t0": 13.6,
+   "t1": 20.0
+  },
+  {
+   "carrier": "Hero walks to same stage, new light, louder applause, verdict typewriter",
+   "panel": "main",
+   "t0": 20.0,
+   "t1": 32.0
+  }
+ ],
+ "panels": {
+  "count": 1,
+  "layout": "single",
+  "panel_y": [
+   [
+    240,
+    1640
+   ]
+  ],
+  "regions": [
+   "main"
+  ],
+  "seam_y": []
+ },
+ "rolling_props": [],
+ "sound_cues": [
+  {
+   "kind": "opening_foley",
+   "note": "synth pulse bed, UNSEEN/SEEN labels and UNSEEN DAYS counter live, clapping",
+   "t": 0.2
+  },
+  {
+   "kind": "lights_thud",
+   "note": "LIGHTS OFF. CROWD GONE. first payoff, beat drop",
+   "t": 4.0
+  },
+  {
+   "kind": "roots_thud",
+   "note": "ROOTS GREW IN DARKNESS. reveal beat drop",
+   "t": 9.6
+  },
+  {
+   "kind": "sprout_chime",
+   "note": "THE SPROUT BROKE THROUGH.",
+   "t": 13.6
+  },
+  {
+   "kind": "closer_chime",
+   "note": "CLOSER THAN HE THOUGHT.",
+   "t": 15.6
+  },
+  {
+   "kind": "stage_chime",
+   "note": "SAME STAGE. NEW LIGHT.",
+   "t": 22.2
+  },
+  {
+   "kind": "applause_chime",
+   "note": "NOW THEY CLAPPED LOUDER.",
+   "t": 24.4
+  },
+  {
+   "kind": "wisdom_ding",
+   "note": "Unseen called itself worthless.",
+   "t": 32.15
+  }
+ ],
+ "source_video": {
+  "id": "rSerD33eDTQ",
+  "structure": "what people see (stage success/applause) vs unseen work behind it (roots/dark training); consistent unseen worker wins; 32s story plus 2s user-ordered end sequence = 34s; source motion not locally measured, no profile",
+  "views": 10940328
+ },
+ "verdict": {
+  "end_s": 32.0,
+  "lamp_dimmed": true,
+  "second_line_s": 30.6,
+  "start_s": 29.6,
+  "text_ar": [
+   "",
+   ""
+  ],
+  "text_en": [
+   "YOU ARE CLOSER.",
+   "WHO IS WORKING UNSEEN?"
+  ]
+ }
+}

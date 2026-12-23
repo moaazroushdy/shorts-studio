@@ -1,0 +1,47 @@
+{
+ "film": "film_brick",
+ "spec_path": "build/specs/film_brick.spec.json",
+ "spec_sha256": "9a10dcb95e474b51843ccd3bea217eb4a7d8709d56c38f4ae3cb9643a01966b1",
+ "script_path": "build/film_brick.py",
+ "script_sha256": "fd668283d4033ba6f6ed2e26ba66b6b7b9e73b2cb7fc7e33e29fec8d8aca70b2",
+ "profile_sha256": null,
+ "passed": true,
+ "checks": [
+  {
+   "check": "duration in 15..60s (push lane)",
+   "pass": true,
+   "detail": "34.0s"
+  },
+  {
+   "check": "canvas 1080x1920",
+   "pass": true,
+   "detail": "[1080, 1920]"
+  },
+  {
+   "check": "Details Law & Final Image Rule",
+   "pass": true,
+   "detail": "all 4 concrete visual anchors present"
+  },
+  {
+   "check": "per-panel continuous motion carriers",
+   "pass": true,
+   "detail": "100% coverage across ['main'] for 0..32.0s"
+  },
+  {
+   "check": "counter visible at t=0",
+   "pass": true,
+   "detail": "visible_from_s=0.0"
+  },
+  {
+   "check": "post-counter reaction carriers",
+   "pass": true,
+   "detail": "all panels carry motion across 22.2..32.0s"
+  },
+  {
+   "check": "script syntax & studio API signatures",
+   "pass": true,
+   "detail": "film_brick.py AST & kwargs clean"
+  }
+ ],
+ "checked_at": "2026-12-23 06:04:20"
+}

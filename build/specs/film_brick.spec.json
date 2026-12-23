@@ -1,0 +1,231 @@
+{
+ "canvas": [
+  1080,
+  1920
+ ],
+ "captions": [
+  {
+   "t0": 0.2,
+   "t1": 2.2,
+   "text_ar": "",
+   "text_en": "ONE BRICK A DAY."
+  },
+  {
+   "t0": 2.4,
+   "t1": 3.9,
+   "text_ar": "",
+   "text_en": "HE DUMPED A HUNDRED."
+  },
+  {
+   "t0": 4.0,
+   "t1": 5.6,
+   "text_ar": "",
+   "text_en": "HIS PILE COLLAPSED."
+  },
+  {
+   "t0": 5.8,
+   "t1": 7.4,
+   "text_ar": "",
+   "text_en": "SMALL LOOKED USELESS."
+  },
+  {
+   "t0": 7.6,
+   "t1": 9.4,
+   "text_ar": "",
+   "text_en": "HE PLACED ONE MORE."
+  },
+  {
+   "t0": 9.6,
+   "t1": 11.4,
+   "text_ar": "",
+   "text_en": "DAY 30. A WALL."
+  },
+  {
+   "t0": 11.6,
+   "t1": 13.4,
+   "text_ar": "",
+   "text_en": "INTENSITY QUIT AGAIN."
+  },
+  {
+   "t0": 13.6,
+   "t1": 15.4,
+   "text_ar": "",
+   "text_en": "ONE BRICK. EVERY DAY."
+  },
+  {
+   "t0": 15.6,
+   "t1": 17.6,
+   "text_ar": "",
+   "text_en": "DAY 100. A TOWER."
+  },
+  {
+   "t0": 17.8,
+   "t1": 19.8,
+   "text_ar": "",
+   "text_en": "RAIN TESTED BOTH."
+  },
+  {
+   "t0": 20.0,
+   "t1": 22.0,
+   "text_ar": "",
+   "text_en": "THE TOWER STOOD."
+  },
+  {
+   "t0": 22.2,
+   "t1": 24.2,
+   "text_ar": "",
+   "text_en": "DAY 365. A CASTLE."
+  },
+  {
+   "t0": 24.4,
+   "t1": 26.4,
+   "text_ar": "",
+   "text_en": "NOT FAST. JUST STEADY."
+  },
+  {
+   "t0": 26.6,
+   "t1": 28.6,
+   "text_ar": "",
+   "text_en": "BRICK BY BRICK WINS."
+  },
+  {
+   "t0": 30.6,
+   "t1": 31.9,
+   "text_ar": "",
+   "text_en": "WHAT IS YOUR ONE BRICK?"
+  }
+ ],
+ "counter": {
+  "end_s": 22.2,
+  "from": 1,
+  "present": true,
+  "to": 365,
+  "unit": "BRICKS",
+  "visible_from_s": 0.0
+ },
+ "details_law": {
+  "environmental_pressure": "One building yard split by a centre line: STEADY places one brick a day under a live BRICKS counter while INTENSE dumps a hundred at once; rain tests both structures before the castle reveal",
+  "final_image": "STEADY arms open before a glowing orange-lit castle with flags at DAY 365, collapsed grey pile at right, BRICKS 365 counter, SMALL STEPS BUILD CASTLES. verdict",
+  "micro_actions": "STEADY kneels placing one glowing brick, INTENSE tips a wheelbarrow of a hundred bricks whose pile collapses at 4.0s, STEADY keeps placing as wall then tower then castle grow at DAY 30/100/365, rain melts the pile while the tower stands, flags pop and STEADY celebrates",
+  "motif": "One glowing orange brick, BRICKS 1 vs 100 counter climbing to 365, wheelbarrow dump, collapsed grey pile, growing wall/tower/castle with flags, rain test, sunrise halo"
+ },
+ "duration_s": 34.0,
+ "end_card": {
+  "blur_dim": true,
+  "present": true,
+  "start_s": 32.0,
+  "text_ar": "",
+  "text_en": "Small called itself useless. / THE SMART WAY IS THE EASY WAY. / SUBSCRIBE LIKE REMEMBER"
+ },
+ "film": "film_brick",
+ "fps": 30,
+ "hard_cuts": 0,
+ "lane": "push",
+ "motion_carriers": [
+  {
+   "carrier": "STEADY places one brick, INTENSE dumps wheelbarrow, pile collapses at 4.0s, counter live",
+   "panel": "main",
+   "t0": 0.0,
+   "t1": 7.6
+  },
+  {
+   "carrier": "Wall grows to DAY 30, INTENSE quits, bricks keep landing one by one",
+   "panel": "main",
+   "t0": 5.8,
+   "t1": 15.6
+  },
+  {
+   "carrier": "Tower at DAY 100, rain tests both, pile melts, tower stands, beat drop",
+   "panel": "main",
+   "t0": 13.6,
+   "t1": 22.2
+  },
+  {
+   "carrier": "Castle completes DAY 365 flags pop, celebration, verdict typewriter",
+   "panel": "main",
+   "t0": 20.0,
+   "t1": 32.0
+  }
+ ],
+ "panels": {
+  "count": 1,
+  "layout": "single",
+  "panel_y": [
+   [
+    240,
+    1640
+   ]
+  ],
+  "regions": [
+   "main"
+  ],
+  "seam_y": []
+ },
+ "rolling_props": [],
+ "sound_cues": [
+  {
+   "kind": "opening_foley",
+   "note": "synth pulse bed, labels and BRICKS counter live, brick tap",
+   "t": 0.2
+  },
+  {
+   "kind": "collapse_thud",
+   "note": "HIS PILE COLLAPSED. first payoff, beat drop",
+   "t": 4.0
+  },
+  {
+   "kind": "brick_ding",
+   "note": "HE PLACED ONE MORE.",
+   "t": 7.6
+  },
+  {
+   "kind": "wall_ding",
+   "note": "DAY 30. A WALL.",
+   "t": 9.6
+  },
+  {
+   "kind": "tower_chime",
+   "note": "DAY 100. A TOWER. beat drop",
+   "t": 15.6
+  },
+  {
+   "kind": "rain_foley",
+   "note": "RAIN TESTED BOTH.",
+   "t": 17.8
+  },
+  {
+   "kind": "castle_chime",
+   "note": "DAY 365. A CASTLE. full payoff drop",
+   "t": 22.2
+  },
+  {
+   "kind": "verdict_ding",
+   "note": "BRICK BY BRICK WINS.",
+   "t": 26.6
+  },
+  {
+   "kind": "wisdom_ding",
+   "note": "Small called itself useless.",
+   "t": 32.15
+  }
+ ],
+ "source_video": {
+  "id": "5RgOjkGGWVU",
+  "structure": "small repeated bricks accumulate toward a castle; steady consistency wins vs intensity dumping and collapsing; people-pleaser/boundary beat skipped (overlaps queued film); 32s story plus 2s user-ordered end sequence = 34s; source motion not locally measured, no profile",
+  "views": 10942212
+ },
+ "verdict": {
+  "end_s": 32.0,
+  "lamp_dimmed": true,
+  "second_line_s": 30.6,
+  "start_s": 29.6,
+  "text_ar": [
+   "",
+   ""
+  ],
+  "text_en": [
+   "SMALL STEPS BUILD CASTLES.",
+   "WHAT IS YOUR ONE BRICK?"
+  ]
+ }
+}

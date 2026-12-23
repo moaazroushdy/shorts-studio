@@ -1,0 +1,302 @@
+{
+ "film": "film_closer",
+ "source_video": {
+  "id": "rSerD33eDTQ",
+  "views": "10940328",
+  "structure": "what people see (stage success/applause) vs unseen work behind it (roots/dark training); consistent unseen worker wins; 32s story plus 2s user-ordered end sequence = 34s; source motion not locally measured, no profile",
+  "in_our_teardowns": true
+ },
+ "what_is_ours": "original split-stage unseen-work animation and synthesized audio, EN only, UNSEEN DAYS 0-365 / APPLAUSE LOUD-0-LOUDER counters, roots-and-tree motif, balance-philosophy wisdom end sequence with slogan and CTA",
+ "idea": "They clap for the seen star while nobody sees the worker lifting in darkness; roots grow unseen, a tree rises, and his turn on the same stage earns louder applause",
+ "hook": "THEY CLAPPED FOR HIM. caption plus UNSEEN and SEEN labels and UNSEEN DAYS + APPLAUSE counters live at frame 1, split stage applause vs dark stone-lifting grind",
+ "cited": [
+  "story-and-hook/L38",
+  "story-and-hook/L39",
+  "story-and-hook/L40",
+  "story-and-hook/L42",
+  "video-deconstruction/L1",
+  "edit-and-rhythm/L16",
+  "movement-and-animation/L1",
+  "depth-texture-3d/L1",
+  "virality-and-algorithm/L4",
+  "sound-and-music/L1",
+  "audio-synthesis-foley/L1",
+  "shorts-playbook/L4",
+  "legendary-viral-shorts/L1",
+  "legendary-viral-shorts/L3",
+  "emotional-voice-storytelling/L1",
+  "emotional-voice-storytelling/L2",
+  "viral-thumbnail-design/L1",
+  "attention-and-curiosity/L1"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L38",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "One-sentence packaging: if frame 1 cannot be explained in one sentence it is too complex - pitch-black stage, white figures, one-word trait labels over each character, one shared obstacle, and counters already ticking from frame 1, with the title stating the same contest in the same words.",
+   "source": "MindFrame-case-study",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "id": "story-and-hook/L39",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Compressed retention: 0-1s is immediate delivery with counters moving and no intro or title card, the first payoff or dropout lands by about 5s so the viewer is rewarded before the swipe decision, and the mid-video twist at the time jump carries a music beat drop on the turning point.",
+   "source": "MindFrame-case-study",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "id": "story-and-hook/L40",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Readable beats over noise: pace in 2-3s beats, internal thoughts of 2-6 words with one word in red for emotional contrast, and chapter markers (DAY 1, DAY 30, DAY 100, DAY 365) so a muted viewer always knows where in the arc they are.",
+   "source": "MindFrame-case-study",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "id": "story-and-hook/L42",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "One-second gamification: the contest must be legible fast enough that the viewer picks a side in the first second and stays to verify their own prediction; a premise that needs explaining has already lost the swipe.",
+   "source": "MindFrame-case-study",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "id": "video-deconstruction/L1",
+   "skill": "video-deconstruction",
+   "discipline": "deconstruct",
+   "text": "A reference analysis is not done until its telemetry lands in artifacts: profile JSON, spec JSON, and plan rule IDs. A number that lives only in prose is not a calibration and the next film cannot be gated against it.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "depth-texture-3d/L1",
+   "skill": "depth-texture-3d",
+   "discipline": "depth",
+   "text": "Five depth layers at 1080x1920 \u2014 sky, far, mid, action, foreground \u2014 each 15% or more apart in grayscale value, foreground darkest and 180px below the feet line, never covering action.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "virality-and-algorithm/L4",
+   "skill": "virality-and-algorithm",
+   "discipline": "virality",
+   "text": "Counter comparison with visible physical transformation and zero cuts holds muted strangers across borders, delivering payoff at 80-86% before blurring into the end card.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "sound-and-music/L1",
+   "skill": "sound-and-music",
+   "discipline": "sound",
+   "text": "Maintain consistent bed energy under pacing, carving space before payoff transitions rather than letting competing tracks clash.",
+   "source": "AgsHs9AnKvk",
+   "views": "36M views"
+  },
+  {
+   "id": "audio-synthesis-foley/L1",
+   "skill": "audio-synthesis-foley",
+   "discipline": "sound",
+   "text": "Sync rhythmic musical pulse and contact foley directly to picture beats while ducking before payoff transitions, normalizing final output to -14 LUFS without clipping.",
+   "source": "AgsHs9AnKvk",
+   "views": "36485928 views"
+  },
+  {
+   "id": "shorts-playbook/L4",
+   "skill": "shorts-playbook",
+   "discipline": "story-and-hook",
+   "text": "Frame 1 carries three triggers at once: a visual pattern interrupt, an in-media-res curiosity gap, and a 3-5 word safe-zone caption at 5th-grade reading level; no preamble, no greeting, no title card.",
+   "source": "shorts-playbook",
+   "views": "2026-12-11"
+  },
+  {
+   "id": "legendary-viral-shorts/L1",
+   "skill": "legendary-viral-shorts",
+   "discipline": "hook",
+   "text": "Hook is audience moment plus tension readable in under a second, and specific beats clever: a number, a name, a place or a time outperforms a polished slogan",
+   "source": "ads-legendary",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "legendary-viral-shorts/L3",
+   "skill": "legendary-viral-shorts",
+   "discipline": "packaging",
+   "text": "Title, thumbnail hook and Frame 0 are one package with zero duplication: three surfaces carrying one idea, each saying what the others do not",
+   "source": "ads-legendary",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "emotional-voice-storytelling/L1",
+   "skill": "emotional-voice-storytelling",
+   "discipline": "voice",
+   "text": "Cold-open emotion already moving beats neutral setup: first line carries fear/hope at intensity 6+ with the question audible, never a greeting",
+   "source": "emotional-voice-storytelling",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "emotional-voice-storytelling/L2",
+   "skill": "emotional-voice-storytelling",
+   "discipline": "voice",
+   "text": "One peak only: arc intensities rise to a single maximum at the payoff and the final line drops into afterglow register, so memory keeps peak plus end",
+   "source": "emotional-voice-storytelling",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "viral-thumbnail-design/L1",
+   "skill": "viral-thumbnail-design",
+   "discipline": "thumbnail",
+   "text": "Keep thumbnails to three focal elements or fewer with clear negative space and readable shapes at 168px mobile width, spending ~30% of production time on ideation and packaging before rendering.",
+   "source": "ipxkqTZj6P8",
+   "views": "55M views"
+  },
+  {
+   "id": "attention-and-curiosity/L1",
+   "skill": "attention-and-curiosity",
+   "discipline": "attention",
+   "text": "Curiosity is a deprivation state from a perceived information gap, so Frame 0 must make the contest legible and withhold only the answer, never the question",
+   "source": "Loewenstein-1994",
+   "views": "Psychological Bulletin 116-1"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "b3fd074a60b24fdfd171574fdb56098d0db5379149f203001587637941446e43",
+  "rules_file_sha256": "9d36f6fe584e93c665b432da7f44b99d0a626909c427237c70cb32502cc8d855",
+  "version": "2026-12-12.1",
+  "inputs_sha256": "1bc1a2c2e53d1df3018fc0ba0ca93ec6260b434b0f3467fb5ba55695b4fa82f1",
+  "rule_count": 390
+ },
+ "created_at": "2026-12-23 08:27:00",
+ "first_payoff": {
+  "t_s": 4.0,
+  "what": "lights off, crowd gone, applause falls to 0 while unseen worker keeps lifting: LIGHTS OFF. CROWD GONE., beat drop"
+ },
+ "closing_question": {
+  "where": "pinned_comment",
+  "text": "Who is working unseen right now?"
+ },
+ "frame1": {
+  "counters_from_frame1": true
+ },
+ "legendary": {
+  "hook": {
+   "t_s": 0.2,
+   "text": "THEY CLAPPED FOR HIM. caption plus UNSEEN and SEEN labels and UNSEEN DAYS + APPLAUSE counters live at frame 1, split stage applause vs dark stone-lifting grind",
+   "mechanism": "story"
+  },
+  "curiosity_gap": {
+   "question": "Will the work nobody sees ever arrive?",
+   "withheld": "roots growing in darkness, sprout, tree, his turn on the same stage with louder applause"
+  },
+  "packaging": {
+   "title": "They Saw The Applause, Not The Work.",
+   "thumbnail_hook": "STILL UNSEEN?!",
+   "frame0": "split frame: unseen worker lifting stone in dark left, seen star in spotlights with clapping audience right, UNSEEN/SEEN labels, UNSEEN DAYS 0 + APPLAUSE: LOUD counters top"
+  },
+  "cta_offer": {
+   "cta": "SUBSCRIBE LIKE REMEMBER",
+   "offer": "the next trait-versus-trait Short on this channel"
+  },
+  "competitor": {
+   "reference": "rSerD33eDTQ Simply Animated You're Closer Than You Think 10,940,328 views verified 2026-12-14, source 0:49",
+   "mechanism": "what people see (stage applause) vs unseen work behind it (roots/dark training); consistent unseen worker wins",
+   "gap": "visible UNSEEN DAYS 0-365 counter, applause LOUD/0/LOUDER state, roots-and-tree motif, balance wisdom end sequence, original synth audio"
+  }
+ },
+ "voice": {
+  "lane": "silent",
+  "emotion_arc": [
+   {
+    "emotion": "panic",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "crushed",
+    "intensity": 6.0
+   },
+   {
+    "emotion": "alarm",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "relief",
+    "intensity": 9.0
+   },
+   {
+    "emotion": "hope",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "warmth",
+    "intensity": 10.0
+   },
+   {
+    "emotion": "afterglow",
+    "intensity": 6.0
+   }
+  ],
+  "sheet": "build/plans/film_closer.script.txt",
+  "peak": {
+   "emotion": "warmth",
+   "t_s": 24.4
+  }
+ },
+ "stage0_1_2_3": {
+  "stage0_channel_promise": "@EverydayMindanimation balance philosophy: dignity neither crushed nor inflated; wisdom line + THE SMART WAY IS THE EASY WAY. + SUBSCRIBE/LIKE/REMEMBER",
+  "stage1_demand_keyword_outlier": "keyword-outlier-recommendations: proven outlier demand evidence = source rSerD33eDTQ Simply Animated You're Closer Than You Think 10,940,328 views verified 2026-12-14 (10.9M), source 0:49; keywords: closer than you think / unseen work / nobody saw the work / roots grow in darkness; imitate proven story, original animation/sound/title, no source assets",
+  "stage2_persona_seed": "seed viewer: anyone working unseen with no applause who feels invisible and behind; pain words: nobody sees my work, I am still unseen; share recipient: a friend grinding quietly; swipe trigger: slow setup, so split applause-vs-dark-grind + counters are live frame 1",
+  "stage3_packaging": "title They Saw The Applause, Not The Work. (36 chars) + thumbnail hook STILL UNSEEN?! (2 tokens, zero title duplication) + Frame 0 split stage applause vs dark stone-lifting with UNSEEN DAYS counter; one promise, stranger silent test <1s"
+ },
+ "hook_declaration": {
+  "skill": "hook-taxonomy-mandatory",
+  "types": [
+   "most-exciting-scene cold open",
+   "split-contrast",
+   "anticipation",
+   "identity question"
+  ],
+  "source_scene": "stage applause at peak vs dark unseen grind beside it, outcome withheld",
+  "frame0_visual": "unseen worker lifting stone in dark left, seen star in spotlights right with clapping audience, labels UNSEEN / SEEN, UNSEEN DAYS 0 + APPLAUSE: LOUD counters live",
+  "onscreen_text_0_4_words": "THEY CLAPPED FOR HIM.",
+  "first_line": "THEY CLAPPED FOR HIM. / NOBODY SAW THE WORK.",
+  "first_sound": "synth pulse bed + step/clap foley at 0.2s",
+  "open_question": "Will the work nobody sees ever arrive?",
+  "stakes": "years of invisible work versus one moment of applause; his dignity while unseen",
+  "partial_payoff_at": "4.0s LIGHTS OFF. CROWD GONE. (applause to 0, he keeps working)",
+  "rehook_at": "9.6s ROOTS GREW IN DARKNESS. / 20.0s HIS TURN CAME QUIETLY.",
+  "full_payoff_at": "22.2s SAME STAGE. NEW LIGHT. + 24.4s NOW THEY CLAPPED LOUDER. + verdict 29.6s YOU ARE CLOSER."
+ },
+ "skills_used": [
+  "studio",
+  "viral-video-system PIPELINE Stage 0/1/2/3",
+  "keyword-outlier-recommendations",
+  "hook-taxonomy-mandatory",
+  "captions-artistry",
+  "viral-thumbnails",
+  "legendary-viral-shorts",
+  "attention-and-curiosity",
+  "shorts-playbook"
+ ],
+ "details": {
+  "environmental_pressure": "Split stage: right side applause and spotlights for the SEEN star, left side a dark brick wall where the UNSEEN worker lifts a stone under one small lamp while UNSEEN DAYS ticks and APPLAUSE falls to 0",
+  "micro_action": "Star basks in applause while hero lifts a stone in darkness, lights die and crowd vanishes at 4.0s, hero keeps lifting alone, roots spread underground, sprout breaks through, tree rises, hero walks quietly onto the same stage and applause returns louder",
+  "motif": "Split stage vs dark wall, SEEN/UNSEEN labels, UNSEEN DAYS 0-365 counter, APPLAUSE LOUD/0/LOUDER sub-counter, stone lifting, underground roots, sprout and tree, spotlights, clapping audience silhouettes"
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "film": "film_achieve",
+ "source_video": {
+  "id": "Pn-oMm4Eit0",
+  "views": "10970708",
+  "structure": "Trust that you can achieve it (Simply Animated, 10970708 views verified 2026-12-14, 0:31); ONLY Planner vs Procrastinator LATER boxes vignette built, bar and roots vignettes skipped; planner checks small steps while procrastinator stacks later boxes until wall threatens him, then one opened box = one step today; 32s story plus 2s user-ordered end sequence = 34s; source motion not locally measured, no profile",
+  "in_our_teardowns": false
+ },
+ "what_is_ours": "original planner-vs-procrastinator LATER-wall animation and synthesized audio, EN only, LATER vs DONE counters, balance-philosophy wisdom end sequence with slogan and CTA",
+ "idea": "A procrastinator says later until LATER boxes tower and lean over him, while a planner quietly checks one small box at a time; opening one box reveals one step and later loses its power",
+ "hook": "HE SAID LATER AGAIN. caption plus PLANNER and PROCRASTINATOR labels and LATER 5 vs DONE 1 counters live at frame 1, LATER box wall towering and leaning over the crouched procrastinator",
+ "cited": [
+  "story-and-hook/L38",
+  "story-and-hook/L39",
+  "story-and-hook/L40",
+  "story-and-hook/L42",
+  "video-deconstruction/L1",
+  "edit-and-rhythm/L16",
+  "movement-and-animation/L1",
+  "depth-texture-3d/L1",
+  "virality-and-algorithm/L4",
+  "sound-and-music/L1",
+  "audio-synthesis-foley/L1",
+  "shorts-playbook/L4",
+  "legendary-viral-shorts/L1",
+  "legendary-viral-shorts/L3",
+  "emotional-voice-storytelling/L1",
+  "emotional-voice-storytelling/L2",
+  "viral-thumbnail-design/L1",
+  "attention-and-curiosity/L1"
+ ],
+ "cited_rules": [
+  {
+   "id": "story-and-hook/L38",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "One-sentence packaging: if frame 1 cannot be explained in one sentence it is too complex - pitch-black stage, white figures, one-word trait labels over each character, one shared obstacle, and counters already ticking from frame 1, with the title stating the same contest in the same words.",
+   "source": "MindFrame-case-study",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "id": "story-and-hook/L39",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Compressed retention: 0-1s is immediate delivery with counters moving and no intro or title card, the first payoff or dropout lands by about 5s so the viewer is rewarded before the swipe decision, and the mid-video twist at the time jump carries a music beat drop on the turning point.",
+   "source": "MindFrame-case-study",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "id": "story-and-hook/L40",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "Readable beats over noise: pace in 2-3s beats, internal thoughts of 2-6 words with one word in red for emotional contrast, and chapter markers (DAY 1, DAY 30, DAY 100, DAY 365) so a muted viewer always knows where in the arc they are.",
+   "source": "MindFrame-case-study",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "id": "story-and-hook/L42",
+   "skill": "story-and-hook",
+   "discipline": "script",
+   "text": "One-second gamification: the contest must be legible fast enough that the viewer picks a side in the first second and stays to verify their own prediction; a premise that needs explaining has already lost the swipe.",
+   "source": "MindFrame-case-study",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "id": "video-deconstruction/L1",
+   "skill": "video-deconstruction",
+   "discipline": "deconstruct",
+   "text": "A reference analysis is not done until its telemetry lands in artifacts: profile JSON, spec JSON, and plan rule IDs. A number that lives only in prose is not a calibration and the next film cannot be gated against it.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "discipline": "edit",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "source": "jpj3u8o8pv0",
+   "views": "13911048 views"
+  },
+  {
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "discipline": "motion",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "source": "EmFCKBm33CU",
+   "views": "32910 views"
+  },
+  {
+   "id": "depth-texture-3d/L1",
+   "skill": "depth-texture-3d",
+   "discipline": "depth",
+   "text": "Five depth layers at 1080x1920 \u2014 sky, far, mid, action, foreground \u2014 each 15% or more apart in grayscale value, foreground darkest and 180px below the feet line, never covering action.",
+   "source": "EmFCKBm33CU",
+   "views": "323054 views"
+  },
+  {
+   "id": "virality-and-algorithm/L4",
+   "skill": "virality-and-algorithm",
+   "discipline": "virality",
+   "text": "Counter comparison with visible physical transformation and zero cuts holds muted strangers across borders, delivering payoff at 80-86% before blurring into the end card.",
+   "source": "jpj3u8o8pv0",
+   "views": "13932201 views"
+  },
+  {
+   "id": "sound-and-music/L1",
+   "skill": "sound-and-music",
+   "discipline": "sound",
+   "text": "Maintain consistent bed energy under pacing, carving space before payoff transitions rather than letting competing tracks clash.",
+   "source": "AgsHs9AnKvk",
+   "views": "36M views"
+  },
+  {
+   "id": "audio-synthesis-foley/L1",
+   "skill": "audio-synthesis-foley",
+   "discipline": "sound",
+   "text": "Sync rhythmic musical pulse and contact foley directly to picture beats while ducking before payoff transitions, normalizing final output to -14 LUFS without clipping.",
+   "source": "AgsHs9AnKvk",
+   "views": "36485928 views"
+  },
+  {
+   "id": "shorts-playbook/L4",
+   "skill": "shorts-playbook",
+   "discipline": "story-and-hook",
+   "text": "Frame 1 carries three triggers at once: a visual pattern interrupt, an in-media-res curiosity gap, and a 3-5 word safe-zone caption at 5th-grade reading level; no preamble, no greeting, no title card.",
+   "source": "shorts-playbook",
+   "views": "2026-12-11"
+  },
+  {
+   "id": "legendary-viral-shorts/L1",
+   "skill": "legendary-viral-shorts",
+   "discipline": "hook",
+   "text": "Hook is audience moment plus tension readable in under a second, and specific beats clever: a number, a name, a place or a time outperforms a polished slogan",
+   "source": "ads-legendary",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "legendary-viral-shorts/L3",
+   "skill": "legendary-viral-shorts",
+   "discipline": "packaging",
+   "text": "Title, thumbnail hook and Frame 0 are one package with zero duplication: three surfaces carrying one idea, each saying what the others do not",
+   "source": "ads-legendary",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "emotional-voice-storytelling/L1",
+   "skill": "emotional-voice-storytelling",
+   "discipline": "voice",
+   "text": "Cold-open emotion already moving beats neutral setup: first line carries fear/hope at intensity 6+ with the question audible, never a greeting",
+   "source": "emotional-voice-storytelling",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "emotional-voice-storytelling/L2",
+   "skill": "emotional-voice-storytelling",
+   "discipline": "voice",
+   "text": "One peak only: arc intensities rise to a single maximum at the payoff and the final line drops into afterglow register, so memory keeps peak plus end",
+   "source": "emotional-voice-storytelling",
+   "views": "practitioner consensus b"
+  },
+  {
+   "id": "viral-thumbnail-design/L1",
+   "skill": "viral-thumbnail-design",
+   "discipline": "thumbnail",
+   "text": "Keep thumbnails to three focal elements or fewer with clear negative space and readable shapes at 168px mobile width, spending ~30% of production time on ideation and packaging before rendering.",
+   "source": "ipxkqTZj6P8",
+   "views": "55M views"
+  },
+  {
+   "id": "attention-and-curiosity/L1",
+   "skill": "attention-and-curiosity",
+   "discipline": "attention",
+   "text": "Curiosity is a deprivation state from a perceived information gap, so Frame 0 must make the contest legible and withhold only the answer, never the question",
+   "source": "Loewenstein-1994",
+   "views": "Psychological Bulletin 116-1"
+  }
+ ],
+ "library": {
+  "path": "skills/rules.json",
+  "rules_sha256": "b3fd074a60b24fdfd171574fdb56098d0db5379149f203001587637941446e43",
+  "rules_file_sha256": "9d36f6fe584e93c665b432da7f44b99d0a626909c427237c70cb32502cc8d855",
+  "version": "2026-12-12.1",
+  "inputs_sha256": "1bc1a2c2e53d1df3018fc0ba0ca93ec6260b434b0f3467fb5ba55695b4fa82f1",
+  "rule_count": 390
+ },
+ "created_at": "2026-12-23 08:00:00",
+ "first_payoff": {
+  "t_s": 4.0,
+  "what": "one more LATER box falls onto the leaning wall: ONE MORE FELL TODAY., LATER counter climbs, beat drop"
+ },
+ "closing_question": {
+  "where": "pinned_comment",
+  "text": "What are you delaying?"
+ },
+ "frame1": {
+  "counters_from_frame1": true
+ },
+ "legendary": {
+  "hook": {
+   "t_s": 0.2,
+   "text": "HE SAID LATER AGAIN. caption plus PLANNER and PROCRASTINATOR labels and LATER 5 vs DONE 1 counters live at frame 1, LATER wall towering and leaning over crouched procrastinator",
+   "mechanism": "pain"
+  },
+  "curiosity_gap": {
+   "question": "Will the LATER wall crush him?",
+   "withheld": "whether he opens one box and takes one step today"
+  },
+  "packaging": {
+   "title": "He Kept Delaying. The Boxes Grew Tall.",
+   "thumbnail_hook": "CRUSHED BY LATER?!",
+   "frame0": "LATER box wall towering and leaning over crouched procrastinator right, planner left with DONE stack, PLANNER / PROCRASTINATOR labels, LATER 5 vs DONE 1 counters top"
+  },
+  "cta_offer": {
+   "cta": "SUBSCRIBE LIKE REMEMBER",
+   "offer": "the next trait-versus-trait Short on this channel"
+  },
+  "competitor": {
+   "reference": "Pn-oMm4Eit0 Simply Animated Trust that you can achieve it 10,970,708 views verified 2026-12-14, source 0:31",
+   "mechanism": "planner vs procrastinator: small checked steps beat a growing wall of later boxes; trust you can achieve it",
+   "gap": "visible LATER vs DONE counters flipping as wall shrinks, opened-box light, balance wisdom end sequence, original synth audio; ONLY this vignette, bar/roots skipped"
+  }
+ },
+ "voice": {
+  "lane": "silent",
+  "emotion_arc": [
+   {
+    "emotion": "panic",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "crushed",
+    "intensity": 6.0
+   },
+   {
+    "emotion": "alarm",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "relief",
+    "intensity": 9.0
+   },
+   {
+    "emotion": "hope",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "warmth",
+    "intensity": 10.0
+   },
+   {
+    "emotion": "afterglow",
+    "intensity": 6.0
+   }
+  ],
+  "sheet": "build/plans/film_achieve.script.txt",
+  "peak": {
+   "emotion": "warmth",
+   "t_s": 22.2
+  }
+ },
+ "stage0_1_2_3": {
+  "stage0_channel_promise": "@EverydayMindanimation balance philosophy: dignity neither crushed nor inflated; wisdom line + THE SMART WAY IS THE EASY WAY. + SUBSCRIBE/LIKE/REMEMBER",
+  "stage1_demand_keyword_outlier": "keyword-outlier-recommendations: proven outlier demand evidence = source Pn-oMm4Eit0 Simply Animated Trust that you can achieve it 10,970,708 views verified 2026-12-14 (11.0M), source 0:31; keywords: procrastination / planner vs procrastinator / stop saying later / you can achieve it; imitate proven story, original animation/sound/title, no source assets",
+  "stage2_persona_seed": "seed viewer: anyone with a growing pile of delayed tasks calling avoidance rest; pain words: I will do it later, I am behind; share recipient: a friend who keeps delaying; swipe trigger: slow setup, so towering leaning LATER wall + counters are live frame 1",
+  "stage3_packaging": "title He Kept Delaying. The Boxes Grew Tall. (38 chars) + thumbnail hook CRUSHED BY LATER?! (3 tokens, zero title duplication) + Frame 0 leaning LATER wall over crouched procrastinator with LATER 5 vs DONE 1 counter; one promise, stranger silent test <1s"
+ },
+ "hook_declaration": {
+  "skill": "hook-taxonomy-mandatory",
+  "types": [
+   "most-exciting-scene cold open",
+   "danger",
+   "anticipation",
+   "fake-out rest",
+   "identity question"
+  ],
+  "source_scene": "LATER box wall already towering and leaning over the crouched procrastinator at peak threat, outcome withheld; planner calm left",
+  "frame0_visual": "leaning wall of red LATER boxes right over crouched procrastinator, planner left with small DONE stack, labels PLANNER / PROCRASTINATOR, LATER 5 vs DONE 1 counters live",
+  "onscreen_text_0_4_words": "HE SAID LATER AGAIN.",
+  "first_line": "HE SAID LATER AGAIN. / THE BOXES KEPT GROWING.",
+  "first_sound": "synth pulse bed + box creak foley at 0.2s",
+  "open_question": "Will the LATER wall crush him, or will he open one box?",
+  "stakes": "every delayed task stacked into a wall that can crush his dignity; rest that is really avoidance",
+  "partial_payoff_at": "4.0s ONE MORE FELL TODAY. (box falls, wall grows, beat drop)",
+  "rehook_at": "9.6s ONE BOX. ONE CHECK. / 15.6s THE WALL STARTED LEANING. / 17.8s THEN HE OPENED ONE.",
+  "full_payoff_at": "22.2s HE TOOK IT TODAY. + 26.6s YOU CAN ACHIEVE IT. + verdict 29.6s LATER IS NOT REST."
+ },
+ "skills_used": [
+  "studio",
+  "viral-video-system PIPELINE Stage 0/1/2/3",
+  "keyword-outlier-recommendations",
+  "hook-taxonomy-mandatory",
+  "captions-artistry",
+  "viral-thumbnails",
+  "legendary-viral-shorts",
+  "attention-and-curiosity",
+  "shorts-playbook"
+ ],
+ "details": {
+  "environmental_pressure": "One dark stage split in two: left a planner with a small DONE stack and checklist, right a procrastinator crouched under a towering leaning wall of LATER boxes that grows every day he delays; the wall itself is the clock and the threat",
+  "micro_action": "Procrastinator crouches under leaning LATER wall, another box falls at 4.0s, he hugs his knees calling it rest; planner steps to his stack and checks one small box at a time; wall leans harder, procrastinator pushes back, opens one box, light spills out, he takes one step and the box flips to DONE; wall shrinks",
+  "motif": "Towering leaning wall of red-labelled LATER boxes vs small orange-checked DONE stack, LATER vs DONE live counters, checklist board, opened box with warm light, sunrise halo"
+ }
+}

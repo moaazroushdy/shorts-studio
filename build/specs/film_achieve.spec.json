@@ -1,0 +1,231 @@
+{
+ "canvas": [
+  1080,
+  1920
+ ],
+ "captions": [
+  {
+   "t0": 0.2,
+   "t1": 2.2,
+   "text_ar": "",
+   "text_en": "HE SAID LATER AGAIN."
+  },
+  {
+   "t0": 2.4,
+   "t1": 3.9,
+   "text_ar": "",
+   "text_en": "THE BOXES KEPT GROWING."
+  },
+  {
+   "t0": 4.0,
+   "t1": 5.6,
+   "text_ar": "",
+   "text_en": "ONE MORE FELL TODAY."
+  },
+  {
+   "t0": 5.8,
+   "t1": 7.4,
+   "text_ar": "",
+   "text_en": "REST FELT LIKE SAFETY."
+  },
+  {
+   "t0": 7.6,
+   "t1": 9.4,
+   "text_ar": "",
+   "text_en": "THE PLANNER STARTED SMALL."
+  },
+  {
+   "t0": 9.6,
+   "t1": 11.4,
+   "text_ar": "",
+   "text_en": "ONE BOX. ONE CHECK."
+  },
+  {
+   "t0": 11.6,
+   "t1": 13.4,
+   "text_ar": "",
+   "text_en": "HE DID NOT WAIT."
+  },
+  {
+   "t0": 13.6,
+   "t1": 15.4,
+   "text_ar": "",
+   "text_en": "DONE BEAT PERFECT PLANS."
+  },
+  {
+   "t0": 15.6,
+   "t1": 17.6,
+   "text_ar": "",
+   "text_en": "THE WALL STARTED LEANING."
+  },
+  {
+   "t0": 17.8,
+   "t1": 19.8,
+   "text_ar": "",
+   "text_en": "THEN HE OPENED ONE."
+  },
+  {
+   "t0": 20.0,
+   "t1": 22.0,
+   "text_ar": "",
+   "text_en": "INSIDE WAS ONE STEP."
+  },
+  {
+   "t0": 22.2,
+   "t1": 24.2,
+   "text_ar": "",
+   "text_en": "HE TOOK IT TODAY."
+  },
+  {
+   "t0": 24.4,
+   "t1": 26.4,
+   "text_ar": "",
+   "text_en": "LATER LOST ITS POWER."
+  },
+  {
+   "t0": 26.6,
+   "t1": 28.6,
+   "text_ar": "",
+   "text_en": "YOU CAN ACHIEVE IT."
+  },
+  {
+   "t0": 30.6,
+   "t1": 31.9,
+   "text_ar": "",
+   "text_en": "WHAT ARE YOU DELAYING?"
+  }
+ ],
+ "counter": {
+  "end_s": 22.2,
+  "from": 5,
+  "present": true,
+  "to": 4,
+  "unit": "LATER BOXES",
+  "visible_from_s": 0.0
+ },
+ "details_law": {
+  "environmental_pressure": "One dark stage split in two: left a planner with a small DONE stack and checklist, right a procrastinator crouched under a towering leaning wall of LATER boxes that grows every day he delays; the wall itself is the clock and the threat",
+  "final_image": "Procrastinator standing tall holding one opened box now marked DONE, wall shrunk and straight behind him, planner arms open, LATER 4 vs DONE 6 counter, LATER IS NOT REST. verdict",
+  "micro_actions": "Procrastinator crouches under leaning LATER wall, another box falls at 4.0s, he hugs his knees calling it rest; planner steps to his stack and checks one small box at a time; wall leans harder, procrastinator pushes back, opens one box, light spills out, he takes one step and the box flips to DONE; wall shrinks",
+  "motif": "Towering leaning wall of red-labelled LATER boxes vs small orange-checked DONE stack, LATER vs DONE live counters, checklist board, opened box with warm light, sunrise halo"
+ },
+ "duration_s": 34.0,
+ "end_card": {
+  "blur_dim": true,
+  "present": true,
+  "start_s": 32.0,
+  "text_ar": "",
+  "text_en": "Later called itself rest. / THE SMART WAY IS THE EASY WAY. / SUBSCRIBE LIKE REMEMBER"
+ },
+ "film": "film_achieve",
+ "fps": 30,
+ "hard_cuts": 0,
+ "lane": "push",
+ "motion_carriers": [
+  {
+   "carrier": "LATER wall sways and leans over crouched procrastinator, counters live, another box falls at 4.0s",
+   "panel": "main",
+   "t0": 0.0,
+   "t1": 9.6
+  },
+  {
+   "carrier": "Planner steps to DONE stack, checks one small box, DONE counter climbs, beat drop at 9.6s",
+   "panel": "main",
+   "t0": 5.8,
+   "t1": 17.8
+  },
+  {
+   "carrier": "Wall leans harder, procrastinator pushes back then opens one box, light spills out",
+   "panel": "main",
+   "t0": 13.6,
+   "t1": 24.4
+  },
+  {
+   "carrier": "He takes one step, box flips LATER to DONE, wall shrinks, arms open, verdict typewriter",
+   "panel": "main",
+   "t0": 20.0,
+   "t1": 32.0
+  }
+ ],
+ "panels": {
+  "count": 1,
+  "layout": "single",
+  "panel_y": [
+   [
+    240,
+    1640
+   ]
+  ],
+  "regions": [
+   "main"
+  ],
+  "seam_y": []
+ },
+ "rolling_props": [],
+ "sound_cues": [
+  {
+   "kind": "opening_foley",
+   "note": "synth pulse bed, labels and LATER vs DONE counters live, box creaks",
+   "t": 0.2
+  },
+  {
+   "kind": "box_thud",
+   "note": "ONE MORE FELL TODAY. first payoff, beat drop",
+   "t": 4.0
+  },
+  {
+   "kind": "check_ding",
+   "note": "THE PLANNER STARTED SMALL.",
+   "t": 7.6
+  },
+  {
+   "kind": "check_chime",
+   "note": "ONE BOX. ONE CHECK. beat drop",
+   "t": 9.6
+  },
+  {
+   "kind": "lean_alarm",
+   "note": "THE WALL STARTED LEANING.",
+   "t": 15.6
+  },
+  {
+   "kind": "open_chime",
+   "note": "THEN HE OPENED ONE. light spills",
+   "t": 17.8
+  },
+  {
+   "kind": "step_chime",
+   "note": "HE TOOK IT TODAY. box flips to DONE",
+   "t": 22.2
+  },
+  {
+   "kind": "relief_chime",
+   "note": "YOU CAN ACHIEVE IT.",
+   "t": 26.6
+  },
+  {
+   "kind": "wisdom_ding",
+   "note": "Later called itself rest.",
+   "t": 32.15
+  }
+ ],
+ "source_video": {
+  "id": "Pn-oMm4Eit0",
+  "structure": "Trust that you can achieve it (Simply Animated, 10970708 views verified 2026-12-14, 0:31); ONLY Planner vs Procrastinator LATER boxes vignette built, bar and roots vignettes skipped; planner checks small steps while procrastinator stacks later boxes until wall threatens him, then one opened box = one step today; 32s story plus 2s user-ordered end sequence = 34s; source motion not locally measured, no profile",
+  "views": 10970708
+ },
+ "verdict": {
+  "end_s": 32.0,
+  "lamp_dimmed": true,
+  "second_line_s": 30.6,
+  "start_s": 29.6,
+  "text_ar": [
+   "",
+   ""
+  ],
+  "text_en": [
+   "LATER IS NOT REST.",
+   "WHAT ARE YOU DELAYING?"
+  ]
+ }
+}

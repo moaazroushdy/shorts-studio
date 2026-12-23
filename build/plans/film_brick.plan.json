@@ -1,0 +1,302 @@
+{
+ "cited": [
+  "story-and-hook/L38",
+  "story-and-hook/L39",
+  "story-and-hook/L40",
+  "story-and-hook/L42",
+  "video-deconstruction/L1",
+  "edit-and-rhythm/L16",
+  "movement-and-animation/L1",
+  "depth-texture-3d/L1",
+  "virality-and-algorithm/L4",
+  "sound-and-music/L1",
+  "audio-synthesis-foley/L1",
+  "shorts-playbook/L4",
+  "legendary-viral-shorts/L1",
+  "legendary-viral-shorts/L3",
+  "emotional-voice-storytelling/L1",
+  "emotional-voice-storytelling/L2",
+  "viral-thumbnail-design/L1",
+  "attention-and-curiosity/L1"
+ ],
+ "cited_rules": [
+  {
+   "discipline": "script",
+   "id": "story-and-hook/L38",
+   "skill": "story-and-hook",
+   "source": "MindFrame-case-study",
+   "text": "One-sentence packaging: if frame 1 cannot be explained in one sentence it is too complex - pitch-black stage, white figures, one-word trait labels over each character, one shared obstacle, and counters already ticking from frame 1, with the title stating the same contest in the same words.",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "discipline": "script",
+   "id": "story-and-hook/L39",
+   "skill": "story-and-hook",
+   "source": "MindFrame-case-study",
+   "text": "Compressed retention: 0-1s is immediate delivery with counters moving and no intro or title card, the first payoff or dropout lands by about 5s so the viewer is rewarded before the swipe decision, and the mid-video twist at the time jump carries a music beat drop on the turning point.",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "discipline": "script",
+   "id": "story-and-hook/L40",
+   "skill": "story-and-hook",
+   "source": "MindFrame-case-study",
+   "text": "Readable beats over noise: pace in 2-3s beats, internal thoughts of 2-6 words with one word in red for emotional contrast, and chapter markers (DAY 1, DAY 30, DAY 100, DAY 365) so a muted viewer always knows where in the arc they are.",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "discipline": "script",
+   "id": "story-and-hook/L42",
+   "skill": "story-and-hook",
+   "source": "MindFrame-case-study",
+   "text": "One-second gamification: the contest must be legible fast enough that the viewer picks a side in the first second and stays to verify their own prediction; a premise that needs explaining has already lost the swipe.",
+   "views": "pasted by user 2026-12-12; creator-reported evidence b"
+  },
+  {
+   "discipline": "deconstruct",
+   "id": "video-deconstruction/L1",
+   "skill": "video-deconstruction",
+   "source": "jpj3u8o8pv0",
+   "text": "A reference analysis is not done until its telemetry lands in artifacts: profile JSON, spec JSON, and plan rule IDs. A number that lives only in prose is not a calibration and the next film cannot be gated against it.",
+   "views": "13932201 views"
+  },
+  {
+   "discipline": "edit",
+   "id": "edit-and-rhythm/L16",
+   "skill": "edit-and-rhythm",
+   "source": "jpj3u8o8pv0",
+   "text": "A comparison film needs no cut at all when a counter does the changing: 0 hard cuts in 25.0 s at 13,911,048 views, against 63 cuts in 35.0 s at 471,635 views in the same channel.",
+   "views": "13911048 views"
+  },
+  {
+   "discipline": "motion",
+   "id": "movement-and-animation/L1",
+   "skill": "movement-and-animation",
+   "source": "EmFCKBm33CU",
+   "text": "No cut inside a comparison panel: 2 cuts in 14.0 s and 2 cuts in 33.1 s, so all motion happens inside one continuous shot and both sides of the comparison stay in one glance.",
+   "views": "32910 views"
+  },
+  {
+   "discipline": "depth",
+   "id": "depth-texture-3d/L1",
+   "skill": "depth-texture-3d",
+   "source": "EmFCKBm33CU",
+   "text": "Five depth layers at 1080x1920 \u2014 sky, far, mid, action, foreground \u2014 each 15% or more apart in grayscale value, foreground darkest and 180px below the feet line, never covering action.",
+   "views": "323054 views"
+  },
+  {
+   "discipline": "virality",
+   "id": "virality-and-algorithm/L4",
+   "skill": "virality-and-algorithm",
+   "source": "jpj3u8o8pv0",
+   "text": "Counter comparison with visible physical transformation and zero cuts holds muted strangers across borders, delivering payoff at 80-86% before blurring into the end card.",
+   "views": "13932201 views"
+  },
+  {
+   "discipline": "sound",
+   "id": "sound-and-music/L1",
+   "skill": "sound-and-music",
+   "source": "AgsHs9AnKvk",
+   "text": "Maintain consistent bed energy under pacing, carving space before payoff transitions rather than letting competing tracks clash.",
+   "views": "36M views"
+  },
+  {
+   "discipline": "sound",
+   "id": "audio-synthesis-foley/L1",
+   "skill": "audio-synthesis-foley",
+   "source": "AgsHs9AnKvk",
+   "text": "Sync rhythmic musical pulse and contact foley directly to picture beats while ducking before payoff transitions, normalizing final output to -14 LUFS without clipping.",
+   "views": "36485928 views"
+  },
+  {
+   "discipline": "story-and-hook",
+   "id": "shorts-playbook/L4",
+   "skill": "shorts-playbook",
+   "source": "shorts-playbook",
+   "text": "Frame 1 carries three triggers at once: a visual pattern interrupt, an in-media-res curiosity gap, and a 3-5 word safe-zone caption at 5th-grade reading level; no preamble, no greeting, no title card.",
+   "views": "2026-12-11"
+  },
+  {
+   "discipline": "hook",
+   "id": "legendary-viral-shorts/L1",
+   "skill": "legendary-viral-shorts",
+   "source": "ads-legendary",
+   "text": "Hook is audience moment plus tension readable in under a second, and specific beats clever: a number, a name, a place or a time outperforms a polished slogan",
+   "views": "practitioner consensus b"
+  },
+  {
+   "discipline": "packaging",
+   "id": "legendary-viral-shorts/L3",
+   "skill": "legendary-viral-shorts",
+   "source": "ads-legendary",
+   "text": "Title, thumbnail hook and Frame 0 are one package with zero duplication: three surfaces carrying one idea, each saying what the others do not",
+   "views": "practitioner consensus b"
+  },
+  {
+   "discipline": "voice",
+   "id": "emotional-voice-storytelling/L1",
+   "skill": "emotional-voice-storytelling",
+   "source": "emotional-voice-storytelling",
+   "text": "Cold-open emotion already moving beats neutral setup: first line carries fear/hope at intensity 6+ with the question audible, never a greeting",
+   "views": "practitioner consensus b"
+  },
+  {
+   "discipline": "voice",
+   "id": "emotional-voice-storytelling/L2",
+   "skill": "emotional-voice-storytelling",
+   "source": "emotional-voice-storytelling",
+   "text": "One peak only: arc intensities rise to a single maximum at the payoff and the final line drops into afterglow register, so memory keeps peak plus end",
+   "views": "practitioner consensus b"
+  },
+  {
+   "discipline": "thumbnail",
+   "id": "viral-thumbnail-design/L1",
+   "skill": "viral-thumbnail-design",
+   "source": "ipxkqTZj6P8",
+   "text": "Keep thumbnails to three focal elements or fewer with clear negative space and readable shapes at 168px mobile width, spending ~30% of production time on ideation and packaging before rendering.",
+   "views": "55M views"
+  },
+  {
+   "discipline": "attention",
+   "id": "attention-and-curiosity/L1",
+   "skill": "attention-and-curiosity",
+   "source": "Loewenstein-1994",
+   "text": "Curiosity is a deprivation state from a perceived information gap, so Frame 0 must make the contest legible and withhold only the answer, never the question",
+   "views": "Psychological Bulletin 116-1"
+  }
+ ],
+ "closing_question": {
+  "text": "What is your one brick today?",
+  "where": "pinned_comment"
+ },
+ "created_at": "2026-12-23 08:00:00",
+ "details": {
+  "environmental_pressure": "One building yard split by a centre line: STEADY places one brick a day under a live BRICKS counter while INTENSE dumps a hundred at once; rain tests both structures before the castle reveal",
+  "micro_action": "STEADY kneels placing one glowing brick, INTENSE tips a wheelbarrow of a hundred bricks whose pile collapses at 4.0s, STEADY keeps placing as wall then tower then castle grow at DAY 30/100/365, rain melts the pile while the tower stands, flags pop and STEADY celebrates",
+  "motif": "One glowing orange brick, BRICKS 1 vs 100 counter climbing to 365, wheelbarrow dump, collapsed grey pile, growing wall/tower/castle with flags, rain test, sunrise halo"
+ },
+ "film": "film_brick",
+ "first_payoff": {
+  "t_s": 4.0,
+  "what": "the dumped pile collapses: HIS PILE COLLAPSED., the one placed brick still stands, beat drop"
+ },
+ "frame1": {
+  "counters_from_frame1": true
+ },
+ "hook": "ONE BRICK A DAY. caption plus STEADY and INTENSE labels and BRICKS 1 vs 100 counter live at frame 1, one tiny glowing brick against a wheelbarrow dump",
+ "hook_declaration": {
+  "first_line": "ONE BRICK A DAY. / HE DUMPED A HUNDRED.",
+  "first_sound": "synth pulse bed + brick tap foley at 0.2s",
+  "frame0_visual": "STEADY kneeling placing one glowing orange brick left, INTENSE tipping a wheelbarrow of bricks right, labels STEADY / INTENSE, BRICKS 1 vs 100 counter live",
+  "full_payoff_at": "22.2s DAY 365. A CASTLE. + verdict 29.6s SMALL STEPS BUILD CASTLES.",
+  "onscreen_text_0_4_words": "ONE BRICK A DAY.",
+  "open_question": "Can one brick a day beat a hundred at once?",
+  "partial_payoff_at": "4.0s HIS PILE COLLAPSED. (dumped pile falls, one brick stands)",
+  "rehook_at": "15.6s DAY 100. A TOWER. / 17.8s RAIN TESTED BOTH.",
+  "skill": "hook-taxonomy-mandatory",
+  "source_scene": "the contest at peak contrast: one tiny brick placed carefully vs a hundred dumped at once, outcome withheld",
+  "stakes": "whether small steady effort is useless or the only thing that stands",
+  "types": [
+   "most-exciting-scene cold open",
+   "anticipation",
+   "identity question",
+   "fake-out scale contrast"
+  ]
+ },
+ "idea": "One man places a single brick every day while another dumps a hundred at once and collapses; by day 365 the small bricks are a castle",
+ "legendary": {
+  "competitor": {
+   "gap": "visible BRICKS counter 1 to 365, split-yard contest, rain test, balance wisdom end sequence, original synth audio",
+   "mechanism": "small repeated bricks accumulate toward a castle; consistency beats intensity",
+   "reference": "5RgOjkGGWVU Simply Animated Brick by brick 10,942,212 views verified 2026-12-14, source 0:32"
+  },
+  "cta_offer": {
+   "cta": "SUBSCRIBE LIKE REMEMBER",
+   "offer": "the next trait-versus-trait Short on this channel"
+  },
+  "curiosity_gap": {
+   "question": "Can one brick a day beat a hundred at once?",
+   "withheld": "pile collapse, rain test, day-365 castle"
+  },
+  "hook": {
+   "mechanism": "story",
+   "t_s": 0.2,
+   "text": "ONE BRICK A DAY. caption plus STEADY / INTENSE labels and BRICKS 1 vs 100 counter live at frame 1"
+  },
+  "packaging": {
+   "frame0": "STEADY kneeling placing one glowing brick left, INTENSE tipping wheelbarrow of bricks right, STEADY / INTENSE labels, BRICKS 1 vs 100 counter top",
+   "thumbnail_hook": "ONE BRICK?!",
+   "title": "Slow Hands Built What Force Couldn't."
+  }
+ },
+ "library": {
+  "inputs_sha256": "1bc1a2c2e53d1df3018fc0ba0ca93ec6260b434b0f3467fb5ba55695b4fa82f1",
+  "path": "skills/rules.json",
+  "rule_count": 390,
+  "rules_file_sha256": "9d36f6fe584e93c665b432da7f44b99d0a626909c427237c70cb32502cc8d855",
+  "rules_sha256": "b3fd074a60b24fdfd171574fdb56098d0db5379149f203001587637941446e43",
+  "version": "2026-12-12.1"
+ },
+ "skills_used": [
+  "studio",
+  "viral-video-system PIPELINE Stage 0/1/2/3",
+  "keyword-outlier-recommendations",
+  "hook-taxonomy-mandatory",
+  "captions-artistry",
+  "viral-thumbnails",
+  "legendary-viral-shorts",
+  "attention-and-curiosity",
+  "shorts-playbook"
+ ],
+ "source_video": {
+  "id": "5RgOjkGGWVU",
+  "in_our_teardowns": true,
+  "structure": "small repeated bricks accumulate toward a castle; steady consistency wins vs intensity dumping and collapsing; people-pleaser/boundary beat skipped (overlaps queued film); 32s story plus 2s user-ordered end sequence = 34s; source motion not locally measured, no profile",
+  "views": "10942212"
+ },
+ "stage0_1_2_3": {
+  "stage0_channel_promise": "@EverydayMindanimation balance philosophy: dignity neither crushed nor inflated; wisdom line + THE SMART WAY IS THE EASY WAY. + SUBSCRIBE/LIKE/REMEMBER",
+  "stage1_demand_keyword_outlier": "keyword-outlier-recommendations: proven outlier demand evidence = source 5RgOjkGGWVU Simply Animated Brick by brick 10,942,212 views verified 2026-12-14 (10.9M), source 0:32; keywords: brick by brick / consistency beats intensity / one small step a day; imitate proven story, original animation/sound/title, no source assets",
+  "stage2_persona_seed": "seed viewer: anyone whose small daily effort feels useless next to loud intensity; pain words: my progress is too small; share recipient: a friend building slowly; swipe trigger: slow setup, so dump vs one brick + counter are live frame 1",
+  "stage3_packaging": "title Slow Hands Built What Force Couldn't. (37 chars) + thumbnail hook ONE BRICK?! (2 tokens, zero title duplication) + Frame 0 one glowing brick vs wheelbarrow dump with BRICKS 1 vs 100 counter; one promise, stranger silent test <1s"
+ },
+ "voice": {
+  "emotion_arc": [
+   {
+    "emotion": "panic",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "crushed",
+    "intensity": 6.0
+   },
+   {
+    "emotion": "alarm",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "relief",
+    "intensity": 9.0
+   },
+   {
+    "emotion": "hope",
+    "intensity": 8.0
+   },
+   {
+    "emotion": "warmth",
+    "intensity": 10.0
+   },
+   {
+    "emotion": "afterglow",
+    "intensity": 6.0
+   }
+  ],
+  "lane": "silent",
+  "peak": {
+   "emotion": "warmth",
+   "t_s": 22.2
+  },
+  "sheet": "build/plans/film_brick.script.txt"
+ },
+ "what_is_ours": "original split-yard brick-building animation and synthesized audio, EN only, BRICKS 1 vs 100 counter climbing to 365, rain test, castle reveal, balance-philosophy wisdom end sequence with slogan and CTA; people-pleaser/boundary beat skipped"
+}

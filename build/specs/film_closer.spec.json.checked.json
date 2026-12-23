@@ -1,0 +1,47 @@
+{
+ "film": "film_closer",
+ "spec_path": "build/specs/film_closer.spec.json",
+ "spec_sha256": "3eb02a34e3cdd555cdebd0c0dce5644bf72da249c214eaf165aa7e81438393fb",
+ "script_path": "build/film_closer.py",
+ "script_sha256": "468e065845aba8faa7c22552cc3523024bfa6720250ac20548d08006a8a28e9b",
+ "profile_sha256": null,
+ "passed": true,
+ "checks": [
+  {
+   "check": "duration in 15..60s (push lane)",
+   "pass": true,
+   "detail": "34.0s"
+  },
+  {
+   "check": "canvas 1080x1920",
+   "pass": true,
+   "detail": "[1080, 1920]"
+  },
+  {
+   "check": "Details Law & Final Image Rule",
+   "pass": true,
+   "detail": "all 4 concrete visual anchors present"
+  },
+  {
+   "check": "per-panel continuous motion carriers",
+   "pass": true,
+   "detail": "100% coverage across ['main'] for 0..32.0s"
+  },
+  {
+   "check": "counter visible at t=0",
+   "pass": true,
+   "detail": "visible_from_s=0.0"
+  },
+  {
+   "check": "post-counter reaction carriers",
+   "pass": true,
+   "detail": "all panels carry motion across 22.2..32.0s"
+  },
+  {
+   "check": "script syntax & studio API signatures",
+   "pass": true,
+   "detail": "film_closer.py AST & kwargs clean"
+  }
+ ],
+ "checked_at": "2026-12-23 06:30:03"
+}
