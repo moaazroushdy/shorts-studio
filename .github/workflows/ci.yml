@@ -134,6 +134,12 @@ jobs:
         # step to notice: the same fault failed three runs in studio-stick-man-wow.
         run: python3 docs/build_index.py --check
 
+      - name: Every skill directory in the repo is in the manifest
+        # The library reads the roots named in skills/library_roots.py. A skill written into a
+        # directory outside them is invisible to the manifest, the rules and the index. This walks
+        # the whole tree, so a fourth root cannot hide.
+        run: python3 build/check_skill_roots.py
+
       - name: The generated numbers may only move with their inputs
         # 11 Dec 23:37: a commit wrote "gate": null into site/stats.json by hand. The drift check below
         # could then never pass, and 30 runs failed over 33 hours with nobody told. This asks the one

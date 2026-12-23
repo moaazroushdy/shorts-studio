@@ -3,18 +3,18 @@
 Version: 1.1.12
 Changelog: `skills/CHANGELOG.md`
 
-Roots: `skills/`, `docs/`, `agents/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
+Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-23 14:39 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-23 14:46 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `0cac0ea895ab4724764d27bb781ee9dcd4c205f550e7fc2077c9c723f8b27bc1`**
+**Library digest: `9ca2b7553d68eafff7c1c079915b04cdbddf5ad322474f0619882f350873f939`**
 
-Digest = sha256 over the sorted `<path> <sha256>` lines of the 237 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
+Digest = sha256 over the sorted `<path> <sha256>` lines of the 239 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
 Every file in every skill directory is hashed, helper scripts included (`qa-gate/check.py` and anything beside it). Compiled artifacts (`__pycache__/`, `*.pyc`) are skipped.
 
-## Skills (109)
+## Skills (110)
 
 | skill | where | files | lines | skill sha256 | last changed | what it covers |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -127,6 +127,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | virality-and-algorithm | `skills/virality-and-algorithm` | 5 | 230 | `1193864cd2e4` | 2026-12-20 10:48 | The critic role. Reads a finished film against measured patterns from videos above 13M views and can fail a film that the technical gate and the grade |
 | virtue-staging | `skills/virtue-staging` | 1 | 136 | `44be891acd3b` | 2026-12-20 10:48 | Stage a value as a contest between two poles a viewer can count, instead of a slogan. The golden mean with its sources, the test that tells a stageabl |
 | youtube-agent-11 | `skills/youtube-agent-11` | 1 | 81 | `a5542a29e0c8` | 2026-12-23 13:31 | The 11 YouTube channel skills from Jakeschincariol/youtube-agent-skill (MIT, studied in full 2026-12-23), adapted to Moaaz's channels and laws — plan, |
+| shorts-systems-2026 | `workflows/shorts-systems-2026` | 2 | 1459 | `4417fef4e3ec` | 2026-12-20 10:48 | What happens to a Short after it is rendered. Six systems a creator can work on - the distribution gate, the first seconds, the pacing, the engagement |
 
 ## Library-level files
 
@@ -134,10 +135,10 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | --- | --- | --- | --- |
 | skills/CHANGELOG.md | 504 | `7a94bcad2bec40669cebfd4e0055f7c2942a1000424f68d1da7046f55930ad9f` | 2026-12-19 14:21 |
 | skills/build_rules.py | 160 | `d77e737ce3219fb7d21ea8f1530128aee3e276309ffc6f83af9034b4eb1a38b4` | 2026-12-23 14:28 |
-| skills/build_manifest.py | 200 | `598497489c757f3fea30f03621eaa40c0dd29f25067e9622260af9b2836882b0` | 2026-12-23 14:28 |
-| skills/library_roots.py | 44 | `a5869e0915dcab3f493c77cff9bffca23b6db96bf598420cdc0bf59469da6a22` | 2026-12-23 14:28 |
+| skills/build_manifest.py | 200 | `598497489c757f3fea30f03621eaa40c0dd29f25067e9622260af9b2836882b0` | 2026-12-23 14:39 |
+| skills/library_roots.py | 50 | `1e6fe883efe2f0576e02f6298c9b4eb9d425fd4ad31e01cd15d54e6900e29228` | 2026-12-23 14:28 |
 | skills/gate_rules.src.json | 604 | `113fe94524a578ca1005eb0295a6cd5d2c5ef1b548a8b9bd5ff910e5d9d81691` | 2026-12-17 21:08 |
-| skills/rules.json | 3602 | `f0bd1abbe1573d6677d1df9d435628991e8c378a98a7f7fd44366a0b47918859` | 2026-12-23 14:28 |
+| skills/rules.json | 3608 | `db6d5d51f9151ee1723530bfc1b06a49cf3704b09f4e5328f3eda1eabe00bab2` | 2026-12-23 14:28 |
 
 ## Every file, with its hash
 
@@ -264,7 +265,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/bounded-hill-climbing/rubrics/shots.json | 81 | 1899 | `91c5fd7c0f49656e70ced7bc700beb1a17caf68fea3b8fe81d769f04f8eed158` | 2026-12-21 13:02 |
 | skills/bounded-hill-climbing/rubrics/thumbnail.json | 72 | 1492 | `96559c9ffc6c86fc769f78cc6957d39bc5beb9d0a9b6c945c331b418c174e676` | 2026-12-21 13:02 |
 | skills/bounded-hill-climbing/rubrics/title.json | 73 | 1454 | `3c637d334be3f808fa1670965e692ab457c5f9a53e27814d943a0a0a9d22afd1` | 2026-12-21 13:02 |
-| skills/build_manifest.py | 200 | 8663 | `598497489c757f3fea30f03621eaa40c0dd29f25067e9622260af9b2836882b0` | 2026-12-23 14:28 |
+| skills/build_manifest.py | 200 | 8663 | `598497489c757f3fea30f03621eaa40c0dd29f25067e9622260af9b2836882b0` | 2026-12-23 14:39 |
 | skills/build_rules.py | 160 | 7143 | `d77e737ce3219fb7d21ea8f1530128aee3e276309ffc6f83af9034b4eb1a38b4` | 2026-12-23 14:28 |
 | skills/camera-angles/SKILL.md | 105 | 10660 | `1d6a630b6f645c2ffc864afd63cb184c5812f91151fa0b7cfa3bff5581313c9b` | 2026-12-20 10:48 |
 | skills/character-design/SKILL.md | 102 | 9525 | `bfd078fd5510c2f4a60d7deb2889cedc44fc134c84053162fb32909081eac493` | 2026-12-20 10:48 |
@@ -307,7 +308,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/keyword-trends/supplement-2026-12-16.json | 39 | 3488 | `69ffafacd41b2cd6e7a75448798e90377bf28de137260bf94f6339dcfc68fed8` | 2026-12-16 12:44 |
 | skills/legendary-viral-shorts/EXAMPLE.md | 72 | 3935 | `d1b218aab43a16d45737d1aa84231b4c3e4388c83c22b93b5800297978c6cce7` | 2026-12-14 18:06 |
 | skills/legendary-viral-shorts/SKILL.md | 394 | 31124 | `11e039ae3c501f2cb68e4998f80eb9cb0788bdbddbb7748f84db68279a349cee` | 2026-12-20 10:48 |
-| skills/library_roots.py | 44 | 1803 | `a5869e0915dcab3f493c77cff9bffca23b6db96bf598420cdc0bf59469da6a22` | 2026-12-23 14:28 |
+| skills/library_roots.py | 50 | 2238 | `1e6fe883efe2f0576e02f6298c9b4eb9d425fd4ad31e01cd15d54e6900e29228` | 2026-12-23 14:28 |
 | skills/lighting/SKILL.md | 107 | 9932 | `1e91296739186b3368d75848ee078516a6df4ab1c11c6a2313395b7a55860c20` | 2026-12-20 10:48 |
 | skills/marketing-and-distribution/SKILL.md | 83 | 11192 | `604449763d6fd2af7f8051e68e37988483b4a678463169d5f89e44f15e2aca15` | 2026-12-20 10:48 |
 | skills/mounayri-content-engine/SKILL.md | 118 | 8108 | `9fb2c90076aba0a7733172e374f714f99c789629dfc1fa9306fe0a91727bc03f` | 2026-12-23 12:15 |
@@ -335,7 +336,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/render-pipeline/SKILL.md | 144 | 8812 | `19f5a2ce62da0853a5265732fc01ea00917897fc828d8446188f6d6f84e0697b` | 2026-12-20 10:48 |
 | skills/retention-by-action/SKILL.md | 128 | 8743 | `8113dd2478f0f10314f6b05aa2a140dc8321818ddc3ea71eb918976e407ec350` | 2026-12-20 10:48 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:48 |
-| skills/rules.json | 3602 | 153780 | `f0bd1abbe1573d6677d1df9d435628991e8c378a98a7f7fd44366a0b47918859` | 2026-12-23 14:28 |
+| skills/rules.json | 3608 | 153974 | `db6d5d51f9151ee1723530bfc1b06a49cf3704b09f4e5328f3eda1eabe00bab2` | 2026-12-23 14:28 |
 | skills/scene-description/SKILL.md | 135 | 11524 | `c8e423cc00a5cac51855ef412a3e5fb781fa35bd3b60191a25b4a0e11a0a2479` | 2026-12-20 10:48 |
 | skills/shared-video-craft/SKILL.md | 83 | 7383 | `b7e47b8342f027c8151132f093a2cf5612db18a8c0b7e5992a83ab830bf722d7` | 2026-12-20 10:48 |
 | skills/shorts-stuck-diagnosis/SKILL.md | 183 | 12815 | `9235def9b555e6f30c0c7b6e7f583fc5fb4e046f68594aae00ae345680769ff9` | 2026-12-20 10:48 |
@@ -380,6 +381,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/virality-and-algorithm/references/shorts-metrics.md | 35 | 1736 | `c75ee63b5dcdfd379701fd4c06f81c4d96594333d1946ce8074a9c390c96231f` | 2026-12-11 17:10 |
 | skills/virtue-staging/SKILL.md | 136 | 10243 | `44be891acd3b961e108dc2b184dfbcd56c00ec6de209fd7779398d30054a2fad` | 2026-12-20 10:48 |
 | skills/youtube-agent-11/SKILL.md | 81 | 5438 | `a5542a29e0c84a4afff1fe08d892653aa12e664731b330501d2b2f4eec9c33d9` | 2026-12-23 13:31 |
+| workflows/shorts-systems-2026/SKILL.md | 231 | 21015 | `4417fef4e3eca4389e9d2b6af4aecfd2f05895d5ac64913160c776b1ce9be1f5` | 2026-12-20 10:48 |
+| workflows/shorts-systems-2026/index.html | 1228 | 78161 | `1ecc8e7808e6c3701617eb52b364f262827d76332ecdd20f6f2f9f579a6a7fb1` | 2026-12-11 17:40 |
 
 ## Verify
 
