@@ -6,9 +6,9 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-23 14:27 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-23 14:35 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
-**Library digest: `99ba01a632f101a0024c40467bf1e5927d9be7e31a44d9b7ff8b76d8bfe4b40e`**
+**Library digest: `a2d21ca54ec40124d3e2de68a9d61722ad0cbe7151cd4bb3c6ce9e81a37bacd6`**
 
 Digest = sha256 over the sorted `<path> <sha256>` lines of the 237 files below. It changes whenever any file in the library changes. A gate verdict that cites a different digest was gated on a different library.
 
@@ -75,7 +75,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | attention-and-curiosity | `skills/attention-and-curiosity` | 1 | 358 | `a11274a0fd6a` | 2026-12-23 14:19 | Why a stranger stops, stays, and finishes a stickman Short: the science of curiosity (information gap), attention mechanics, Frame 0 / first-1.5s hook |
 | audience-persona-per-video | `skills/audience-persona-per-video` | 2 | 181 | `358db967cddb` | 2026-12-23 14:19 | One audience persona sheet per video/ad BEFORE scripting — who exactly, generation, dialect/language that works with them, pain/desire/objections, wor |
 | beat-sync-editing | `skills/beat-sync-editing` | 1 | 132 | `e1a3b3a270e4` | 2026-12-23 14:19 | Beat-grid editing for Shorts, ads, lyric and dance videos - analyse beat/energy/onsets, lock cuts to onsets, place function-first SFX on the exact spo |
-| bounded-hill-climbing | `skills/bounded-hill-climbing` | 10 | 1561 | `6ed66f2b3380` | 2026-12-23 14:19 | Bounded candidate tournaments and measured refinement at every meaningful stage and on the final whole artifact. Use for design, video, ads, presentat |
+| bounded-hill-climbing | `skills/bounded-hill-climbing` | 10 | 1582 | `6ed66f2b3380` | 2026-12-23 14:35 | Bounded candidate tournaments and measured refinement at every meaningful stage and on the final whole artifact. Use for design, video, ads, presentat |
 | camera-angles | `skills/camera-angles` | 1 | 105 | `1d6a630b6f64` | 2026-12-23 14:19 | Read the camera angle off a source film, write it into the plan as numbers, and refuse a shot whose rendered frame does not match it. Load it before a |
 | character-design | `skills/character-design` | 2 | 156 | `bfd078fd5510` | 2026-12-23 14:19 | Draw a cast that reads at phone size and acts with its whole body: proportions, silhouette, faces, expression range, one drawing family. Load it befor |
 | cinematography | `skills/cinematography` | 3 | 194 | `0c958b85604f` | 2026-12-23 14:19 | Decide where the camera stands, what it sees and how it moves, for every shot of a 2D or code-rendered film. Load it when writing a shot list or when  |
@@ -137,7 +137,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_manifest.py | 167 | `db18b2fcf81bcfad168fb1e41856be531ec6bd6c32971317f15e8b2d0a000118` | 2026-12-23 14:27 |
 | skills/library_roots.py | 44 | `a5869e0915dcab3f493c77cff9bffca23b6db96bf598420cdc0bf59469da6a22` | 2026-12-23 14:27 |
 | skills/gate_rules.src.json | 604 | `113fe94524a578ca1005eb0295a6cd5d2c5ef1b548a8b9bd5ff910e5d9d81691` | 2026-12-23 14:19 |
-| skills/rules.json | 3602 | `f0bd1abbe1573d6677d1df9d435628991e8c378a98a7f7fd44366a0b47918859` | 2026-12-23 14:27 |
+| skills/rules.json | 3602 | `f0bd1abbe1573d6677d1df9d435628991e8c378a98a7f7fd44366a0b47918859` | 2026-12-23 14:35 |
 
 ## Every file, with its hash
 
@@ -255,7 +255,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/audience-persona-per-video/templates/persona-sheet.md | 39 | 1306 | `49364f98ea4d4b8a04c6fda75c53f3f47622f1983993b662d3c208d0b058cb77` | 2026-12-23 14:19 |
 | skills/beat-sync-editing/SKILL.md | 132 | 8684 | `e1a3b3a270e4ab48f4216b9083035ea65eb002970cebc89030f5ea4c74eafce4` | 2026-12-23 14:19 |
 | skills/bounded-hill-climbing/SKILL.md | 345 | 19244 | `6ed66f2b33800adbc0f2161699c4de5000f5a2d2017a984d3fa9c96b43ff7cb8` | 2026-12-23 14:19 |
-| skills/bounded-hill-climbing/harness/hillclimb.py | 465 | 21991 | `75bc5712900ecf3f991ee4d9eba6bcab518efb5ecd2597f56c948ecc550800b4` | 2026-12-23 14:19 |
+| skills/bounded-hill-climbing/harness/hillclimb.py | 486 | 22642 | `f3c16bba14580d8275263e2eddad04f714d09677fd58324d96e7151c9cf64bfc` | 2026-12-23 14:35 |
 | skills/bounded-hill-climbing/references/upstream.md | 36 | 5267 | `768f16727ed0a1c077e9fbe259518c13e2187589105fb808b580dc0a8fb81a47` | 2026-12-23 14:19 |
 | skills/bounded-hill-climbing/rubrics/edit.json | 83 | 1842 | `e098dc571cb799ed8118c9c5525d7ecc8231d1eeb64cad14c2a4c8614951dfdc` | 2026-12-23 14:19 |
 | skills/bounded-hill-climbing/rubrics/idea.json | 212 | 5518 | `eef63d43ece4053612ad4b79d77dae25ffb72a53a1a936e0a9ec3aaf8c3421fb` | 2026-12-23 14:19 |
@@ -335,7 +335,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/render-pipeline/SKILL.md | 144 | 8812 | `19f5a2ce62da0853a5265732fc01ea00917897fc828d8446188f6d6f84e0697b` | 2026-12-23 14:19 |
 | skills/retention-by-action/SKILL.md | 128 | 8743 | `8113dd2478f0f10314f6b05aa2a140dc8321818ddc3ea71eb918976e407ec350` | 2026-12-23 14:19 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-23 14:19 |
-| skills/rules.json | 3602 | 153780 | `f0bd1abbe1573d6677d1df9d435628991e8c378a98a7f7fd44366a0b47918859` | 2026-12-23 14:27 |
+| skills/rules.json | 3602 | 153780 | `f0bd1abbe1573d6677d1df9d435628991e8c378a98a7f7fd44366a0b47918859` | 2026-12-23 14:35 |
 | skills/scene-description/SKILL.md | 135 | 11524 | `c8e423cc00a5cac51855ef412a3e5fb781fa35bd3b60191a25b4a0e11a0a2479` | 2026-12-23 14:19 |
 | skills/shared-video-craft/SKILL.md | 83 | 7383 | `b7e47b8342f027c8151132f093a2cf5612db18a8c0b7e5992a83ab830bf722d7` | 2026-12-23 14:19 |
 | skills/shorts-stuck-diagnosis/SKILL.md | 183 | 12815 | `9235def9b555e6f30c0c7b6e7f583fc5fb4e046f68594aae00ae345680769ff9` | 2026-12-23 14:19 |
