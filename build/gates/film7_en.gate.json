@@ -13,6 +13,11 @@
    "detail": "1080x1920"
   },
   {
+   "check": "every character in the spec has a glyph in its font",
+   "pass": true,
+   "detail": "all characters draw"
+  },
+  {
    "check": "length 15-60s for the push lane",
    "pass": true,
    "detail": "25.0s"
@@ -228,15 +233,15 @@
    "detail": "3.30 turns, floor 2.5"
   }
  ],
- "passed": 35,
- "total": 45,
+ "passed": 36,
+ "total": 46,
  "library": {
   "path": "/home/runner/work/shorts-studio/shorts-studio/skills/rules.json",
-  "sha256": "b4a21ab0650ef78896f3f6d980c4deb8e1cf2a419e2491b60b136404d4d8f7bd",
-  "content_sha256": "f7f0885a7b0b27c1ec488171e8f7f35af4202e97fdca51d405c5f4e640ef05c5",
+  "sha256": "7e592517923ec7050328b38e1590f819fe73aa92cef2167cf941560fd979b6eb",
+  "content_sha256": "6ff8cb01841d97729bb3491c31950ee528c17cd7c8e5fbf8c1bf3da648782151",
   "version": "2026-12-13.2-shorts",
-  "inputs_sha256": "030455af7a75aaf1ccfe2cf2b097e7578c761c793457133321b8a29b458aa7bc",
-  "rule_count": 241
+  "inputs_sha256": "38ef190558a189373844d7be191782109b567848abee62b6dd10d0f57bf9a288",
+  "rule_count": 258
  },
  "plan": {
   "path": "/home/runner/work/shorts-studio/shorts-studio/build/plans/film7.plan.json",
