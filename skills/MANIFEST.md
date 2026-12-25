@@ -6,7 +6,7 @@ Changelog: `skills/CHANGELOG.md`
 Roots: `skills/`, `docs/`, `agents/`, `tools/`, `workflows/`. A skill is any directory holding a `SKILL.md`, at any depth; a directory without one is not a skill.
 Every lesson inside carries its source video id and view count. A rule with no source is not a rule.
 
-Manifest generated 2026-12-25 20:23 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
+Manifest generated 2026-12-25 20:25 in the builder's local time. The digest below does not depend on it: it is sha256 over relative paths and file contents only, so the same library gives the same digest on any machine.
 
 **Library digest: `25fd859842ec12ab2c8ba9b7eeedd79796e23509b5263d99ee090366dacb745d`**
 
@@ -138,8 +138,8 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_rules.py | 160 | `d77e737ce3219fb7d21ea8f1530128aee3e276309ffc6f83af9034b4eb1a38b4` | 2026-12-23 14:28 |
 | skills/build_manifest.py | 200 | `598497489c757f3fea30f03621eaa40c0dd29f25067e9622260af9b2836882b0` | 2026-12-23 14:39 |
 | skills/library_roots.py | 50 | `1e6fe883efe2f0576e02f6298c9b4eb9d425fd4ad31e01cd15d54e6900e29228` | 2026-12-23 14:46 |
-| skills/gate_rules.src.json | 611 | `c269166fe0a23d523e56cc7845983aaf1c80e5b2c17e2408b00e141d5486c980` | 2026-12-17 21:08 |
-| skills/rules.json | 3623 | `7e592517923ec7050328b38e1590f819fe73aa92cef2167cf941560fd979b6eb` | 2026-12-25 07:29 |
+| skills/gate_rules.src.json | 611 | `c269166fe0a23d523e56cc7845983aaf1c80e5b2c17e2408b00e141d5486c980` | 2026-12-25 20:23 |
+| skills/rules.json | 3623 | `7e592517923ec7050328b38e1590f819fe73aa92cef2167cf941560fd979b6eb` | 2026-12-25 20:23 |
 
 ## Every file, with its hash
 
@@ -298,7 +298,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/fine-arts-character-drawing/SKILL.md | 711 | 45303 | `b1587c0d8d85afb5719a35e414f91daeffe212ed4608dbb4578c0116ef750a88` | 2026-12-20 10:48 |
 | skills/flow-automation-guardrails/SKILL.md | 150 | 10138 | `1958f28d29b628c94a5e99b3b56d4d4a2c82d9ee1ff0cea575e547883b1ba41c` | 2026-12-20 10:48 |
 | skills/frame-layout/SKILL.md | 82 | 8778 | `92908c51100b0a25b449f6ff45f44dcaf90546b93959754d4e93d9e783f06b53` | 2026-12-20 10:48 |
-| skills/gate_rules.src.json | 611 | 27713 | `c269166fe0a23d523e56cc7845983aaf1c80e5b2c17e2408b00e141d5486c980` | 2026-12-17 21:08 |
+| skills/gate_rules.src.json | 611 | 27713 | `c269166fe0a23d523e56cc7845983aaf1c80e5b2c17e2408b00e141d5486c980` | 2026-12-25 20:23 |
 | skills/hook-taxonomy-mandatory/SKILL.md | 312 | 18564 | `15c77bd942fd7f286c3b757f256a459d49f067535774cd8cb547cb120ae60563` | 2026-12-20 10:48 |
 | skills/incomplete-list-open-loop/SKILL.md | 71 | 4393 | `66abd346fe73a02e8e4be952f934a049fc7bfd393fbf167bf6dfc93753829927` | 2026-12-20 10:48 |
 | skills/keyword-trends/SKILL.md | 172 | 16089 | `67386fd49e253e4a26d9b438c2fbfb8be5fb6e8318298c17fdaad578ab78fc3f` | 2026-12-20 10:48 |
@@ -337,7 +337,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/render-pipeline/SKILL.md | 144 | 8812 | `19f5a2ce62da0853a5265732fc01ea00917897fc828d8446188f6d6f84e0697b` | 2026-12-20 10:48 |
 | skills/retention-by-action/SKILL.md | 128 | 8743 | `8113dd2478f0f10314f6b05aa2a140dc8321818ddc3ea71eb918976e407ec350` | 2026-12-20 10:48 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-20 10:48 |
-| skills/rules.json | 3623 | 154820 | `7e592517923ec7050328b38e1590f819fe73aa92cef2167cf941560fd979b6eb` | 2026-12-25 07:29 |
+| skills/rules.json | 3623 | 154820 | `7e592517923ec7050328b38e1590f819fe73aa92cef2167cf941560fd979b6eb` | 2026-12-25 20:23 |
 | skills/scene-description/SKILL.md | 135 | 11524 | `c8e423cc00a5cac51855ef412a3e5fb781fa35bd3b60191a25b4a0e11a0a2479` | 2026-12-20 10:48 |
 | skills/shared-video-craft/SKILL.md | 83 | 7383 | `b7e47b8342f027c8151132f093a2cf5612db18a8c0b7e5992a83ab830bf722d7` | 2026-12-20 10:48 |
 | skills/shorts-stuck-diagnosis/SKILL.md | 183 | 12815 | `9235def9b555e6f30c0c7b6e7f583fc5fb4e046f68594aae00ae345680769ff9` | 2026-12-20 10:48 |

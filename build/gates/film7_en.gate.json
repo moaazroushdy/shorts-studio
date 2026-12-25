@@ -8,14 +8,14 @@
    "detail": "push"
   },
   {
-   "check": "every character in the spec has a glyph in its font",
-   "pass": true,
-   "detail": "all characters draw"
-  },
-  {
    "check": "vertical 9:16, phone-native",
    "pass": true,
    "detail": "1080x1920"
+  },
+  {
+   "check": "every character in the spec has a glyph in its font",
+   "pass": true,
+   "detail": "all characters draw"
   },
   {
    "check": "length 15-60s for the push lane",
