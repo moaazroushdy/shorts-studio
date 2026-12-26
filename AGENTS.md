@@ -207,3 +207,13 @@ reel gave positions qualitatively, pixels = measured MASTER 1080x1920):
   right rail x780-1080 below y840 — no text, no eyes/face-critical, no
   product-critical content there under any circumstances.
 Source: https://www.facebook.com/reel/1546305397326050/ (2026-12-14 as shown).
+
+<!-- raw-to-edited-layers:v1 -->
+## Raw-to-Edited Layers — طبقات من الخام للممنتج (owner order 2026-12-26)
+Mandatory at edit/QC/pre-publish: load `skills/raw-to-edited-layers/SKILL.md`.
+5-layer gate Raw story → Captions → Zoom/pattern interrupts (visual change
+≤2-3s, no still >3s) → Graphics (purpose test, ≤3 elements) → BGM&SFX
+(music ONLY when owner ordered; Arabic veto stands). Raw-vs-edited
+before/after proof strip in package; one-variable 24/48h measurement.
+Never lowers captions-artistry/trending-caption-motion/hollywood-camera/
+sound-library-sfx/professional-montage rules.
