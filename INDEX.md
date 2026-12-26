@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 15 |
 | 7. After the film | 5 |
 | The crew and the line | 44 |
-| Records and library | 61 |
+| Records and library | 62 |
 
 ## Start here
 
@@ -233,6 +233,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/flow-automation-guardrails/SKILL.md`](skills/flow-automation-guardrails/SKILL.md) | Guardrails for automating Google Flow (Veo/Omni/Nano Banana) generation from an agent - ToS and credit audit before any automation, account/credit ledger, still-first and preview approval before credit spend, reference-image and… |  |  | optional |
 | [`skills/hook-taxonomy-mandatory/SKILL.md`](skills/hook-taxonomy-mandatory/SKILL.md) | Mandatory hook gate for EVERY video pipeline and repo. Full hook taxonomy (visual, verbal, text, structural, audio) including anticipation, fake-out, danger, and the story law - open at the most exciting scene (cold open / in medias res),… |  |  | optional |
 | [`skills/incomplete-list-open-loop/SKILL.md`](skills/incomplete-list-open-loop/SKILL.md) | Empty-table/list retention pattern — show an incomplete titled table, checklist, scale, or evidence board in Frame 0 and fill its rows one by one so viewers stay for completion. Use in viral video, explainer, Closa, ads, presentation,… |  |  | optional |
+| [`skills/kienobi-content-system/SKILL.md`](skills/kienobi-content-system/SKILL.md) | Kienobi Content System — نظام كينوبي كامل. Umbrella skill distilled from Kien Nguyen @kienobifilms (claimed 1,288 Instagram posts; 61 distinct items catalogued/studied 2026-12-26, see study ledger): outlier research (5x rule, small… |  |  | optional |
 | [`skills/legendary-viral-shorts/SKILL.md`](skills/legendary-viral-shorts/SKILL.md) | The ads-legendary merger (user order 2026-12-14): all 20 legendary advertising sub-skills distilled into the stickman Shorts pipeline so every film is built like a legendary ad — one idea, hook in 1.5s, curiosity gap, desire ladder,… |  |  | optional |
 | [`skills/mounayri-content-engine/SKILL.md`](skills/mounayri-content-engine/SKILL.md) | Omar El Mounayri content engine — hypothesis/test/retention system, repeatable formats, brand-inside-story, agency/academy funnel. Use for content strategy, short-form formats, brand content, creator funnel. Claims labelled; measured… |  |  | optional |
 | [`skills/narration-measured-cuts/SKILL.md`](skills/narration-measured-cuts/SKILL.md) | Narration discipline for documentary, recap, explainer and story Shorts - watch timestamped frame contact-sheets before writing, narration never repeats picture or dialogue, 10-25s narration blocks against 5-15s original-audio peaks,… |  |  | optional |
