@@ -4,13 +4,13 @@
   "total": 258,
   "thresholds": 63,
   "lessons": 195,
-  "skills": 112,
+  "skills": 113,
   "version": "2026-12-13.2-shorts",
   "content_sha256": "6ff8cb01841d97729bb3491c31950ee528c17cd7c8e5fbf8c1bf3da648782151",
-  "file_sha256": "27bdcb432e77a97c193551b1bc582f7c2f30a2a38e99559a960aeab5df2f58bd",
-  "inputs_sha256": "18c47da61036a666b163cf6ff20be604d2af36b27cea480d41c4083282a69205"
+  "file_sha256": "4dddf823b80c4559ec6a4a90a73e05f87e7f65f98f962b939393535a0714a033",
+  "inputs_sha256": "66d402f2fe4c10a9be14d8eb2bc45b8aae3c9e24e32f5b690b8370dda2351b61"
  },
- "manifest_digest": "b43b839add7d4ab373e5a304295f1847f2232b41f7ea3d97c636a98e2ea2bb19",
+ "manifest_digest": "8195982645900ebce6a6c76b068bd305dcb4e6b013be3fba94c81bef4a1e888f",
  "gate": {
   "film": "film7_en",
   "file": "film7_en.mp4",

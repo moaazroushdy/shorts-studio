@@ -28,7 +28,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٦. الحكم | 15 |
 | ٧. بعد الفيلم | 5 |
 | الطاقم والخط | 44 |
-| السجلات والمكتبة | 60 |
+| السجلات والمكتبة | 61 |
 
 ## ابدأ من هنا
 
@@ -251,6 +251,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/trend-idea-mining/SKILL.md`](skills/trend-idea-mining/SKILL.md) | Trend Idea Mining — تعدين أفكار الترند قبل السكربت |  |  | اختياري |
 | [`skills/viral-probability-gate/SKILL.md`](skills/viral-probability-gate/SKILL.md) | Viral Probability Gate — بوابة احتمال الفيرال قبل النشر |  |  | اختياري |
 | [`skills/viral-stickman-shorts/SKILL.md`](skills/viral-stickman-shorts/SKILL.md) | Money Degree Viral Stickman Shorts. A content machine for viral "why/how" stickman Shorts (hand-drawn cartoon characters in a bright 3D video-game world). It finds fresh true stories in the proven viral shape, writes the script, locks the… |  |  | اختياري |
+| [`skills/visual-opening-moves/SKILL.md`](skills/visual-opening-moves/SKILL.md) | Visual Opening Moves — افتتاحيات بصرية توقف الإصبع. Four Frame-0 physical opening moves (Hand Reveal, Turn Around, Floor Shot, Prop in Motion) with per-move timing, eye-line/safe-zone specs, format adaptations (silent stickman, dialogue… |  |  | اختياري |
 | [`skills/wonder-question-faith-close/SKILL.md`](skills/wonder-question-faith-close/SKILL.md) | Wonder Question → Faith Close — سؤال الدهشة والختمة الإيمانية |  |  | اختياري |
 | [`skills/youtube-agent-11/SKILL.md`](skills/youtube-agent-11/SKILL.md) | YouTube Agent 11 — 11 سكيل يوتيوب، متذاكرة ومتركبة بأسلوب معاذ |  |  | اختياري |
 | [`teardowns/INDEX.md, teardowns/PROCESS.md`](teardowns/INDEX.md) | كل فيديو مرجعى اتشرّح: الـid، المشاهدات وقت القراءة، الطول، والمهارات اللى اتغيرت. |  | مصدر جديد بيدخل المكتبة | **إلزامي** |
