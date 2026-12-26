@@ -141,7 +141,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/build_manifest.py | 200 | `598497489c757f3fea30f03621eaa40c0dd29f25067e9622260af9b2836882b0` | 2026-12-26 16:49 |
 | skills/library_roots.py | 50 | `1e6fe883efe2f0576e02f6298c9b4eb9d425fd4ad31e01cd15d54e6900e29228` | 2026-12-26 16:49 |
 | skills/gate_rules.src.json | 611 | `c269166fe0a23d523e56cc7845983aaf1c80e5b2c17e2408b00e141d5486c980` | 2026-12-26 16:49 |
-| skills/rules.json | 3635 | `4dddf823b80c4559ec6a4a90a73e05f87e7f65f98f962b939393535a0714a033` | 2026-12-26 16:49 |
+| skills/rules.json | 3635 | `4dddf823b80c4559ec6a4a90a73e05f87e7f65f98f962b939393535a0714a033` | 2026-12-26 14:50 |
 
 ## Every file, with its hash
 
@@ -340,7 +340,7 @@ Every file in every skill directory is hashed, helper scripts included (`qa-gate
 | skills/render-pipeline/SKILL.md | 144 | 8812 | `19f5a2ce62da0853a5265732fc01ea00917897fc828d8446188f6d6f84e0697b` | 2026-12-26 16:49 |
 | skills/retention-by-action/SKILL.md | 128 | 8743 | `8113dd2478f0f10314f6b05aa2a140dc8321818ddc3ea71eb918976e407ec350` | 2026-12-26 16:49 |
 | skills/roblox-story-system/SKILL.md | 135 | 16752 | `3ad8c47e1259c1c99b97893c59108fa354b61f19f28397fbc6d1f60bdfebf925` | 2026-12-26 16:49 |
-| skills/rules.json | 3635 | 155206 | `4dddf823b80c4559ec6a4a90a73e05f87e7f65f98f962b939393535a0714a033` | 2026-12-26 16:49 |
+| skills/rules.json | 3635 | 155206 | `4dddf823b80c4559ec6a4a90a73e05f87e7f65f98f962b939393535a0714a033` | 2026-12-26 14:50 |
 | skills/scene-description/SKILL.md | 135 | 11524 | `c8e423cc00a5cac51855ef412a3e5fb781fa35bd3b60191a25b4a0e11a0a2479` | 2026-12-26 16:49 |
 | skills/shared-video-craft/SKILL.md | 83 | 7383 | `b7e47b8342f027c8151132f093a2cf5612db18a8c0b7e5992a83ab830bf722d7` | 2026-12-26 16:49 |
 | skills/shorts-stuck-diagnosis/SKILL.md | 183 | 12815 | `9235def9b555e6f30c0c7b6e7f583fc5fb4e046f68594aae00ae345680769ff9` | 2026-12-26 16:49 |
