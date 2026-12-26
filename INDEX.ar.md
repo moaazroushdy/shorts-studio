@@ -28,7 +28,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | ٦. الحكم | 15 |
 | ٧. بعد الفيلم | 5 |
 | الطاقم والخط | 44 |
-| السجلات والمكتبة | 59 |
+| السجلات والمكتبة | 60 |
 
 ## ابدأ من هنا
 
@@ -240,6 +240,7 @@ python3 studio demo                       # يرندر الفيلم المرفق
 | [`skills/pairwise-qa-gate/SKILL.md`](skills/pairwise-qa-gate/SKILL.md) | Calibrated pairwise QA for films, thumbnails, hooks and ad variants - absolute scores are unreliable, so candidates win only by beating the incumbent in A/B judging with swapped positions, max three visibly-better iterations, real evidence… |  |  | اختياري |
 | [`skills/platform-text-safe-zones/SKILL.md`](skills/platform-text-safe-zones/SKILL.md) | Platform Text Safe Zones — أماكن الكلام على الفيديو |  |  | اختياري |
 | [`skills/presentation-opening-video/SKILL.md`](skills/presentation-opening-video/SKILL.md) | Presentation Opening for Video — الدخلة الجامدة (أول ثانيتين) |  |  | اختياري |
+| [`skills/raw-to-edited-layers/SKILL.md`](skills/raw-to-edited-layers/SKILL.md) | Raw-to-Edited Layers — طبقات من الخام للممنتج. Five-layer edit gate (Raw story → Captions → Zoom/pattern interrupts → Graphics → BGM&SFX) with measurable pass/fail per layer, raw-vs-edited before/after proof strip, and one-variable 24/48h… |  |  | اختياري |
 | [`skills/references/README.md`](skills/references/README.md) | إشارة مش مكتبة: جدول ببيّن كل ملف مرجعى مشترك مكانه فين دلوقتى، ومالك واحد لكل قاعدة. |  | فاكر اسم ملف مرجعى ومش فاكر مين مالكه | اختياري |
 | [`skills/retention-by-action/SKILL.md`](skills/retention-by-action/SKILL.md) | Retention by Action — الاحتفاظ بالفعل |  |  | اختياري |
 | [`skills/roblox-story-system/SKILL.md`](skills/roblox-story-system/SKILL.md) | Roblox Story System — قناة وقصص بلوكي ثلاثية الأبعاد |  |  | اختياري |

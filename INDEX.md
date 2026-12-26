@@ -28,7 +28,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | 6. The verdict | 15 |
 | 7. After the film | 5 |
 | The crew and the line | 44 |
-| Records and library | 59 |
+| Records and library | 60 |
 
 ## Start here
 
@@ -240,6 +240,7 @@ Then, for your own film: `build/deconstruct.py` → `build/plan.py` → the spec
 | [`skills/pairwise-qa-gate/SKILL.md`](skills/pairwise-qa-gate/SKILL.md) | Calibrated pairwise QA for films, thumbnails, hooks and ad variants - absolute scores are unreliable, so candidates win only by beating the incumbent in A/B judging with swapped positions, max three visibly-better iterations, real evidence… |  |  | optional |
 | [`skills/platform-text-safe-zones/SKILL.md`](skills/platform-text-safe-zones/SKILL.md) | Where on-screen text, captions, hooks, disclaimers, logos and CTAs may sit on 9:16 video per platform (TikTok, YouTube Shorts, Facebook/Instagram Reels) with pixel safe zones, overlay templates and a QC gate. Mandatory whenever a video… |  |  | optional |
 | [`skills/presentation-opening-video/SKILL.md`](skills/presentation-opening-video/SKILL.md) |  |  |  | optional |
+| [`skills/raw-to-edited-layers/SKILL.md`](skills/raw-to-edited-layers/SKILL.md) | Raw-to-Edited Layers — طبقات من الخام للممنتج. Five-layer edit gate (Raw story → Captions → Zoom/pattern interrupts → Graphics → BGM&SFX) with measurable pass/fail per layer, raw-vs-edited before/after proof strip, and one-variable 24/48h… |  |  | optional |
 | [`skills/references/README.md`](skills/references/README.md) | A pointer, not a library: the table of where each shared reference file lives now, one owner per rule. It holds no rules itself. | none → the path of any shared reference | you remember a reference file by name but not which skill owns it. **Not** for: to read a rule: follow the path | optional |
 | [`skills/retention-by-action/SKILL.md`](skills/retention-by-action/SKILL.md) | Retention-by-action viral system studied from Loa Vert @artgrowthclub (2026-12-16): an unresolved visible task carries attention while the idea is delivered; identical-hook side-by-side proof, platform-change urgency, one keyword comment… |  |  | optional |
 | [`skills/roblox-story-system/SKILL.md`](skills/roblox-story-system/SKILL.md) | Premium faceless Roblox-style 3D animated story Shorts channel + video system (user-supplied 2026-12-17). Channel branding steps (name/handle/description/keywords/logo/banner prompts) and video steps (niche menu, formula library for In… |  |  | optional |
