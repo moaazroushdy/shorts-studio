@@ -7,10 +7,10 @@
   "skills": 115,
   "version": "2026-12-13.2-shorts",
   "content_sha256": "6ff8cb01841d97729bb3491c31950ee528c17cd7c8e5fbf8c1bf3da648782151",
-  "file_sha256": "305004ea2efe6b6062641791f197d28b90c477fe394b4b497cb6136817c238d0",
-  "inputs_sha256": "1015d8f4750e2e3b127bd028fbc0a35215ffc3025a124544f25e39725f40c1f7"
+  "file_sha256": "99e630a28d0919bbc874178d4bcf29f1051b55268fafa5849fad1e7c7dc053c3",
+  "inputs_sha256": "69042f5ce618f64fcea1284464feddfc6934ece40dc9f73dd971de9931ab3bbe"
  },
- "manifest_digest": "12fae45488501c50fcb58839849457859053e7c9f57ed0a2d735cb7d44a73947",
+ "manifest_digest": "cfe7a5cf0b2f1656ffa62a7a1ccef697fb20710047f052d14ba82c2fce1e70fb",
  "gate": {
   "film": "film7_en",
   "file": "film7_en.mp4",
